@@ -1,0 +1,15 @@
+param,segment,format,value,low,high,source
+k_moscow,L,Пятёрочка,1.67,1.41,2.384,X5 AR2017 (sales share & stores by FD) + Rosstat food turnover pc; 14_level_coef.py (Pyaterochka regression)
+k_moscow,L,Магнит,1.67,1.41,3.189,ASSUMPTION: as Pyaterochka; high = Moscow vs South/Volga FD with Pyaterochka slope (no Magnit FD split found)
+k_moscow,L,Дикси,1.335,1.0,1.67,"ASSUMPTION: chain concentrated in Moscow/SPb regions (80 % of stores, retail.ru 2025 interview) -> mid of 1 and Pyaterochka k"
+k_moscow,M,Перекрёсток,1.531,1.309,2.225,X5 AR2017 (sales share & stores by FD) + Rosstat food turnover pc; 14_level_coef.py (Perekrestok regression)
+k_moscow,M,Перекрёсток Select,1.531,1.309,2.225,same revenue per store as Перекрёсток
+k_moscow,M,Eurospar Express,1.531,1.309,2.225,revenue placeholder = Перекрёсток -> same k
+k_moscow,M,Супер Лента,1.266,1.0,1.531,ASSUMPTION: Lenta supermarkets concentrated in Moscow/SPb regions -> mid of 1 and Perekrestok k
+k_moscow,M,Eurospar,1.561,1.213,1.822,"operator footprint: ~50 of 135 own stores in Moscow, rest Volga FD; Perekrestok slope; Rosstat food turnover pc (REC2, 14_level_coef.py)"
+k_moscow,M,Магнолия,1.0,1.0,1.0,chain average is already a Moscow(-region) average -> k = 1
+k_moscow,H,ВкусВилл,1.0,1.0,1.0,chain average is already a Moscow(-region) average -> k = 1
+k_moscow,H,Азбука вкуса,1.0,1.0,1.0,chain average is already a Moscow(-region) average -> k = 1
+k_moscow,H,Азбука daily,1.0,1.0,1.0,chain average is already a Moscow(-region) average -> k = 1
+vat,ALL,,1.1,1.1,1.1,"food VAT 10 %: model spending incl. VAT, reports excl. VAT (Q9 accepted)"
+kappa,ALL,,0.3,0.1,0.3,MODEL §1 (8 of 24 h); no external evidence found in P5b; 0.1 = sensitivity only

@@ -1,0 +1,109 @@
+lines in file: 164780
+walkable by teammates' rules: 95167 | of them access private/no: 6204 | foot=no: 4062
+BASE graph (teammates' rules):
+  lines 95167, edges 329809, nodes 276494, length 5533 km, components 745; main: 98.80% nodes, 99.50% length
+STRICT graph (also without access=private/no and foot=no):
+  lines 84924, edges 292033, nodes 248542, length 4724 km, components 1019; main: 97.85% nodes, 98.93% length
+
+stores with segment: inside TTK 538 {'H': 202, 'L': 182, 'M': 154}; outside within 1500 m 268 {'L': 148, 'H': 80, 'M': 40}
+buildings 13863, D 1,448,624; without shares: 0
+teammates' shares for 24 districts; buildings without them: 0 (D 0)
+etap4-python shares: buildings without district share (filled with building mean): 1756, D 113,540; districts ['Алексеевский район', 'Басманный район', 'район Раменки']
+area grid: 33339 points x 50 m = 83.3 km2 (TTK 83.4)
+
+snap to the main component (BASE graph):
+  buildings: median 16 m, p90 29, max 515; > 100 m: 12 bld, D 2,862 (0.20%)
+  stores inside: median 13 m, p90 25, max 115; > 100 m: 1; outside stores > 100 m: 138
+    far store: Магнит | <адрес> | 115 m
+  biggest buildings (P2b outliers check): w1579820848 D=9,912 R=0 W=33,040 snap=7 m Пресненский район; r15867258 D=9,891 R=9,891 W=0 snap=55 m Пресненский район; r4482542 D=6,238 R=0 W=20,792 snap=5 m Красносельский район
+
+BASE (inside stores, no cap, our shares):
+  BASE L: stores 182, sources 182 (co-located groups 0), Q 504,607 of 504,607; unserved 0.00%; time median 7.0, D-weighted mean 6.33, max 29.9 min
+  BASE M: stores 154, sources 154 (co-located groups 0), Q 472,900 of 472,900; unserved 0.00%; time median 6.1, D-weighted mean 6.69, max 34.4 min
+  BASE H: stores 202, sources 201 (co-located groups 1), Q 471,119 of 471,119; unserved 0.00%; time median 5.5, D-weighted mean 5.55, max 36.4 min
+CAP20:
+  CAP20 L: stores 182, sources 182 (co-located groups 0), Q 500,789 of 504,607; unserved 0.76%; time median 6.9, D-weighted mean 6.20, max 19.9 min
+  CAP20 M: stores 154, sources 154 (co-located groups 0), Q 468,473 of 472,900; unserved 0.94%; time median 6.1, D-weighted mean 6.52, max 20.0 min
+  CAP20 H: stores 202, sources 201 (co-located groups 1), Q 469,365 of 471,119; unserved 0.37%; time median 5.4, D-weighted mean 5.49, max 20.0 min
+STRICT graph:
+  STRICT L: stores 182, sources 182 (co-located groups 0), Q 504,607 of 504,607; unserved 0.00%; time median 7.0, D-weighted mean 6.41, max 42.5 min
+  STRICT M: stores 154, sources 154 (co-located groups 0), Q 472,900 of 472,900; unserved 0.00%; time median 6.2, D-weighted mean 6.78, max 42.6 min
+  STRICT H: stores 202, sources 201 (co-located groups 1), Q 471,119 of 471,119; unserved 0.00%; time median 5.5, D-weighted mean 5.62, max 47.1 min
+TM_NC (teammates' shares, inside stores, no cap):
+  TM_NC L: stores 182, sources 182 (co-located groups 0), Q 522,438 of 522,438; unserved 0.00%; time median 7.0, D-weighted mean 6.71, max 29.9 min
+  TM_NC M: stores 154, sources 154 (co-located groups 0), Q 466,288 of 466,288; unserved 0.00%; time median 6.1, D-weighted mean 6.89, max 34.4 min
+  TM_NC H: stores 202, sources 201 (co-located groups 1), Q 460,217 of 460,217; unserved 0.00%; time median 5.5, D-weighted mean 5.91, max 36.4 min
+TM_PY (etap4 python shares, inside stores, no cap -> etap4 table 4):
+  TM_PY L: stores 182, sources 182 (co-located groups 0), Q 511,232 of 511,232; unserved 0.00%; time median 7.0, D-weighted mean 6.71, max 29.9 min
+  TM_PY M: stores 154, sources 154 (co-located groups 0), Q 461,708 of 461,708; unserved 0.00%; time median 6.1, D-weighted mean 6.89, max 34.4 min
+  TM_PY H: stores 202, sources 201 (co-located groups 1), Q 475,989 of 475,989; unserved 0.00%; time median 5.5, D-weighted mean 5.91, max 36.4 min
+TM_20 (teammates' shares, + outside stores within 1.5 km, 20-min cap):
+  TM_20 L: stores 330, sources 317 (co-located groups 9), Q 519,470 of 522,438; unserved 0.57%; time median 6.9, D-weighted mean 6.58, max 20.0 min
+  TM_20 M: stores 194, sources 193 (co-located groups 1), Q 461,713 of 466,288; unserved 0.98%; time median 6.1, D-weighted mean 6.62, max 20.0 min
+  TM_20 H: stores 282, sources 276 (co-located groups 6), Q 455,991 of 460,217; unserved 0.92%; time median 5.4, D-weighted mean 5.66, max 20.0 min
+  demand captured by outside stores: {'L': 5126, 'M': 9447, 'H': 8313}
+  EUCL L: same nearest store as network for 84.0% buildings; corr Q 0.924; median network/euclid ratio 1.49
+  EUCL M: same nearest store as network for 86.0% buildings; corr Q 0.949; median network/euclid ratio 1.49
+  EUCL H: same nearest store as network for 82.5% buildings; corr Q 0.946; median network/euclid ratio 1.53
+
+segment totals vs etap4 table 4 (no cap):
+  L: BASE 504,607 | TM_PY 511,232 | etap4 511,096 | TM_PY - etap4 +136 (+0.03%) | TM_NC (cells shares) 522,438 | BASE - etap4 -1.3%
+  M: BASE 472,900 | TM_PY 461,708 | etap4 461,505 | TM_PY - etap4 +203 (+0.04%) | TM_NC (cells shares) 466,288 | BASE - etap4 +2.5%
+  H: BASE 471,119 | TM_PY 475,989 | etap4 475,611 | TM_PY - etap4 +378 (+0.08%) | TM_NC (cells shares) 460,217 | BASE - etap4 -0.9%
+
+teammates' demand_by_store: 538 rows (sum 1,419,464); joined by chain+address: 538 of 538; duplicate chain+address pairs (mean of theirs used): 2
+
+per-store correlation with teammates' demand_by_store (matched < 40 m):
+  L: n 182; corr BASE 0.667; corr TM_20 (replication) 0.960; median |TM_20 - theirs| 120
+  M: n 154; corr BASE 0.703; corr TM_20 (replication) 0.986; median |TM_20 - theirs| 123
+  H: n 202; corr BASE 0.758; corr TM_20 (replication) 0.962; median |TM_20 - theirs| 105
+  all: n 538; corr BASE 0.705; corr TM_20 (replication) 0.969; median |TM_20 - theirs| 115
+  corr BASE vs CAP20 / STRICT / EUCL (all): 0.9979 / 0.992 / 0.939
+
+10 biggest |BASE - theirs| (matched):
+  L Пятёрочка | <адрес> | BASE 10,593 | theirs 633 | TM_20 630 | TM_NC 794 | dist_edge 480 m | area 0.94 km2
+  L Пятёрочка | <адрес> | BASE 1,210 | theirs 9,148 | TM_20 8,414 | TM_NC 8,788 | dist_edge 3624 m | area 1.89 km2
+  L Магнит | <адрес> | BASE 4,420 | theirs 11,597 | TM_20 10,077 | TM_NC 10,077 | dist_edge 1446 m | area 0.97 km2
+  L Пятёрочка | <адрес> | BASE 1,651 | theirs 8,180 | TM_20 8,018 | TM_NC 8,291 | dist_edge 1969 m | area 2.16 km2
+  M Магнолия | <адрес> | BASE 4,475 | theirs 10,559 | TM_20 9,720 | TM_NC 11,227 | dist_edge 254 m | area 1.23 km2
+  L Дикси | <адрес> | BASE 3,579 | theirs 9,578 | TM_20 9,605 | TM_NC 9,808 | dist_edge 2355 m | area 2.09 km2
+  L Пятёрочка | <адрес> | BASE 9,093 | theirs 3,447 | TM_20 2,988 | TM_NC 3,019 | dist_edge 203 m | area 0.64 km2
+  M Магнолия | <адрес> | BASE 4,138 | theirs 9,450 | TM_20 9,592 | TM_NC 9,592 | dist_edge 189 m | area 0.92 km2
+  L Дикси | <адрес> | BASE 8,682 | theirs 3,554 | TM_20 9,647 | TM_NC 9,647 | dist_edge 385 m | area 0.82 km2
+  M Магнолия | <адрес> | BASE 7,683 | theirs 2,735 | TM_20 3,034 | TM_NC 4,865 | dist_edge 618 m | area 1.27 km2
+
+10 biggest |TM_20 replication - theirs| (matched):
+  L Дикси | <адрес> | TM_20 9,647 | theirs 3,554 | match 0 m | dist_edge 385 m
+  L Пятёрочка | <адрес> | TM_20 833 | theirs 4,664 | match 0 m | dist_edge 809 m
+  H ВкусВилл | <адрес> | TM_20 10,903 | theirs 7,569 | match 0 m | dist_edge 154 m
+  H Азбука вкуса | <адрес> | TM_20 6,043 | theirs 8,839 | match 0 m | dist_edge 316 m
+  L Пятёрочка | <адрес> | TM_20 8,526 | theirs 6,439 | match 0 m | dist_edge 946 m
+  L Магнит | <адрес> | TM_20 298 | theirs 2,382 | match 0 m | dist_edge 203 m
+  M Eurospar / Spar | <адрес> | TM_20 4,417 | theirs 2,683 | match 0 m | dist_edge 307 m
+  L Пятёрочка | <адрес> | TM_20 6,786 | theirs 5,167 | match 0 m | dist_edge 457 m
+  L Магнит | <адрес> | TM_20 10,077 | theirs 11,597 | match 0 m | dist_edge 1446 m
+  H ВкусВилл | <адрес> | TM_20 3,076 | theirs 1,681 | match 0 m | dist_edge 399 m
+
+BASE per-store Q by segment (mean / median / min / max), stores with Q = 0:
+  L: 2,773 / 2,104 / 0 / 12,732; zero 1
+  M: 3,071 / 2,725 / 111 / 10,536; zero 0
+  H: 2,332 / 1,861 / 30 / 9,234; zero 0
+BASE Q by chain:
+                           n         Q  Q_mean  area  t_med
+segment chain                                              
+H       Азбука daily      33   74698.7  2263.6   0.3    4.9
+        Азбука вкуса      30   66741.9  2224.7   0.4    4.8
+        ВкусВилл         139  329677.9  2371.8   0.4    5.2
+L       Дикси             49  143262.0  2923.7   0.5    4.9
+        Магнит            30   86641.1  2888.0   0.4    5.0
+        Пятёрочка        103  274704.3  2667.0   0.5    4.7
+M       Eurospar / Spar   29   80026.9  2759.5   0.5    5.3
+        Магнолия          78  254390.6  3261.4   0.6    5.9
+        Перекрёсток       38  111457.5  2933.1   0.6    6.1
+        Супер Лента        9   27025.2  3002.8   0.4    6.0
+  slowest buildings L: w39854782 район Раменки t=29.9 min D=146 snap=18 m; w37543683 район Дорогомилово t=29.6 min D=190 snap=61 m; w48955857 район Дорогомилово t=29.3 min D=40 snap=36 m | D beyond 20 min: 3,818
+  slowest buildings M: w85137280 Пресненский район t=34.4 min D=42 snap=11 m; w37543683 район Дорогомилово t=31.3 min D=190 snap=61 m; w48955857 район Дорогомилово t=31.0 min D=40 snap=36 m | D beyond 20 min: 4,427
+  slowest buildings H: w88412452 Алексеевский район t=36.4 min D=44 snap=22 m; r14271056 Красносельский район t=36.1 min D=14 snap=16 m; r14271471 Красносельский район t=32.6 min D=50 snap=28 m | D beyond 20 min: 1,753
+  Q=0 store: L Пятёрочка | <адрес> | area 0.007 km2
+
+written: m0_stores.csv 538 | m0_buildings.parquet 13863

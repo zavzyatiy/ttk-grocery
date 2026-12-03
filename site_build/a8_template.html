@@ -1,0 +1,126 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A8. Интерактивная карта</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+html,body{height:100%}body{display:flex;flex-direction:column}#map{flex:1;min-height:420px}.grey{filter:grayscale(1) brightness(1.05) contrast(.85)}
+.box{background:#fff;color:#1d1d1f;padding:8px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.25);
+ font:12px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:300px}
+.box h4{margin:0 0 4px;font-size:13px}.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bar{height:10px;width:220px}.ticks{display:flex;justify-content:space-between;width:220px}
+.box select{font-size:12px;max-width:270px}.leaflet-control-layers{font:12px/1.4 system-ui,sans-serif;max-height:70vh;overflow:auto}
+.leaflet-control-layers label{margin:1px 0}.muted{color:#666}
+@media (max-width:600px){.box{max-width:220px;font-size:11px}.bar,.ticks{width:180px}}
+</style></head><body>
+<header><div class="in"><a class="home" href="index.html">Онлайн-приложение</a>
+<a href="a1.html">A1</a> <a href="a2.html">A2</a> <a href="a3.html">A3</a> <a href="a4.html">A4</a> <a href="a5.html">A5</a>
+<a href="a6.html">A6</a> <a href="a7.html">A7</a> <a class="cur" href="a8.html">A8</a> <a href="a9.html">A9</a></div></header>
+<div id="map"></div>
+<script>
+const DATA = __DATA__;
+const SEG = {L:"#257de0", M:"#f47230", H:"#00b894"};
+const SEGN = {L:"магазины у дома (L)", M:"супермаркеты (M)", H:"премиум (H)"};
+const fmt = (v, d=0) => v == null ? "-" : v.toLocaleString("ru-RU", {maximumFractionDigits:d, minimumFractionDigits:d})
+  .replace(/[   ]/g, "").replace(",", ".");
+const map = L.map("map", {preferCanvas:true}).setView([55.752, 37.62], 13);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {attribution:"&copy; участники OpenStreetMap", maxZoom:19, className:"grey"}).addTo(map);
+L.polyline(DATA.ttk, {color:"#444", weight:2}).addTo(map);
+const over = {}, byKey = {};
+function add(key, name, layer){ over[name] = layer; byKey[key] = layer; }
+const ramp = (t, a, b) => `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*Math.max(0,Math.min(1,t)))).join(",")})`;
+
+// 1. stores by segment
+["L","M","H"].forEach(s => {
+  const g = L.layerGroup(), rows = DATA.stores.filter(r => r[2] === s);
+  rows.forEach(r => L.circleMarker([r[0], r[1]], {radius:5, color:"#fff", weight:1, fillColor:SEG[s], fillOpacity:1})
+    .bindPopup(`<b>${r[3]}</b> (${r[4]})<br>район ${r[5]}<br>площадь ${fmt(r[6])} м², аренда ${fmt(r[7],2)} млн руб./мес`
+      + `<br>покупателей в зоне магазина: ${fmt(r[8])}<br>медиана времени пешком: ${fmt(r[9],1)} мин`).addTo(g));
+  add("stores-" + s, `Магазины: ${SEGN[s]}, ${rows.length}`, g);
+});
+// 2. districts
+const dl = L.layerGroup();
+DATA.districts.forEach(d => d.rings.forEach(r => L.polygon(r, {color:"#888", weight:1, dashArray:"4 3",
+  fillColor:"#00b894", fillOpacity:0.55*d.pH}).bindPopup(`<b>${d.n}</b><br>доли типов жителей: L ${fmt(d.pL,2)}, `
+  + `M ${fmt(d.pM,2)}, H ${fmt(d.pH,2)}<br>спрос в ТТК: ${fmt(d.D)}`).addTo(dl)));
+add("districts", "Районы: заливка = доля дорогого жилья (H)", dl);
+// 3. demand by building
+const bl = L.layerGroup();
+DATA.blds.forEach(b => L.circleMarker([b[0], b[1]], {radius:Math.max(1.5, Math.min(9, Math.sqrt(b[4])/6)), stroke:false,
+  fillColor: b[2] > 0 ? "#2370cd" : "#e8a317", fillOpacity:0.55}).bindPopup(`жители ${fmt(b[2])}, работники ${fmt(b[3])}, `
+  + `спрос ${fmt(b[4])}<br>минут пешком до ближайшего магазина: L ${fmt(b[5],1)}, M ${fmt(b[6],1)}, H ${fmt(b[7],1)}`).addTo(bl));
+add("demand", "Спрос по зданиям: синие -- жилые, желтые -- нежилые", bl);
+// 4. walking time to the nearest store of the segment (lazy)
+["L","M","H"].forEach((s, j) => {
+  const g = L.layerGroup(); g.draw = () => { if (g.getLayers().length) return;
+    DATA.blds.forEach(b => L.circleMarker([b[0], b[1]], {radius:2.5, stroke:false, fillOpacity:0.85,
+      fillColor:ramp(b[5+j]/15, [255,247,188], [204,76,2])}).bindPopup(`${fmt(b[5+j],1)} мин пешком до ближайшего магазина ${s}`).addTo(g)); };
+  add("time-" + s, `Время пешком до магазина ${s}`, g);
+});
+// 5. gain of opening (M3)
+const gl = L.layerGroup(); add("gain", "Выигрыш открытия одного магазина, M3", gl);
+const gcol = v => v >= 0 ? ramp(v/15, [247,247,247], [33,102,172]) : ramp(-v/5, [247,247,247], [178,24,43]);
+let cur = DATA.players[0].key;
+gl.draw = () => { gl.clearLayers(); const g = DATA.gains[cur];
+  DATA.pts.forEach((p,i) => L.circleMarker(p, {radius:3, stroke:false, fillColor:gcol(g[i]), fillOpacity:0.9})
+    .bindPopup(`${cur}<br>выигрыш открытия: ${fmt(g[i],2)} млн руб./мес`).addTo(gl));
+  const pl = DATA.players.find(p => p.key === cur);
+  L.marker(pl.best).bindPopup(`<b>Лучшая точка</b> ${cur}<br>${pl.d}: ${fmt(pl.g,1)} млн руб./мес<br>выгодно ${pl.share}% точек`).addTo(gl); };
+// 6. equilibrium (M3)
+const el = L.layerGroup();
+DATA.eqs.forEach(e => L.circleMarker(e.ll, {radius:11, color:"#111", weight:2, fillColor:SEG[e.seg], fillOpacity:0.9})
+  .bindPopup(`<b>Равновесие игры размещения, M3, сегмент ${e.seg}</b><br>${e.o} открывает магазин: ${e.d}`).addTo(el));
+add("eq", "Равновесие игры размещения, M3", el);
+// 7. Cian check
+const cl = L.layerGroup();
+DATA.lst.forEach(r => { const c = SEG[r.seg];
+  L.polyline([r.a, r.b], {color:c, weight:2}).addTo(cl);
+  L.circleMarker(r.a, {radius:8, color:"#111", weight:1, fillColor:c, fillOpacity:1})
+    .bindPopup(`<b>${r.f}</b>: лучшая из 6153 допустимых точек<br>выигрыш ${fmt(r.ga,1)} млн руб./мес`).addTo(cl);
+  L.circleMarker(r.b, {radius:6, color:c, weight:3, fillColor:"#fff", fillOpacity:1})
+    .bindPopup(`<b>${r.f}</b>: лучшее свободное помещение ЦИАН<br>${r.db}, выигрыш ${fmt(r.gb,1)} млн руб./мес`).addTo(cl); });
+add("cian", "Проверка ЦИАН: лучшая точка и лучшее свободное помещение", cl);
+// 8. one run of the dynamics
+["L","M","H"].forEach(s => {
+  const g = L.layerGroup(), d = DATA.dyn[s];
+  d.pts.forEach(r => { const c = DATA.own[r[2]] || "#999";
+    const m = r[3] === 1 ? L.circleMarker([r[0], r[1]], {radius:7, color:"#111", weight:1.5, fillColor:c, fillOpacity:1})
+      : r[3] === 2 ? L.circleMarker([r[0], r[1]], {radius:5, color:"#888", weight:1.5, dashArray:"2 2", fill:false})
+      : L.circleMarker([r[0], r[1]], {radius:4, stroke:false, fillColor:c, fillOpacity:0.9});
+    m.bindPopup(`${r[2]}: ${["сохраненный", "новый", "закрытый"][r[3]]} магазин`).addTo(g); });
+  add("dyn-" + s, `Динамика, ${s}: m = ${fmt(d.m,2)}, закрыто ${d.closed}, открыто ${d.new}`, g);
+});
+L.control.layers(null, over, {collapsed: window.innerWidth < 700}).addTo(map);
+map.on("overlayadd", e => { if (e.layer.draw) e.layer.draw(); });
+
+const info = L.control({position:"bottomleft"});
+info.onAdd = () => { const d = L.DomUtil.create("div", "box");
+  d.innerHTML = `<h4>Продуктовые сети внутри ТТК</h4>
+  ${["L","M","H"].map(s => `<span class="sw" style="background:${SEG[s]}"></span>${SEGN[s]}`).join("<br>")}
+  <hr style="border:none;border-top:1px solid #ddd"><b>Выигрыш открытия:</b> холдинг и сегмент<br>
+  <select id="pl">${DATA.players.map(p => `<option>${p.key}</option>`).join("")}</select>
+  <div class="bar" style="margin-top:6px;background:linear-gradient(90deg,#b2182b,#f7f7f7 25%,#2166ac)"></div>
+  <div class="ticks"><span>-5</span><span>0</span><span>+15 млн руб./мес</span></div>
+  <div style="margin-top:6px"><b>Время пешком:</b></div><div class="bar" style="background:linear-gradient(90deg,#fff7bc,#cc4c02)"></div>
+  <div class="ticks"><span>0</span><span>15+ мин</span></div>
+  <div style="margin-top:6px"><b>Динамика</b>, цвет -- холдинг:</div>
+  ${Object.entries(DATA.own).map(([o, c]) => `<span class="sw" style="background:${c}"></span>${o}`).join(" ")}
+  <div class="muted">точка -- сохраненный магазин, точка с обводкой -- новый, пустой круг -- закрытый.</div>`;
+  L.DomEvent.disableClickPropagation(d);
+  d.querySelector("#pl").onchange = ev => { cur = ev.target.value; if (map.hasLayer(gl)) gl.draw(); };
+  return d; };
+info.addTo(map);
+
+// default layers; a8.html#<key> opens one layer (gain, eq, cian, demand, districts, time-L, dyn-M, stores-H, ...)
+function show(key){
+  const k = key && byKey[key] ? key : null;
+  Object.values(byKey).forEach(l => map.removeLayer(l));
+  if (!k || k.startsWith("stores") || k === "eq" || k === "cian" || k === "gain" || k === "districts")
+    ["L","M","H"].forEach(s => byKey["stores-" + s].addTo(map));
+  if (k) byKey[k].addTo(map);
+}
+show(location.hash.slice(1));
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+</script></body></html>

@@ -1,0 +1,64 @@
+P_bar BASE ₽/month: {'L': 21589.0, 'M': 22790.0, 'H': 31744.0} | outside share: {'narrow': 0.129, 'broad': 0.508}
+stores: m0 538 | registry in TTK 548 | registry without segment (Фасоль): 10
+
+TOTAL ₽ bn/month: model revenue 36.63, reported 11.25 (ratio 0.307), rent 1.165 (rent/model rev 0.032)
+stores with pi_model < 0: 26 | pi_rep < 0: 31 | pi_c0_narrow<0: 33 | pi_c0_broad<0: 74 | m20: model<0 35, rep<0 81 | m30: model<0 20, rep<0 9 | m12: model<0 74, rep<0 321 | m8: model<0 110, rep<0 432
+rent / (margin x revenue): model 0.127, reported 0.414
+
+--- segment (₽ mln/month) ---
+name   n  Q_per_store  rev_model_mln  rev_rep_mln  ratio_rep_model  ratio_store_p10  ratio_store_med  ratio_store_p90  rent_to_rev_model  pi_model_per_store_mln  pi_rep_per_store_mln  n_pi_model_neg  n_pi_rep_neg  placeholder_rev
+   H 202     2332.270      14955.186     4168.861            0.279            0.048            0.183            1.282              0.017                  17.232                 3.882               5             0             True
+   L 182     2772.569      10893.971     2152.142            0.198            0.099            0.261            0.803              0.038                  12.667                 0.659              11            29            False
+   M 154     3070.780      10777.393     4930.033            0.457            0.139            0.391            1.841              0.045                  14.323                 4.831              10             2             True
+
+--- owner (₽ mln/month) ---
+         name   n  Q_per_store  rev_model_mln  rev_rep_mln  ratio_rep_model  ratio_store_p10  ratio_store_med  ratio_store_p90  rent_to_rev_model  pi_model_per_store_mln  pi_rep_per_store_mln  n_pi_model_neg  n_pi_rep_neg  placeholder_rev
+           X5 141     2738.736       8470.707     2947.825            0.348            0.125            0.352            1.091              0.060                  11.399                 1.607              10            19            False
+     ВкусВилл 139     2371.783      10465.294      922.786            0.088            0.043            0.119            0.347              0.012                  17.908                 0.745               3             0            False
+        Лента   9     3002.795        615.903      252.150            0.409            0.256            0.386            4.322              0.075                  11.948                 1.844               2             2            False
+       Магнит 142     2615.097       9453.271     4140.758            0.438            0.115            0.486            1.721              0.031                  14.575                 5.222              10            10             True
+     Магнолия  78     3261.418       5797.561     1101.750            0.190            0.126            0.201            0.531              0.017                  17.305                 2.254               0             0            False
+Сладкая жизнь  29     2759.549       1823.814     1885.767            1.034            0.557            1.060            2.637              0.048                  12.707                13.241               1             0             True
+
+--- chain (₽ mln/month) ---
+               name   n  Q_per_store  rev_model_mln  rev_rep_mln  ratio_rep_model  ratio_store_p10  ratio_store_med  ratio_store_p90  rent_to_rev_model  pi_model_per_store_mln  pi_rep_per_store_mln  n_pi_model_neg  n_pi_rep_neg  placeholder_rev
+   H | Азбука daily  33     2263.598       2371.237     1700.325            0.717            0.410            0.825            2.394              0.014                  16.973                11.890               1             0             True
+   H | Азбука вкуса  30     2224.730       2118.655     1545.750            0.730            0.384            0.762            3.525              0.046                  14.383                 9.608               1             0            False
+       H | ВкусВилл 139     2371.783      10465.294      922.786            0.088            0.043            0.119            0.347              0.012                  17.908                 0.745               3             0            False
+          L | Дикси  49     2923.714       3092.883      611.683            0.198            0.089            0.299            1.118              0.032                  13.777                 1.118               5             0            False
+         L | Магнит  30     2888.038       1870.495      283.000            0.151            0.072            0.174            0.992              0.035                  13.434                 0.205               3            10            False
+      L | Пятёрочка 103     2667.032       5930.592     1257.458            0.212            0.115            0.272            0.642              0.043                  11.916                 0.573               3            19            False
+M | Eurospar / Spar  29     2759.549       1823.814     1885.767            1.034            0.557            1.060            2.637              0.048                  12.707                13.241               1             0             True
+       M | Магнолия  78     3261.418       5797.561     1101.750            0.190            0.126            0.201            0.531              0.017                  17.305                 2.254               0             0            False
+    M | Перекрёсток  38     2933.091       2540.116     1690.367            0.665            0.337            0.771            1.837              0.100                   9.999                 4.409               7             0            False
+    M | Супер Лента   9     3002.795        615.903      252.150            0.409            0.256            0.386            4.322              0.075                  11.948                 1.844               2             2            False
+
+--- format (₽ mln/month) ---
+                                  name   n  Q_per_store  rev_model_mln  rev_rep_mln  ratio_rep_model  ratio_store_p10  ratio_store_med  ratio_store_p90  rent_to_rev_model  pi_model_per_store_mln  pi_rep_per_store_mln  n_pi_model_neg  n_pi_rep_neg  placeholder_rev
+       H | Азбука daily | Азбука daily  33     2263.598       2371.237     1700.325            0.717            0.410            0.825            2.394              0.014                  16.973                11.890               1             0             True
+       H | Азбука вкуса | Азбука вкуса  30     2224.730       2118.655     1545.750            0.730            0.384            0.762            3.525              0.046                  14.383                 9.608               1             0            False
+               H | ВкусВилл | ВкусВилл 139     2371.783      10465.294      922.786            0.088            0.043            0.119            0.347              0.012                  17.908                 0.745               3             0            False
+                     L | Дикси | Дикси  49     2923.714       3092.883      611.683            0.198            0.089            0.299            1.118              0.032                  13.777                 1.118               5             0            False
+                   L | Магнит | Магнит  30     2888.038       1870.495      283.000            0.151            0.072            0.174            0.992              0.035                  13.434                 0.205               3            10            False
+             L | Пятёрочка | Пятёрочка 103     2667.032       5930.592     1257.458            0.212            0.115            0.272            0.642              0.043                  11.916                 0.573               3            19            False
+        M | Eurospar / Spar | Eurospar  15     3368.684       1151.585     1263.000            1.097            0.604            1.313            3.359              0.060                  14.585                16.442               1             0            False
+M | Eurospar / Spar | Eurospar Express  14     2106.904        672.229      622.767            0.926            0.571            1.043            1.841              0.027                  10.694                 9.810               0             0             True
+               M | Магнолия | Магнолия  78     3261.418       5797.561     1101.750            0.190            0.126            0.201            0.531              0.017                  17.305                 2.254               0             0            False
+         M | Перекрёсток | Перекрёсток  31     3174.331       2242.633     1378.983            0.615            0.320            0.720            1.567              0.091                  11.483                 4.518               4             0            False
+  M | Перекрёсток | Перекрёсток Select   7     1864.743        297.482      311.383            1.047            0.623            1.565            4.412              0.169                   3.428                 3.924               3             0            False
+         M | Супер Лента | Супер Лента   9     3002.795        615.903      252.150            0.409            0.256            0.386            4.322              0.075                  11.948                 1.844               2             2            False
+
+across formats with real revenue (10): corr log(model rev/store) vs log(reported rev/store) = -0.023
+implied captured share across these formats: min 0.088, max 1.097, CV 0.80 -> one scalar (C0) cannot fit all chains if CV is large
+log(implied share) on log(mean area) across 10 formats: slope 1.09, R2 0.74
+                                name     area  ratio_rep_model
+             H | ВкусВилл | ВкусВилл  200.252            0.088
+             M | Магнолия | Магнолия  280.000            0.190
+                   L | Дикси | Дикси  470.653            0.198
+                 L | Магнит | Магнит  480.000            0.151
+           L | Пятёрочка | Пятёрочка  560.728            0.212
+     H | Азбука вкуса | Азбука вкуса  721.067            0.730
+      M | Eurospar / Spar | Eurospar  962.933            1.097
+       M | Супер Лента | Супер Лента 1183.667            0.409
+       M | Перекрёсток | Перекрёсток 1503.645            0.615
+M | Перекрёсток | Перекрёсток Select 1550.000            1.047

@@ -1,0 +1,100 @@
+param,variant,value,unit,source,url,accessed,note
+PI_chain,Пятёрочка|disc,100.0,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Пятёрочка|nodisc,100.0,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Магнит|disc,100.74,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Магнит|nodisc,104.44,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Дикси|disc,99.16,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Дикси|nodisc,96.91,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Фасоль|disc,112.26,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Фасоль|nodisc,110.44,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Магнолия|disc,104.34,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Магнолия|nodisc,101.98,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Eurospar / Spar|disc,102.87,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Eurospar / Spar|nodisc,115.25,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Перекрёсток|disc,109.51,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Перекрёсток|nodisc,108.16,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Супер Лента|disc,106.28,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Супер Лента|nodisc,111.82,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,ВкусВилл|disc,134.6,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,ВкусВилл|nodisc,131.56,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Азбука вкуса|disc,173.99,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Азбука вкуса|nodisc,170.06,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Азбука daily|disc,173.99,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_chain,Азбука daily|nodisc,170.06,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,
+PI_type,H|disc|simple,160.86,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,mean of chains of the type
+PI_type,H|disc|storew,146.88,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка) x stores.csv",,2026-11-29,weighted by number of stores inside TTK
+PI_spread,H|disc,0.2926,share,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,max/min - 1 within type
+PI_type,H|nodisc|simple,157.23,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,mean of chains of the type
+PI_type,H|nodisc|storew,143.57,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка) x stores.csv",,2026-11-29,weighted by number of stores inside TTK
+PI_spread,H|nodisc,0.2926,share,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,max/min - 1 within type
+PI_type,L|disc|simple,99.97,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,mean of chains of the type
+PI_type,L|disc|storew,99.9,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка) x stores.csv",,2026-11-29,weighted by number of stores inside TTK
+PI_spread,L|disc,0.0159,share,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,max/min - 1 within type
+PI_type,L|nodisc|simple,100.45,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,mean of chains of the type
+PI_type,L|nodisc|storew,99.9,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка) x stores.csv",,2026-11-29,weighted by number of stores inside TTK
+PI_spread,L|nodisc,0.0777,share,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,max/min - 1 within type
+PI_type,M|disc|simple,105.75,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,mean of chains of the type
+PI_type,M|disc|storew,105.45,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка) x stores.csv",,2026-11-29,weighted by number of stores inside TTK
+PI_spread,M|disc,0.0645,share,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,max/min - 1 within type
+PI_type,M|nodisc|simple,109.3,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,mean of chains of the type
+PI_type,M|nodisc|storew,106.58,index,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка) x stores.csv",,2026-11-29,weighted by number of stores inside TTK
+PI_spread,M|nodisc,0.1301,share,"Competitor analysis.xlsx / Price Indices (8 goods, base Пятёрочка)",,2026-11-29,max/min - 1 within type
+cons_spend_pc,Moscow 2024,90424.0,₽/month per capita,"Росстат, «Регионы России. Социально-экономические показатели. 2025» (Region_Pokaz_2025.rar), tab. 4.17 / 1.1",https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar ; copy http://web.archive.org/web/20260807181336/https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar,2026-11-29,
+share_food_nonalc,Moscow 2023,0.239,share of consumer spending,"Росстат, «Регионы России. Социально-экономические показатели. 2025» (Region_Pokaz_2025.rar), tab. 4.20 (ВОДХ, КИПЦ-ДХ)",https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar ; copy http://web.archive.org/web/20260807181336/https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar,2026-11-29,ВОДХ 2024 not published (282-ФЗ art. 5 p. 10)
+share_alc_tobacco,Moscow 2023,0.019,share,"Росстат, «Регионы России. Социально-экономические показатели. 2025» (Region_Pokaz_2025.rar), tab. 4.20",https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar ; copy http://web.archive.org/web/20260807181336/https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar,2026-11-29,
+share_cafe,Moscow 2023,0.111,share,"Росстат, «Регионы России. Социально-экономические показатели. 2025» (Region_Pokaz_2025.rar), tab. 4.20",https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar ; copy http://web.archive.org/web/20260807181336/https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar,2026-11-29,HoReCa: NOT in E (separate COICOP group)
+share_food_incl_out,Moscow 2023,0.279,share,"Росстат, «Регионы России. Социально-экономические показатели. 2025» (Region_Pokaz_2025.rar), tab. 4.19",https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar ; copy http://web.archive.org/web/20260807181336/https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar,2026-11-29,incl. eating out
+E_food,base,21611.0,₽/month per capita,cons_spend_pc x share_food_nonalc,https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar ; copy http://web.archive.org/web/20260807181336/https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar,2026-11-29,"food & non-alc. drinks for home, at actual (mixed) prices"
+E_food,incl_alc_tobacco,23329.0,₽/month per capita,cons_spend_pc x (food + alc/tobacco),https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar ; copy http://web.archive.org/web/20260807181336/https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar,2026-11-29,
+E_food,check_turnover,21769.0,₽/month per capita,"Росстат, «Регионы России. Социально-экономические показатели. 2025» (Region_Pokaz_2025.rar), tab. 16.1 x 16.9 / pop (1.1), alc/tobacco removed by ВОДХ ratio",https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar ; copy http://web.archive.org/web/20260807181336/https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar,2026-11-29,"includes purchases by non-residents (commuters, tourists)"
+type_share_D,L,0.3483,share of D in TTK,type_shares_base.csv x D_ttk,,2026-11-29,
+type_share_D,M,0.3264,share of D in TTK,type_shares_base.csv x D_ttk,,2026-11-29,
+type_share_D,H,0.3252,share of D in TTK,type_shares_base.csv x D_ttk,,2026-11-29,
+PI_avg_TTK_M0,disc|storew,116.99,index,Σ_t share_D(t) PI_t (type t -> format t),,2026-11-29,
+E_0,base|disc|storew,21611.0,₽/month per consumer at Пятёрочка prices,base: E_0 = E_food; alt: E_0 = E_food*100/PI_avg_TTK_M0,,2026-11-29,
+P_bar,L|base|disc|storew,21589.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,M|base|disc|storew,22790.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,H|base|disc|storew,31744.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+E_0,alt_moscow_avg|disc|storew,18473.0,₽/month per consumer at Пятёрочка prices,base: E_0 = E_food; alt: E_0 = E_food*100/PI_avg_TTK_M0,,2026-11-29,
+P_bar,L|alt_moscow_avg|disc|storew,18453.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,M|alt_moscow_avg|disc|storew,19480.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,H|alt_moscow_avg|disc|storew,27133.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+PI_avg_TTK_M0,disc|simple,121.66,index,Σ_t share_D(t) PI_t (type t -> format t),,2026-11-29,
+E_0,base|disc|simple,21611.0,₽/month per consumer at Пятёрочка prices,base: E_0 = E_food; alt: E_0 = E_food*100/PI_avg_TTK_M0,,2026-11-29,
+P_bar,L|base|disc|simple,21604.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,M|base|disc|simple,22854.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,H|base|disc|simple,34764.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+E_0,alt_moscow_avg|disc|simple,17764.0,₽/month per consumer at Пятёрочка prices,base: E_0 = E_food; alt: E_0 = E_food*100/PI_avg_TTK_M0,,2026-11-29,
+P_bar,L|alt_moscow_avg|disc|simple,17758.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,M|alt_moscow_avg|disc|simple,18785.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,H|alt_moscow_avg|disc|simple,28575.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+PI_avg_TTK_M0,nodisc|storew,116.28,index,Σ_t share_D(t) PI_t (type t -> format t),,2026-11-29,
+E_0,base|nodisc|storew,21611.0,₽/month per consumer at Пятёрочка prices,base: E_0 = E_food; alt: E_0 = E_food*100/PI_avg_TTK_M0,,2026-11-29,
+P_bar,L|base|nodisc|storew,21590.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,M|base|nodisc|storew,23033.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,H|base|nodisc|storew,31027.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+E_0,alt_moscow_avg|nodisc|storew,18585.0,₽/month per consumer at Пятёрочка prices,base: E_0 = E_food; alt: E_0 = E_food*100/PI_avg_TTK_M0,,2026-11-29,
+P_bar,L|alt_moscow_avg|nodisc|storew,18567.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,M|alt_moscow_avg|nodisc|storew,19808.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,H|alt_moscow_avg|nodisc|storew,26682.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+PI_avg_TTK_M0,nodisc|simple,121.8,index,Σ_t share_D(t) PI_t (type t -> format t),,2026-11-29,
+E_0,base|nodisc|simple,21611.0,₽/month per consumer at Пятёрочка prices,base: E_0 = E_food; alt: E_0 = E_food*100/PI_avg_TTK_M0,,2026-11-29,
+P_bar,L|base|nodisc|simple,21709.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,M|base|nodisc|simple,23622.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,H|base|nodisc|simple,33979.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+E_0,alt_moscow_avg|nodisc|simple,17743.0,₽/month per consumer at Пятёрочка prices,base: E_0 = E_food; alt: E_0 = E_food*100/PI_avg_TTK_M0,,2026-11-29,
+P_bar,L|alt_moscow_avg|nodisc|simple,17822.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,M|alt_moscow_avg|nodisc|simple,19393.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar,H|alt_moscow_avg|nodisc|simple,27896.0,₽/month per consumer,E_0 * PI_type / 100,,2026-11-29,
+P_bar_BASE,L,21589.0,₽/month per consumer,E_0 base x PI_type disc storew / 100,,2026-11-29,"MODEL §4, owner decision Q6 2026-11-29"
+P_bar_BASE,M,22790.0,₽/month per consumer,E_0 base x PI_type disc storew / 100,,2026-11-29,"MODEL §4, owner decision Q6 2026-11-29"
+P_bar_BASE,H,31744.0,₽/month per consumer,E_0 base x PI_type disc storew / 100,,2026-11-29,"MODEL §4, owner decision Q6 2026-11-29"
+share_markets_turnover,Moscow 2024,0.04,share of total retail turnover,"Росстат, «Регионы России. Социально-экономические показатели. 2025» (Region_Pokaz_2025.rar), tab. 16.5",https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar ; copy http://web.archive.org/web/20260807181336/https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar,2026-11-29,
+share_markets_food_max,Moscow 2024,0.0809,share of food turnover (upper bound),"Росстат, «Регионы России. Социально-экономические показатели. 2025» (Region_Pokaz_2025.rar), tab. 16.7 / (16.1 x 16.9)",https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar ; copy http://web.archive.org/web/20260807181336/https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar,2026-11-29,upper bound: all market sales counted as food
+share_chains_turnover,Moscow 2024,0.362,share of total retail turnover (all goods),"Росстат, «Регионы России. Социально-экономические показатели. 2025» (Region_Pokaz_2025.rar), tab. 16.8",https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar ; copy http://web.archive.org/web/20260807181336/https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2025.rar,2026-11-29,food-only chain share for Moscow not published there
+share_online_food,Russia 2024,0.048,share of food retail,INFOLine / Data Insight (press),https://infoline.spb.ru/news/index.php?news=286332 ; https://www.tadviser.ru/index.php/Статья:Интернет-продажи_продуктов_питания_в_России,2026-11-29,Russia 4.8%-5.5%; Moscow figure not found (higher)
+share_chains_food,Russia 9M2024,0.492,share of food+tobacco turnover,"Росстат (via regional release, search snippet; not opened: rosstat sites down)",https://52.rosstat.gov.ru/folder/35631/document/259769,2026-11-29,Moscow food-only figure not found
+outside_share,narrow,0.129,share of food budget,markets (upper bound) + online (Russia),,2026-11-29,lower bound: only markets and e-grocery leave the sample
+outside_share,broad,0.508,share of food budget,1 - chain share in food turnover (Russia),,2026-11-29,all non-chain retail; does not remove chains outside our 10 -> still a lower bound for our sample
+captured_share_implied,base|disc|storew,0.3072,observed rev / modelled budget,"stores.csv rev_month (in TTK, 10 chains) / (Σ D_ttk x E_0 x PI_avg/100)",,2026-11-29,>1 means reported revenue per store overstates in-TTK sales or E too low
+captured_share_implied,alt_moscow_avg|disc|storew,0.3594,observed rev / modelled budget,"stores.csv rev_month (in TTK, 10 chains) / (Σ D_ttk x E_0 x PI_avg/100)",,2026-11-29,>1 means reported revenue per store overstates in-TTK sales or E too low

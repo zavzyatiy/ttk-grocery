@@ -1,0 +1,146 @@
+
+===== OUT: A=BASE, columns ['0', 'L', 'M', 'H'], fit on 10 formats, free params 9 =====
+  M0 (identity) rmse_log 1.142
+  optuna seed 1 (2000 trials): rmse_log 0.7248
+  optuna seed 2 (2000 trials): rmse_log 0.7482
+  optuna seed 3 (2000 trials): rmse_log 0.7234
+  optuna seed 4 (2000 trials): rmse_log 0.7353
+  optuna seed 5 (2000 trials): rmse_log 0.7276
+  scipy multi-start (40): rmse_log 0.7215
+  BEST (rmse_log 0.7215):  rows t, columns c = 0 / L / M / H
+    L: 0.684  0.316  0.000  0.000   (sum 1.000)
+    M: 0.890  0.000  0.110  0.000   (sum 1.000)
+    H: 0.000  0.000  0.726  0.274   (sum 1.000)
+  spread of s: 5 optuna seeds + scipy (min..max) | 9337 near-optimal optuna trials (rmse <= best x 1.1):
+    s_L,0: best 0.684 | seeds 0.640..0.943 | near-opt 0.288..0.995
+    s_L,L: best 0.316 | seeds 0.054..0.316 | near-opt 0.000..0.409
+    s_L,M: best 0.000 | seeds 0.000..0.081 | near-opt 0.000..0.400
+    s_L,H: best 0.000 | seeds 0.000..0.065 | near-opt 0.000..0.280
+    s_M,0: best 0.890 | seeds 0.482..0.890 | near-opt 0.107..0.923
+    s_M,L: best 0.000 | seeds 0.000..0.263 | near-opt 0.000..0.396
+    s_M,M: best 0.110 | seeds 0.070..0.302 | near-opt 0.000..0.706
+    s_M,H: best 0.000 | seeds 0.000..0.206 | near-opt 0.000..0.346
+    s_H,0: best 0.000 | seeds 0.000..0.378 | near-opt 0.000..0.889
+    s_H,L: best 0.000 | seeds 0.000..0.105 | near-opt 0.000..0.297
+    s_H,M: best 0.726 | seeds 0.439..0.803 | near-opt 0.090..0.909
+    s_H,H: best 0.274 | seeds 0.016..0.274 | near-opt 0.000..0.426
+  per format reported / model: Азбука daily 2.88, Азбука вкуса 2.93, ВкусВилл 0.35, Дикси 0.92, Магнит 0.88, Пятёрочка 1.23, Eurospar 1.74, Eurospar Express 2.09, Магнолия 0.24, Перекрёсток 1.48, Перекрёсток Select 1.93, Супер Лента 0.92
+  leave-one-format-out rmse_log 1.210  (per format: Азбука вкуса +2.11, ВкусВилл -2.28, Дикси -0.20, Магнит -0.19, Пятёрочка +0.33, Eurospar +0.90, Магнолия -1.74, Перекрёсток +0.53, Перекрёсток Select +0.80, Супер Лента -0.13)
+  profile: min rmse_log with one s_{t,c} pinned (range of s where rmse <= best x 1.10):
+    s_L,0: s in [0.00, 1.00] keeps rmse <= 0.794; rmse at s=0 0.791, s=0.5 0.727, s=1 0.722
+    s_L,L: s in [0.00, 0.50] keeps rmse <= 0.794; rmse at s=0 0.722, s=0.5 0.803, s=1 0.959
+    s_L,M: s in [0.00, 0.50] keeps rmse <= 0.794; rmse at s=0 0.722, s=0.5 0.795, s=1 0.861
+    s_L,H: s in [0.00, 0.40] keeps rmse <= 0.794; rmse at s=0 0.722, s=0.5 0.842, s=1 0.968
+    s_M,0: s in [0.00, 1.00] keeps rmse <= 0.794; rmse at s=0 0.737, s=0.5 0.722, s=1 0.726
+    s_M,L: s in [0.00, 0.60] keeps rmse <= 0.794; rmse at s=0 0.722, s=0.5 0.789, s=1 0.941
+    s_M,M: s in [0.00, 1.00] keeps rmse <= 0.794; rmse at s=0 0.723, s=0.5 0.737, s=1 0.761
+    s_M,H: s in [0.00, 0.50] keeps rmse <= 0.794; rmse at s=0 0.722, s=0.5 0.811, s=1 0.934
+    s_H,0: s in [0.00, 1.00] keeps rmse <= 0.794; rmse at s=0 0.722, s=0.5 0.738, s=1 0.762
+    s_H,L: s in [0.00, 0.50] keeps rmse <= 0.794; rmse at s=0 0.722, s=0.5 0.806, s=1 0.970
+    s_H,M: s in [0.00, 1.00] keeps rmse <= 0.794; rmse at s=0 0.751, s=0.5 0.724, s=1 0.736
+    s_H,H: s in [0.00, 0.50] keeps rmse <= 0.794; rmse at s=0 0.727, s=0.5 0.807, s=1 0.943
+
+===== NOOUT: A=BASE, columns ['L', 'M', 'H'], fit on 10 formats, free params 6 =====
+  M0 (identity) rmse_log 1.142
+  optuna seed 1 (2000 trials): rmse_log 1.0415
+  optuna seed 2 (2000 trials): rmse_log 1.0416
+  optuna seed 3 (2000 trials): rmse_log 1.0415
+  optuna seed 4 (2000 trials): rmse_log 1.0415
+  optuna seed 5 (2000 trials): rmse_log 1.0414
+  scipy multi-start (40): rmse_log 1.0412
+  BEST (rmse_log 1.0412):  rows t, columns c = 0 / L / M / H
+    L: 0.000  0.461  0.539  0.000   (sum 1.000)
+    M: 0.000  0.000  1.000  0.000   (sum 1.000)
+    H: 0.000  0.000  0.575  0.425   (sum 1.000)
+  spread of s: 5 optuna seeds + scipy (min..max) | 9968 near-optimal optuna trials (rmse <= best x 1.1):
+    s_L,L: best 0.461 | seeds 0.452..0.470 | near-opt 0.000..0.781
+    s_L,M: best 0.539 | seeds 0.529..0.544 | near-opt 0.001..0.963
+    s_L,H: best 0.000 | seeds 0.000..0.007 | near-opt 0.000..0.956
+    s_M,L: best 0.000 | seeds 0.000..0.002 | near-opt 0.000..0.657
+    s_M,M: best 1.000 | seeds 0.953..1.000 | near-opt 0.008..1.000
+    s_M,H: best 0.000 | seeds 0.000..0.046 | near-opt 0.000..0.917
+    s_H,L: best 0.000 | seeds 0.000..0.005 | near-opt 0.000..0.457
+    s_H,M: best 0.575 | seeds 0.575..0.610 | near-opt 0.018..0.961
+    s_H,H: best 0.425 | seeds 0.388..0.425 | near-opt 0.009..0.910
+  per format reported / model: Азбука daily 1.86, Азбука вкуса 1.89, ВкусВилл 0.23, Дикси 0.63, Магнит 0.60, Пятёрочка 0.84, Eurospar 0.88, Eurospar Express 0.70, Магнолия 0.10, Перекрёсток 0.50, Перекрёсток Select 0.87, Супер Лента 0.27
+  leave-one-format-out rmse_log 1.576  (per format: Азбука вкуса +1.91, ВкусВилл -3.01, Дикси -1.35, Магнит -1.28, Пятёрочка -0.43, Eurospar -0.14, Магнолия -2.43, Перекрёсток -0.73, Перекрёсток Select -0.15, Супер Лента -1.43)
+  profile: min rmse_log with one s_{t,c} pinned (range of s where rmse <= best x 1.10):
+    s_L,L: s in [0.00, 1.00] keeps rmse <= 1.145; rmse at s=0 1.049, s=0.5 1.047, s=1 1.083
+    s_L,M: s in [0.00, 1.00] keeps rmse <= 1.145; rmse at s=0 1.052, s=0.5 1.042, s=1 1.049
+    s_L,H: s in [0.00, 1.00] keeps rmse <= 1.145; rmse at s=0 1.041, s=0.5 1.054, s=1 1.075
+    s_M,L: s in [0.00, 1.00] keeps rmse <= 1.145; rmse at s=0 1.041, s=0.5 1.056, s=1 1.101
+    s_M,M: s in [0.00, 1.00] keeps rmse <= 1.145; rmse at s=0 1.052, s=0.5 1.042, s=1 1.041
+    s_M,H: s in [0.00, 1.00] keeps rmse <= 1.145; rmse at s=0 1.041, s=0.5 1.047, s=1 1.070
+    s_H,L: s in [0.00, 1.00] keeps rmse <= 1.145; rmse at s=0 1.041, s=0.5 1.068, s=1 1.125
+    s_H,M: s in [0.00, 1.00] keeps rmse <= 1.145; rmse at s=0 1.063, s=0.5 1.041, s=1 1.042
+    s_H,H: s in [0.00, 1.00] keeps rmse <= 1.145; rmse at s=0 1.042, s=0.5 1.048, s=1 1.080
+
+===== OUT_E6: A=E6_1500, columns ['0', 'L', 'M', 'H'], fit on 10 formats, free params 9 =====
+  M0 (identity) rmse_log 1.128
+  optuna seed 1 (2000 trials): rmse_log 0.7186
+  optuna seed 2 (2000 trials): rmse_log 0.7314
+  optuna seed 3 (2000 trials): rmse_log 0.7195
+  optuna seed 4 (2000 trials): rmse_log 0.7256
+  optuna seed 5 (2000 trials): rmse_log 0.7209
+  scipy multi-start (40): rmse_log 0.7167
+  BEST (rmse_log 0.7167):  rows t, columns c = 0 / L / M / H
+    L: 0.680  0.320  0.000  0.000   (sum 1.000)
+    M: 0.875  0.000  0.125  0.000   (sum 1.000)
+    H: 0.000  0.000  0.722  0.278   (sum 1.000)
+  spread of s: 5 optuna seeds + scipy (min..max) | 9419 near-optimal optuna trials (rmse <= best x 1.1):
+    s_L,0: best 0.680 | seeds 0.680..0.962 | near-opt 0.286..0.998
+    s_L,L: best 0.320 | seeds 0.029..0.320 | near-opt 0.000..0.398
+    s_L,M: best 0.000 | seeds 0.000..0.019 | near-opt 0.000..0.440
+    s_L,H: best 0.000 | seeds 0.000..0.082 | near-opt 0.000..0.293
+    s_M,0: best 0.875 | seeds 0.557..0.875 | near-opt 0.127..0.907
+    s_M,L: best 0.000 | seeds 0.000..0.307 | near-opt 0.013..0.392
+    s_M,M: best 0.125 | seeds 0.054..0.279 | near-opt 0.000..0.658
+    s_M,H: best 0.000 | seeds 0.000..0.082 | near-opt 0.000..0.388
+    s_H,0: best 0.000 | seeds 0.000..0.234 | near-opt 0.000..0.825
+    s_H,L: best 0.000 | seeds 0.000..0.067 | near-opt 0.000..0.278
+    s_H,M: best 0.722 | seeds 0.504..0.772 | near-opt 0.128..0.880
+    s_H,H: best 0.278 | seeds 0.123..0.278 | near-opt 0.000..0.419
+  per format reported / model: Азбука daily 2.84, Азбука вкуса 2.91, ВкусВилл 0.35, Дикси 0.91, Магнит 0.88, Пятёрочка 1.24, Eurospar 1.73, Eurospar Express 2.07, Магнолия 0.25, Перекрёсток 1.46, Перекрёсток Select 1.93, Супер Лента 0.90
+  leave-one-format-out rmse_log 1.185  (per format: Азбука вкуса +2.11, ВкусВилл -2.15, Дикси -0.20, Магнит -0.19, Пятёрочка +0.34, Eurospar +0.95, Магнолия -1.72, Перекрёсток +0.51, Перекрёсток Select +0.81, Супер Лента -0.16)
+
+===== OUT_ALL12: A=BASE, columns ['0', 'L', 'M', 'H'], fit on 12 formats, free params 9 =====
+  M0 (identity) rmse_log 1.052
+  optuna seed 1 (2000 trials): rmse_log 0.7338
+  optuna seed 2 (2000 trials): rmse_log 0.7329
+  optuna seed 3 (2000 trials): rmse_log 0.7326
+  optuna seed 4 (2000 trials): rmse_log 0.7357
+  optuna seed 5 (2000 trials): rmse_log 0.7347
+  scipy multi-start (40): rmse_log 0.7300
+  BEST (rmse_log 0.7300):  rows t, columns c = 0 / L / M / H
+    L: 0.684  0.316  0.000  0.000   (sum 1.000)
+    M: 0.674  0.000  0.326  0.000   (sum 1.000)
+    H: 0.000  0.000  0.612  0.388   (sum 1.000)
+  spread of s: 5 optuna seeds + scipy (min..max) | 9742 near-optimal optuna trials (rmse <= best x 1.1):
+    s_L,0: best 0.684 | seeds 0.661..0.943 | near-opt 0.190..0.994
+    s_L,L: best 0.316 | seeds 0.047..0.316 | near-opt 0.000..0.503
+    s_L,M: best 0.000 | seeds 0.000..0.056 | near-opt 0.000..0.641
+    s_L,H: best 0.000 | seeds 0.000..0.004 | near-opt 0.000..0.197
+    s_M,0: best 0.674 | seeds 0.278..0.688 | near-opt 0.041..0.961
+    s_M,L: best 0.000 | seeds 0.000..0.252 | near-opt 0.000..0.546
+    s_M,M: best 0.326 | seeds 0.271..0.454 | near-opt 0.000..0.865
+    s_M,H: best 0.000 | seeds 0.000..0.033 | near-opt 0.000..0.548
+    s_H,0: best 0.000 | seeds 0.000..0.129 | near-opt 0.000..0.721
+    s_H,L: best 0.000 | seeds 0.000..0.045 | near-opt 0.000..0.342
+    s_H,M: best 0.612 | seeds 0.452..0.632 | near-opt 0.025..0.870
+    s_H,H: best 0.388 | seeds 0.344..0.392 | near-opt 0.000..0.597
+  per format reported / model: Азбука daily 2.03, Азбука вкуса 2.07, ВкусВилл 0.25, Дикси 0.92, Магнит 0.88, Пятёрочка 1.23, Eurospar 1.64, Eurospar Express 1.81, Магнолия 0.22, Перекрёсток 1.26, Перекрёсток Select 1.76, Супер Лента 0.75
+  leave-one-format-out rmse_log 1.031  (per format: Азбука daily +1.05, Азбука вкуса +1.08, ВкусВилл -2.27, Дикси -0.20, Магнит -0.19, Пятёрочка +0.33, Eurospar +0.85, Eurospar Express +0.73, Магнолия -1.80, Перекрёсток +0.29, Перекрёсток Select +0.65, Супер Лента -0.37)
+
+row sums of S: min 1.000000, max 1.000000 (must be 1)
+
+C0 vs E1 (10 formats with real revenue, OUT_ALL12 = 12; rmse of log(reported/model); level = reported/model total on the fit set):
+     variant  k_params  fit_rmse_log  loo_rmse_log  level   outside_share_by_type
+          M0         0         1.142           NaN  0.388                     NaN
+   C0_narrow         0         1.064           NaN  0.445                     NaN
+    C0_broad         0         0.910           NaN  0.788                     NaN
+      C0_fit         1         0.909         1.010  0.773                     NaN
+      C_type         3         0.750         1.195  0.845                     NaN
+      E1_OUT         9         0.722         1.210  0.847 L=0.684;M=0.890;H=0.000
+    E1_NOOUT         6         1.041         1.576  0.407 L=0.000;M=0.000;H=0.000
+   E1_OUT_E6         9         0.717         1.185  0.851 L=0.680;M=0.875;H=0.000
+E1_OUT_ALL12         9         0.730         1.031  0.825 L=0.684;M=0.674;H=0.000

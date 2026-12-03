@@ -1,0 +1,11 @@
+stores 538, graph nodes 529, store pairs sharing a node 9; N_PERM 20000, SEED 20261203
+
+f03 rule (same node = 0), = tab:m:spacing
+  L: observed 415 m | null median 413 [5-95%: 373-451] | ratio 1.00 | p(null >= obs) 0.471 (MC s.e. 0.004)
+  M: observed 448 m | null median 446 [5-95%: 403-489] | ratio 1.00 | p(null >= obs) 0.484 (MC s.e. 0.004)
+  H: observed 437 m | null median 395 [5-95%: 355-430] | ratio 1.11 | p(null >= obs) 0.024 (MC s.e. 0.001)
+
+09 rule (same node = snap sum)
+  L: observed 415 m | null median 413 [5-95%: 373-451] | ratio 1.00 | p(null >= obs) 0.471 (MC s.e. 0.004)
+  M: observed 448 m | null median 446 [5-95%: 403-489] | ratio 1.00 | p(null >= obs) 0.484 (MC s.e. 0.004)
+  H: observed 437 m | null median 395 [5-95%: 355-430] | ratio 1.11 | p(null >= obs) 0.024 (MC s.e. 0.001)

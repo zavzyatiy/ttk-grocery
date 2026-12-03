@@ -1,0 +1,9 @@
+distances from cache model/data/calib_dist.npz: (13863, 538)
+L: stores 182, nearest distance median 524 m, max 2246 m; stores within 1 km of a building (median) 3
+M: stores 154, nearest distance median 461 m, max 2579 m; stores within 1 km of a building (median) 3
+H: stores 202, nearest distance median 410 m, max 2728 m; stores within 1 km of a building (median) 5
+
+M0 check (alpha 0, beta large): rmse_log before level 1.356 (M0 1.356)
+
+E3: rmse_log 0.491; alpha 0.939, beta 0.000 per km (exp decay: x1.00 per extra 500 m); level lam 0.275 (outside o = 0.725)
+  per format reported / model: Азбука daily 2.98, Азбука вкуса 1.00, ВкусВилл 0.46, Дикси 0.79, Магнит 0.63, Пятёрочка 0.71, Eurospar 2.91, Eurospar Express 6.17, Магнолия 1.69, Перекрёсток 1.11, Перекрёсток Select 1.11, Супер Лента 1.00

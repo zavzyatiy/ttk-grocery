@@ -1,0 +1,75 @@
+buildings 13863, D 1448624; VOT 16.43 ₽/min of work; P_bar {'L': 21589.0, 'M': 22790.0, 'H': 31744.0}
+  one-way walking time to nearest L: median 7.0, max 29.9 min
+  one-way walking time to nearest M: median 6.1, max 34.4 min
+  one-way walking time to nearest H: median 5.5, max 36.4 min
+type L vs M: own format farther for 45.7% of type-L demand; extra round trip p99 19.1, max 36.4 min
+type L vs H: own format farther for 49.0% of type-L demand; extra round trip p99 21.2, max 35.1 min
+type M vs L: own format farther for 47.4% of type-M demand; extra round trip p99 22.3, max 32.8 min
+type M vs H: own format farther for 59.7% of type-M demand; extra round trip p99 17.7, max 25.7 min
+type H vs L: own format farther for 33.6% of type-H demand; extra round trip p99 19.7, max 41.5 min
+type H vs M: own format farther for 39.4% of type-H demand; extra round trip p99 16.6, max 37.8 min
+
+BASE (k=0.5 -> tau 8.2 ₽/min, N=16 trips/month): required dv_(t,c) in ₽ per trip
+t c  price_gap_trip  dv_trip_q50  dv_trip_q90  dv_trip_q95  dv_trip_q99  dv_trip_q100
+L M           -75.0        -82.0          9.0         38.0         82.0         224.0
+L H          -635.0       -636.0       -550.0       -517.0       -461.0        -346.0
+M L            75.0         70.0        166.0        197.0        258.0         345.0
+M H          -560.0       -550.0       -473.0       -453.0       -414.0        -349.0
+H L           635.0        611.0        689.0        711.0        797.0         976.0
+H M           560.0        548.0        620.0        637.0        696.0         870.0
+
+same in ₽ per month
+t c  dv_month_q50  dv_month_q90  dv_month_q95  dv_month_q99  dv_month_q100
+L M       -1314.0         146.0         604.0        1307.0         3579.0
+L H      -10174.0       -8804.0       -8272.0       -7368.0        -5534.0
+M L        1114.0        2661.0        3154.0        4134.0         5513.0
+M H       -8794.0       -7565.0       -7244.0       -6630.0        -5581.0
+H L        9770.0       11017.0       11374.0       12750.0        15613.0
+H M        8764.0        9924.0       10185.0       11143.0        13926.0
+
+sensitivity: dv for 100% / 95% coverage, ₽ per trip
+q100:
+k_vot      0.00                  0.25                  0.50                  1.00                
+n_trips      8      16     30      8      16     30      8      16     30      8       16      30
+t c                                                                                              
+H L      1269.0  635.0  338.0  1440.0  805.0  509.0  1610.0  976.0  680.0  1952.0  1317.0  1021.0
+  M      1119.0  560.0  298.0  1275.0  715.0  454.0  1430.0  870.0  609.0  1741.0  1181.0   920.0
+L H     -1269.0 -635.0 -338.0 -1125.0 -490.0 -194.0  -981.0 -346.0  -50.0  -692.0   -57.0   239.0
+  M      -150.0  -75.0  -40.0    -1.0   74.0  109.0   149.0  224.0  259.0   447.0   522.0   557.0
+M H     -1119.0 -560.0 -298.0 -1014.0 -454.0 -193.0  -908.0 -349.0  -88.0  -698.0  -138.0   123.0
+  L       150.0   75.0   40.0   285.0  210.0  175.0   420.0  345.0  310.0   689.0   614.0   579.0
+q95:
+k_vot      0.00                  0.25                  0.50                  1.00              
+n_trips      8      16     30      8      16     30      8      16     30      8      16     30
+t c                                                                                            
+H L      1269.0  635.0  338.0  1307.0  673.0  377.0  1346.0  711.0  415.0  1422.0  787.0  491.0
+  M      1119.0  560.0  298.0  1158.0  598.0  337.0  1196.0  637.0  375.0  1273.0  714.0  452.0
+L H     -1269.0 -635.0 -338.0 -1211.0 -576.0 -280.0 -1152.0 -517.0 -221.0 -1034.0 -399.0 -103.0
+  M      -150.0  -75.0  -40.0   -94.0  -19.0   16.0   -37.0   38.0   73.0    75.0  151.0  186.0
+M H     -1119.0 -560.0 -298.0 -1066.0 -506.0 -245.0 -1012.0 -453.0 -192.0  -905.0 -346.0  -85.0
+  L       150.0   75.0   40.0   211.0  136.0  101.0   272.0  197.0  162.0   394.0  319.0  284.0
+
+L type, dv = 0: max tau (₽/min) such that the price gap alone keeps type L in L, N = base
+  vs M: gap 75 ₽/trip; coverage 0.90: extra time 10.2 min -> tau_max 7.3 ₽/min (0.45 x wage)
+  vs M: gap 75 ₽/trip; coverage 0.95: extra time 13.7 min -> tau_max 5.5 ₽/min (0.33 x wage)
+  vs M: gap 75 ₽/trip; coverage 0.99: extra time 19.1 min -> tau_max 3.9 ₽/min (0.24 x wage)
+  vs M: gap 75 ₽/trip; coverage 1.00: extra time 36.4 min -> tau_max 2.1 ₽/min (0.13 x wage)
+  vs H: gap 635 ₽/trip; coverage 0.90: extra time 10.3 min -> tau_max 61.8 ₽/min (3.76 x wage)
+  vs H: gap 635 ₽/trip; coverage 0.95: extra time 14.3 min -> tau_max 44.3 ₽/min (2.70 x wage)
+  vs H: gap 635 ₽/trip; coverage 0.99: extra time 21.2 min -> tau_max 29.9 ₽/min (1.82 x wage)
+  vs H: gap 635 ₽/trip; coverage 1.00: extra time 35.1 min -> tau_max 18.1 ₽/min (1.10 x wage)
+
+COMMON format value v_c (not type-specific): feasible interval for v_b - v_a, ₽ per trip, N base
+  k=0.0 M-L: q50: [75, 75] ok | q95: [75, 75] ok | q100: [75, 75] ok
+  k=0.0 H-M: q50: [560, 560] ok | q95: [560, 560] ok | q100: [560, 560] ok
+  k=0.0 H-L: q50: [635, 635] ok | q95: [635, 635] ok | q100: [635, 635] ok
+  k=0.25 M-L: q50: [72, 79] ok | q95: [136, 19] EMPTY | q100: [210, -74] EMPTY
+  k=0.25 H-M: q50: [554, 555] ok | q95: [598, 506] EMPTY | q100: [715, 454] EMPTY
+  k=0.25 H-L: q50: [623, 635] ok | q95: [673, 576] EMPTY | q100: [805, 490] EMPTY
+  k=0.5 M-L: q50: [70, 82] ok | q95: [197, -38] EMPTY | q100: [345, -224] EMPTY
+  k=0.5 H-M: q50: [548, 550] ok | q95: [637, 453] EMPTY | q100: [870, 349] EMPTY
+  k=0.5 H-L: q50: [611, 636] ok | q95: [711, 517] EMPTY | q100: [976, 346] EMPTY
+  k=1.0 M-L: q50: [64, 89] ok | q95: [319, -151] EMPTY | q100: [614, -522] EMPTY
+  k=1.0 H-M: q50: [536, 540] ok | q95: [714, 346] EMPTY | q100: [1181, 138] EMPTY
+  k=1.0 H-L: q50: [587, 637] ok | q95: [787, 399] EMPTY | q100: [1317, 57] EMPTY
+  -> with tau > 0 the interval is empty at high coverage: M0 needs type-specific format values (v_{t,c} increasing in t for higher c: the rich value the expensive format more).

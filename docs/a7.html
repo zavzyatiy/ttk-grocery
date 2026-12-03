@@ -1,0 +1,271 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A7. Динамика входа и выхода</title><link rel="stylesheet" href="style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head><body><header><div class="in"><a class="home" href="index.html">Онлайн-приложение</a> <a href="a1.html" title="Данные">A1</a> <a href="a2.html" title="Структура рынка и формы конкуренции">A2</a> <a href="a3.html" title="Модель">A3</a> <a href="a4.html" title="Калибровка и альтернативные модели">A4</a> <a href="a5.html" title="Игра размещения">A5</a> <a href="a6.html" title="Проверка на помещениях ЦИАН">A6</a> <a class=cur href="a7.html" title="Динамика входа и выхода">A7</a> <a href="a8.html" title="Интерактивная карта">A8</a> <a href="a9.html" title="Код и воспроизводимость">A9</a></div></header><main><h1>A7. Динамика входа и выхода</h1>
+<p class="lead">Текст длинной версии работы, номера разделов, рисунков и таблиц -- по ней. Рисунки с номером A7.k есть только здесь.</p>
+<figure id="a7-video"><video controls preload="metadata" src="video/p7d_timelapse_M_60s.mp4"></video>
+<figcaption><b>Видео.</b> Один прогон динамики входа и выхода: сегмент M (четыре холдинга), старт с пустой карты,
+модель M3, прочие издержки m = 1.5 аренды, 2000 раундов (один кадр -- один раунд). Сети по очереди открывают и
+закрывают магазины. 1 мин.</figcaption></figure>
+<h2 id="a7-sec-dyn">4.7 Динамика: к чему сходится конкуренция</h2>
+<p>Однократная игра отвечает на вопрос, куда сделать следующий ход, но не говорит, сколько магазинов должно быть у каждой сети, если ходы повторяются. Открытие одной сети меняет выгоды соседей, те отвечают, и карта продолжает меняться. Чтобы понять, к чему сходится такая конкуренция, мы повторяем игру размещения много раз подряд и добавляем в издержки то, чего в однократной игре не было: затраты на открытие и прочие постоянные издержки магазина.</p>
+<h4 id="постановка.">Постановка.</h4>
+<p>Сегменты, как и раньше, считаются отдельно. В каждом раунде владельцы сегмента в случайном порядке делают по одному ходу: ничего не менять, открыть один магазин в любой из 6153 допустимых точек или закрыть один свой магазин, старый или новый. Ход – наилучший ответ на текущую карту, то есть сеть видит, как изменится ее прибыль сейчас, но не заглядывает вперед (близорукая сеть). Издержки магазина в месяц равны аренде, умноженной на <span class="math inline">\((1 + m)\)</span>, где <span class="math inline">\(m\)</span> – прочие постоянные издержки (персонал, коммунальные платежи, логистика) в долях аренды. Новый магазин, кроме того, платит аннуитет затрат на открытие. Эти затраты мы берем как половину капитальных затрат на новый магазин по отчетности X5 и “Магнита” (202 тыс. руб. на м<span class="math inline">\(^2\)</span>, остальное приходится на ремонт действующих магазинов, склады и информационные системы) и распределяем на 10 лет по реальной средневзвешенной стоимости капитала (WACC) сектора. Стоимость собственного капитала оценена по модели CAPM с бетой 0.9 и премией за риск 7% поверх доходности ОФЗ<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, веса капитала и долга – по рыночной капитализации и чистому долгу X5, “Магнита” и “Ленты”. Номинальная WACC сектора получается 16.9%, реальная (за вычетом инфляции, заложенной в доходности ОФЗ-ИН) – 6.1%. Реальная ставка выбрана потому, что выигрыши в модели – постоянные рубли в месяц. Для “Пятерочки” площадью 550 м<span class="math inline">\(^2\)</span> затраты на открытие составляют 56 млн руб., или 0.63 млн в месяц, при аренде около 2.5 млн. После открытия эти затраты невозвратны: действующий магазин их уже не несет, поэтому закрывать его выгодно позже, чем не открывать. Еще одно техническое отличие от однократной игры: в одной точке стоит не больше одного магазина, а дом обслуживает строго ближайший магазин. Это меняет распределение 0.1-0.4% спроса.</p>
+<p>Прогон начинается с сегодняшней карты (538 магазинов) или с пустой и длится 2000 раундов. Первые 1000 раундов отбрасываются как разгон, а число магазинов усредняется по следующим 1000. Для каждого значения <span class="math inline">\(m\)</span> от 0 до 6 прогон повторен при трех случайных порядках ходов, всего 660 прогонов.</p>
+<h4 id="какие-издержки-объясняют-сегодняшнее-число-магазинов.">Какие издержки объясняют сегодняшнее число магазинов.</h4>
+<p>Число магазинов, которое держится в динамике, падает с ростом <span class="math inline">\(m\)</span> (рисунок <a href="#a7-dyn">17</a>). Значение <span class="math inline">\(m^*\)</span>, при котором оно равно сегодняшнему, – это прочие издержки, которые объясняют наблюдаемую плотность сети. Так же, по числу фирм на рынке, издержки входа выводят <span class="citation" data-cites="bresnahan_entry_1991">(<a href="#ref-bresnahan_entry_1991" role="doc-biblioref">Bresnahan и Reiss 1991 г.</a>)</span>. В основной модели <span class="math inline">\(m^*\)</span> = 0.52 для магазинов у дома, 1.50 для супермаркетов и 0.99 для премиальных сетей (таблица <a href="#a7-mstar">19</a>). Сравним с отчетностью: прочие операционные расходы на магазин без амортизации, в которую по МСФО 16 входит основная часть аренды, в среднем по стране у X5 2.16 млн руб. в месяц, у “Магнита” 1.35 млн, у “Ленты” 2.23 млн (МСФО за 2025 г., та же сводка smart-lab.ru). Аренда типового магазина внутри ТТК – 2.31 млн у “Пятерочки” и 2.10 млн у “Магнита”. Для магазина у дома это дает <span class="math inline">\(m\)</span> от 0.64 до 1.29, и мы принимаем за правдоподобный диапазон 0.6-1.3. Средняя зарплата в Москве в 2024 г. в 1.8 раза выше средней по России (162.6 против 89.1 тыс. руб. в месяц)<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>, поэтому для магазинов внутри кольца этот диапазон скорее нижняя оценка. Премиальные сети попадают в него (<span class="math inline">\(m^* = 0.99\)</span>), супермаркетам нужны издержки немного выше отчетных (<span class="math inline">\(m^* = 1.50\)</span>), что объяснимо более высокими московскими зарплатами, а сети X5 – заметно ниже: в сегменте L <span class="math inline">\(m^* = 0.17\)</span> для X5 против 0.94-1.29 по ее отчетности, у “Магнита” 0.78 – в пределах его отчетных 0.64-0.89. При <span class="math inline">\(m = 1\)</span> в сегменте L держится 137 магазинов против сегодняшних 182, из них 65 “Пятерочек” против 103. Иначе говоря, сеть X5 плотнее, чем оправдывают издержки, и это тот же диагноз, к которому привели закрытия в однократной игре (раздел <a href="a5.html#a5-sec-quo">4.3</a>).</p>
+<figure id="a7-dyn" data-latex-placement="H">
+<img src="figures/p7d_dyn_curve.png" />
+<p><em>Источник: расчеты авторов по данным 2ГИС, OpenStreetMap, ГИС ЖКХ, Росстата, АКГ “Реноме”, отчетности сетей и Московской биржи.</em></p>
+<p><em>Примечание</em>. Линия – среднее число магазинов сегмента за 1000 раундов после разгона, полоса вокруг линии – разброс между тремя случайными порядками ходов. Сплошная цветная линия – модель M3 со стартом с сегодняшней карты, пунктир – M3 со стартом с пустой карты, серая линия – M2 со стартом с сегодняшней карты. Точка – <span class="math inline">\(m^*\)</span>, при котором M3 дает сегодняшнее число магазинов (горизонтальная линия). Серая полоса – <span class="math inline">\(m\)</span> по отчетности сетей за 2025 г. (0.6-1.3): операционные расходы на магазин без амортизации, деленные на аренду типового магазина в ТТК.</p>
+<figcaption><b>Рисунок 17.</b> Число магазинов сегмента в динамике входа и выхода в зависимости от прочих издержек магазина</figcaption>
+</figure>
+<div class="tbl" id="a7-mstar">
+<table>
+<caption><b>Таблица 19.</b> Прочие издержки магазина <span class="math inline">\(m^*\)</span>, при которых динамика входа и выхода дает сегодняшнее число магазинов</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Вариант</th>
+<th style="text-align: left;">Магазины у дома (L), сейчас 182</th>
+<th style="text-align: left;">Супермаркеты (M), сейчас 154</th>
+<th style="text-align: left;">Премиум (H), сейчас 202</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Основной расчет</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">M3, старт с сегодняшней карты</td>
+<td style="text-align: left;">0.52</td>
+<td style="text-align: left;">1.79</td>
+<td style="text-align: left;">0.99</td>
+</tr>
+<tr>
+<td style="text-align: left;">M3, верхняя граница <span class="math inline">\(k\)</span></td>
+<td style="text-align: left;">1.27</td>
+<td style="text-align: left;">2.65</td>
+<td style="text-align: left;">0.99</td>
+</tr>
+<tr>
+<td style="text-align: left;">M3, старт с пустой карты</td>
+<td style="text-align: left;">0.68</td>
+<td style="text-align: left;">1.45</td>
+<td style="text-align: left;">0.43</td>
+</tr>
+<tr>
+<td style="text-align: left;">M2, старт с сегодняшней карты</td>
+<td style="text-align: left;">1.30</td>
+<td style="text-align: left;">0.88</td>
+<td style="text-align: left;">2.38</td>
+</tr>
+<tr>
+<td style="text-align: left;">M2, старт с пустой карты</td>
+<td style="text-align: left;">1.49</td>
+<td style="text-align: left;">0.74</td>
+<td style="text-align: left;">1.39</td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Затраты на открытие и стоимость капитала (M3, старт с сегодняшней карты)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">без затрат на открытие</td>
+<td style="text-align: left;">0.62</td>
+<td style="text-align: left;">2.11</td>
+<td style="text-align: left;">1.17</td>
+</tr>
+<tr>
+<td style="text-align: left;">затраты на открытие вдвое выше</td>
+<td style="text-align: left;">0.36</td>
+<td style="text-align: left;">1.50</td>
+<td style="text-align: left;">0.83</td>
+</tr>
+<tr>
+<td style="text-align: left;">WACC на 3 п.п. ниже</td>
+<td style="text-align: left;">0.56</td>
+<td style="text-align: left;">1.81</td>
+<td style="text-align: left;">1.02</td>
+</tr>
+<tr>
+<td style="text-align: left;">WACC на 3 п.п. выше</td>
+<td style="text-align: left;">0.47</td>
+<td style="text-align: left;">1.77</td>
+<td style="text-align: left;">0.99</td>
+</tr>
+<tr>
+<td style="text-align: left;">номинальная WACC 16.9%</td>
+<td style="text-align: left;">0.45</td>
+<td style="text-align: left;">1.61</td>
+<td style="text-align: left;">0.93</td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Маржа ниже (M3, старт с сегодняшней карты)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">маржа 12%</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">0.28</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">маржа 8%</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Источник: расчеты авторов по данным 2ГИС, OpenStreetMap, ГИС ЖКХ, Росстата, АКГ “Реноме”, отчетности сетей и Московской биржи.</em></p>
+<p><em>Примечание</em>. <span class="math inline">\(m\)</span> – прочие постоянные издержки магазина (персонал, коммунальные платежи, логистика) в долях его аренды. Сети по очереди открывают или закрывают по одному магазину, если это повышает прибыль владельца, открытие стоит аннуитета затрат на новый магазин (половина затрат по отчетности X5 и Магнита, 202 тыс. руб. на м<span class="math inline">\(^2\)</span>, 10 лет, реальная WACC 6.1%). Прогон – 2000 раундов, первые 1000 отбрасываются, число магазинов усредняется по следующим 1000. <span class="math inline">\(m^*\)</span> – значение, при котором это среднее равно сегодняшнему, разброс между случайными порядками ходов не больше 0.07. Прочерк – магазинов меньше сегодняшнего даже при <span class="math inline">\(m = 0\)</span> (маржа 12%: L 130, H 186, маржа 8%: L 87, M 131, H 161). По отчетности сетей <span class="math inline">\(m\)</span> около 0.6-1.3.</p>
+<p>Оценка <span class="math inline">\(m^*\)</span> устойчива. Разброс между случайными порядками ходов не больше 0.06, сдвиг WACC на 3 п.п. в любую сторону меняет <span class="math inline">\(m^*\)</span> не больше чем на 0.06, а номинальная ставка вместо реальной снижает его не больше чем на 0.15. Сильнее влияют затраты на открытие: без них <span class="math inline">\(m^*\)</span> растет до 0.62, 1.75 и 1.17, при двойных затратах падает до 0.36, 1.24 и 0.83, но супермаркеты и премиальные сети остаются у границ отчетного диапазона. Заметно влияет и отправная точка. С пустой карты <span class="math inline">\(m^*\)</span> равно 0.68, 1.22 и 0.43, то есть премиальным сетям, начинающим с нуля, для сегодняшней плотности понадобились бы вдвое меньшие издержки. Отчасти это след невозвратных затрат на открытие, которые держат действующие магазины, отчасти – то, что близорукая динамика может остановиться на разных уровнях, и история расстановки определяет, на каком. При марже 12% и 8% сегодняшнее число магазинов не достигается даже при <span class="math inline">\(m = 0\)</span> (кроме супермаркетов при 12%), хотя расходы на персонал в этих маржах уже вычтены. Значит, при реалистичной марже сети держат больше магазинов, чем окупает близорукая прибыль в модели, и причины – упреждение входа соперника, присутствие бренда, экономия плотности в логистике – лежат за пределами модели <span class="citation" data-cites="igami_unobserved_2016 holmes_diffusion_2011">(<a href="#ref-igami_unobserved_2016" role="doc-biblioref">Igami и Yang 2016 г.</a>; <a href="#ref-holmes_diffusion_2011" role="doc-biblioref">Holmes 2011 г.</a>)</span>.</p>
+<h4 id="чего-динамика-не-воспроизводит.">Чего динамика не воспроизводит.</h4>
+<p>Число магазинов модель воспроизводит, а их состав и места – нет. Во-первых, внутри сегмента мелкие форматы вытесняют крупные. При <span class="math inline">\(m^*\)</span> сегмента у “Перекрестка” остается около одного магазина против 38, у “Магнолии” 127 против 78, у “Азбуки вкуса” 34 против 63 (даже при <span class="math inline">\(m = 0\)</span> только 55), у “ВкусВилла” 168 против 139 (таблица <a href="#a7-dynchains-tab">27</a> и рисунок <a href="#a7-dynchains">21</a> в приложении). Причина та же, по которой модель не сравнивает форматы (раздел <a href="a5.html#a5-sec-measures">4.4</a>): выручка с покупателя внутри сегмента одна, а аренда растет с площадью. “Перекресток” площадью 1550 м<span class="math inline">\(^2\)</span> платит по медианной ставке ТТК 7.1 млн руб. в месяц, “Магнолия” площадью 280 м<span class="math inline">\(^2\)</span> – 1.3 млн. Поэтому исчезновение “Перекрестков” в динамике – свойство модели, а не рекомендация их закрыть. Во-вторых, сохраняя число магазинов, модель переставляет их. При <span class="math inline">\(m\)</span> рядом с <span class="math inline">\(m^*\)</span> из сегодняшних магазинов на своих местах остаются 84-98 из 182 в сегменте L, 77-79 из 154 в M и 143-146 из 202 в H (во всех порядках ходов), то есть переезжает около половины магазинов у дома и супермаркетов и около четверти премиальных (рисунок <a href="#a7-dynmap">22</a> в приложении). Это согласуется с проверкой с поочередным исключением: модель хорошо объясняет выбор улицы и плохо – выбор района. В-третьих, покоя динамика не достигает ни в одном из 660 прогонов. В половине прогонов число магазинов колеблется в пределах двух, обычно не больше чем на четыре, и в каждом раунде в среднем два магазина то закрываются, то открываются снова, потому что наилучшие ответы сетей ходят по кругу. Это многоходовой аналог того, что при реалистичной марже в однократной игре нет равновесия в чистых стратегиях.</p>
+<h4 id="что-это-значит-для-x5.">Что это значит для X5.</h4>
+<p>Динамика с затратами на открытие и правдоподобными издержками подтверждает главный вывод для магазинов у дома: при <span class="math inline">\(m\)</span> из отчетного диапазона модель держит заметно меньше “Пятерочек”, чем сейчас. Это диагноз модели, а не рекомендация закрывать магазины. Точному числу доверять нельзя, потому что модель переставляет половину магазинов. Для “Перекрестка” динамика повторяет вывод проверки на свободных помещениях: открытие крупного формата – самая слабая из рекомендаций X5. Ценность упреждения динамика не проверяет, потому что близорукие сети ее не видят.</p>
+<h4 id="ограничения-динамики.">Ограничения динамики.</h4>
+<p>Сети близоруки и делают по одному ходу за раунд. Закрытие бесплатно: нет штрафов за досрочное расторжение аренды и затрат на увольнение, а с ними действующие магазины держались бы еще дольше. Выручка считается так же, как в однократной игре, без ограничения пропускной способности и пешеходных потоков. Строгая постановка многоходовой конкуренции – марковское совершенное равновесие <span class="citation" data-cites="maskin_theory_1988">(<a href="#ref-maskin_theory_1988" role="doc-biblioref">Maskin и Tirole 1988 г.</a>)</span> и его эмпирическая форма <span class="citation" data-cites="ericson_markov_1995">(<a href="#ref-ericson_markov_1995" role="doc-biblioref">Ericson и Pakes 1995 г.</a>)</span>, где фирма учитывает будущие ходы соперников. В нашем случае состояние такой игры – все возможные расстановки магазинов на 6153 точках, а число состояний и время счета растут взрывным образом уже при нескольких фирмах <span class="citation" data-cites="pakes_computing_1994">(<a href="#ref-pakes_computing_1994" role="doc-biblioref">Pakes и McGuire 1994 г.</a>)</span>. Поэтому полную динамическую игру мы не решаем, а наша динамика показывает, к чему приходит конкуренция близоруких сетей, а не равновесие полной игры. <span class="citation" data-cites="igami_unobserved_2016">(<a href="#ref-igami_unobserved_2016" role="doc-biblioref">Igami и Yang 2016 г.</a>)</span> оценивают такую игру для сетей быстрого питания, но на небольших изолированных рынках с числом магазинов, а не их точными адресами.</p>
+<p>Многоходовая динамика (раздел <a href="#a7-sec-dyn">4.7</a>): число магазинов каждой сети в зависимости от прочих издержек (рисунок <a href="#a7-dynchains">21</a> и таблица <a href="#a7-dynchains-tab">27</a>) и карта перестановок при издержках рядом с <span class="math inline">\(m^*\)</span> (рисунок <a href="#a7-dynmap">22</a>).</p>
+<figure id="a7-dynchains" data-latex-placement="H">
+<img src="figures/appendix/a7d_dyn_chains.png" />
+<p><em>Источник: расчеты авторов по данным 2ГИС, OpenStreetMap, ГИС ЖКХ, Росстата, АКГ “Реноме”, отчетности сетей и Московской биржи.</em></p>
+<p><em>Примечание</em>. Цвет – владелец: X5 – “Пятерочка” в сегменте L и “Перекресток” в M, “Магнит” – “Магнит у дома” в L и “Азбука вкуса” в H, “Сладкая жизнь” – Eurospar, “Лента” – “Супер Лента”. Сплошная линия – среднее за 1000 раундов после разгона при старте с сегодняшней карты, полоса – разброс между тремя случайными порядками ходов, точечная линия того же цвета – сегодняшнее число магазинов сети. Вертикальный пунктир – <span class="math inline">\(m^*\)</span> сегмента, серая полоса – <span class="math inline">\(m\)</span> по отчетности сетей за 2025 г. (0.6-1.3).</p>
+<figcaption><b>Рисунок 21.</b> Число магазинов сетей в динамике входа и выхода в зависимости от прочих издержек магазина, модель M3</figcaption>
+</figure>
+<div class="tbl" id="a7-dynchains-tab">
+<table>
+<caption><b>Таблица 27.</b> Число магазинов сетей в динамике входа и выхода и сегодня</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Сегмент</th>
+<th style="text-align: left;">Сеть</th>
+<th style="text-align: left;">Владелец</th>
+<th style="text-align: left;">Сейчас</th>
+<th style="text-align: left;">Модель при <span class="math inline">\(m = 0\)</span></th>
+<th style="text-align: left;">Модель при <span class="math inline">\(m = 1\)</span></th>
+<th style="text-align: left;">Модель при <span class="math inline">\(m^*\)</span> сегмента</th>
+<th style="text-align: left;"><span class="math inline">\(m^*\)</span> сети</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">L</td>
+<td style="text-align: left;">Пятерочка</td>
+<td style="text-align: left;">X5</td>
+<td style="text-align: left;">103</td>
+<td style="text-align: left;">117</td>
+<td style="text-align: left;">65</td>
+<td style="text-align: left;">87</td>
+<td style="text-align: left;">0.17</td>
+</tr>
+<tr>
+<td style="text-align: left;">L</td>
+<td style="text-align: left;">Магнит</td>
+<td style="text-align: left;">Магнит</td>
+<td style="text-align: left;">79</td>
+<td style="text-align: left;">121</td>
+<td style="text-align: left;">72</td>
+<td style="text-align: left;">95</td>
+<td style="text-align: left;">0.78</td>
+</tr>
+<tr>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">Магнолия</td>
+<td style="text-align: left;">Магнолия</td>
+<td style="text-align: left;">78</td>
+<td style="text-align: left;">257</td>
+<td style="text-align: left;">162</td>
+<td style="text-align: left;">126</td>
+<td style="text-align: left;">5.05</td>
+</tr>
+<tr>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">Перекресток</td>
+<td style="text-align: left;">X5</td>
+<td style="text-align: left;">38</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">Eurospar</td>
+<td style="text-align: left;">Сладкая жизнь</td>
+<td style="text-align: left;">29</td>
+<td style="text-align: left;">53</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">22</td>
+<td style="text-align: left;">1.37</td>
+</tr>
+<tr>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">Супер Лента</td>
+<td style="text-align: left;">Лента</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">0.19</td>
+</tr>
+<tr>
+<td style="text-align: left;">H</td>
+<td style="text-align: left;">ВкусВилл</td>
+<td style="text-align: left;">ВкусВилл</td>
+<td style="text-align: left;">139</td>
+<td style="text-align: left;">253</td>
+<td style="text-align: left;">168</td>
+<td style="text-align: left;">168</td>
+<td style="text-align: left;">1.74</td>
+</tr>
+<tr>
+<td style="text-align: left;">H</td>
+<td style="text-align: left;">Азбука вкуса</td>
+<td style="text-align: left;">Магнит</td>
+<td style="text-align: left;">63</td>
+<td style="text-align: left;">55</td>
+<td style="text-align: left;">33</td>
+<td style="text-align: left;">34</td>
+<td style="text-align: left;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Источник: расчеты авторов по данным 2ГИС, OpenStreetMap, ГИС ЖКХ, Росстата, АКГ “Реноме”, отчетности сетей и Московской биржи.</em></p>
+<p><em>Примечание</em>. Модель M3, старт с сегодняшней карты, среднее по трем случайным порядкам ходов и по 1000 раундам после разгона. <span class="math inline">\(m^*\)</span> сегмента: L 0.52, M 1.79, H 0.99. <span class="math inline">\(m^*\)</span> сети – издержки, при которых число магазинов сети равно сегодняшнему, прочерк – не достигается на сетке <span class="math inline">\(m\)</span> от 0 до 6.</p>
+<figure id="a7-dynmap" data-latex-placement="H">
+<img src="figures/appendix/a7d_dyn_map.png" />
+<p><em>Источник: расчеты авторов по данным 2ГИС, OpenStreetMap, ГИС ЖКХ, Росстата, АКГ “Реноме”, отчетности сетей и Московской биржи.</em></p>
+<p><em>Примечание</em>. Один прогон (первый случайный порядок ходов) со старта с сегодняшней карты, карта после 2000 раундов при ближайшем к <span class="math inline">\(m^*\)</span> значении сетки. Цвет – владелец, как на рисунке <a href="#a7-dynchains">21</a>. Кружок – сегодняшний магазин, который остался на месте, крест – закрытый, треугольник – новый. Число магазинов почти совпадает с сегодняшним, но около половины мест в сегментах L и M и около четверти в H меняются, и так во всех трех порядках ходов.</p>
+<figcaption><b>Рисунок 22.</b> Перестановка магазинов в динамике входа и выхода при издержках рядом с <span class="math inline">\(m^*\)</span>, модель M3</figcaption>
+</figure>
+<h2 class="unnumbered" id="bibliography">Литература</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bresnahan_entry_1991" class="csl-entry" role="listitem">
+Bresnahan, Timothy F., и Peter C. Reiss. 1991 г. <span>«Entry and <span>Competition</span> in <span>Concentrated</span> <span>Markets</span>»</span>. <em>Journal of Political Economy</em> 99 (5): 977–1009. <a href="https://doi.org/10.1086/261786">https://doi.org/10.1086/261786</a>.
+</div>
+<div id="ref-ericson_markov_1995" class="csl-entry" role="listitem">
+Ericson, Richard, и Ariel Pakes. 1995 г. <span>«Markov-<span>Perfect</span> <span>Industry</span> <span>Dynamics</span>: <span>A</span> <span>Framework</span> for <span>Empirical</span> <span>Work</span>»</span>. <em>The Review of Economic Studies</em> 62 (1): 53–82. <a href="https://doi.org/10.2307/2297841">https://doi.org/10.2307/2297841</a>.
+</div>
+<div id="ref-holmes_diffusion_2011" class="csl-entry" role="listitem">
+Holmes, Thomas J. 2011 г. <span>«The <span>Diffusion</span> of <span>Wal</span>-<span>Mart</span> and <span>Economies</span> of <span>Density</span>»</span>. <em>Econometrica</em> 79 (1): 253–302. <a href="https://doi.org/10.3982/ECTA7699">https://doi.org/10.3982/ECTA7699</a>.
+</div>
+<div id="ref-igami_unobserved_2016" class="csl-entry" role="listitem">
+Igami, Mitsuru, и Nathan Yang. 2016 г. <span>«Unobserved <span>Heterogeneity</span> in <span>Dynamic</span> <span>Games</span>: <span>Cannibalization</span> and <span>Preemptive</span> <span>Entry</span> of <span>Hamburger</span> <span>Chains</span> in <span>Canada</span>»</span>. <em>Quantitative Economics</em> 7 (2): 483–521. <a href="https://doi.org/10.3982/QE478">https://doi.org/10.3982/QE478</a>.
+</div>
+<div id="ref-maskin_theory_1988" class="csl-entry" role="listitem">
+Maskin, Eric, и Jean Tirole. 1988 г. <span>«A <span>Theory</span> of <span>Dynamic</span> <span>Oligopoly</span>, <span>I</span>: <span>Overview</span> and <span>Quantity</span> <span>Competition</span> with <span>Large</span> <span>Fixed</span> <span>Costs</span>»</span>. <em>Econometrica</em> 56 (3): 549–69. <a href="https://doi.org/10.2307/1911700">https://doi.org/10.2307/1911700</a>.
+</div>
+<div id="ref-pakes_computing_1994" class="csl-entry" role="listitem">
+Pakes, Ariel, и Paul McGuire. 1994 г. <span>«Computing <span>Markov</span>-<span>Perfect</span> <span>Nash</span> <span>Equilibria</span>: <span>Numerical</span> <span>Implications</span> of a <span>Dynamic</span> <span>Differentiated</span> <span>Product</span> <span>Model</span>»</span>. <em>The RAND Journal of Economics</em> 25 (4): 555–89. <a href="https://doi.org/10.2307/2555975">https://doi.org/10.2307/2555975</a>.
+</div>
+</div>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Здесь и далее имеются в виду кривая бескупонной доходности ОФЗ и доходности ОФЗ-ИН 52004 и 52005 на 27.11.2026 по данным Московской биржи. Ссылка на исходный документ: <a href="https://iss.moex.com/" class="uri">https://iss.moex.com/</a> .<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Росстат, “Регионы России. Социально-экономические показатели. 2025”, табл. 1.1.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</main></body></html>

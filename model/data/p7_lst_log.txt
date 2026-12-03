@@ -1,0 +1,113 @@
+graph rebuilt: nodes 276494, edges 329809; identical to p7_graph.npz: True
+listings 3229 -> inside TTK 2487 -> rate not an outlier 2480 -> within 150 m of the graph 2480 (1256 graph nodes; snap median 16 m)
+  Eurospar       area >=  1000 m2: listings   80 (51 nodes), street level 60; rate listed median 2996, net of VAT 2532, district r_d median 4558 RUB/m2/month
+  Азбука вкуса   area >=   720 m2: listings  134 (88 nodes), street level 104; rate listed median 3000, net of VAT 2727, district r_d median 4529 RUB/m2/month
+  ВкусВилл       area >=   200 m2: listings  729 (454 nodes), street level 586; rate listed median 3261, net of VAT 3000, district r_d median 4558 RUB/m2/month
+  Магнит         area >=   480 m2: listings  245 (163 nodes), street level 190; rate listed median 3000, net of VAT 2592, district r_d median 4500 RUB/m2/month
+  Магнолия       area >=   280 m2: listings  479 (302 nodes), street level 384; rate listed median 3100, net of VAT 2857, district r_d median 4558 RUB/m2/month
+  Перекрёсток    area >=  1550 m2: listings   30 (22 nodes), street level 25; rate listed median 2709, net of VAT 2220, district r_d median 4171 RUB/m2/month
+  Пятёрочка      area >=   550 m2: listings  201 (134 nodes), street level 157; rate listed median 3000, net of VAT 2619, district r_d median 4500 RUB/m2/month
+  Супер Лента    area >=  1200 m2: listings   58 (42 nodes), street level 46; rate listed median 2871, net of VAT 2488, district r_d median 4496 RUB/m2/month
+
+=== a) recommended points of P7 -> nearest listing with area >= format area ===
+recommended (point, format) pairs: 20 (from p7_br strict, p7_full_eq, p7_exit_eq)
+  H ВкусВилл      район Хамовники          [BR C0, BR DIAG, BR FMT, BR M0, BR TM_RHO, EQ C0, EQ DIAG, EQ FMT, EQ M0, EQX C0, EQX DIAG, EQX DIAG_m08]: nearest fitting listing    349 m (472 m2, 7832 / r_d 4783 = 1.64), within 500 m 3, 1 km 11; street level 349 m
+  H Азбука daily  район Хамовники          [BR C0, BR DIAG, BR FMT, BR M0]: nearest fitting listing    461 m (1134 m2, 3167 / r_d 4783 = 0.66), within 500 m 1, 1 km 20; street level 461 m
+  H Азбука daily  район Арбат              [BR TM_RHO]: nearest fitting listing    388 m (546 m2, 1832 / r_d 4500 = 0.41), within 500 m 6, 1 km 23; street level 388 m
+  H Азбука вкуса  район Хамовники          [BR C0, BR FMT, BR M0, EQ C0, EQ FMT, EQ M0, EQX C0]: nearest fitting listing    461 m (1134 m2, 3167 / r_d 4783 = 0.66), within 500 m 1, 1 km 1; street level 461 m
+  H Азбука вкуса  район Арбат              [BR DIAG, BR TM_RHO, EQ DIAG, EQX DIAG]: nearest fitting listing    818 m (1134 m2, 3167 / r_d 4500 = 0.70), within 500 m 0, 1 km 1; street level 818 m
+  L Пятёрочка     Красносельский район     [BR C0, BR DIAG, BR FMT, BR M0, BR TM_RHO, EQ C0, EQ DIAG, EQ M0, EQX C0, EQX DIAG]: nearest fitting listing    381 m (1452 m2, 3100 / r_d 3158 = 0.98), within 500 m 3, 1 km 4; street level 446 m
+  L Дикси         Нижегородский район      [BR C0, BR DIAG, BR FMT, BR M0, BR TM_RHO]: nearest fitting listing    714 m (1230 m2, 1118 / r_d 4492 = 0.25), within 500 m 0, 1 km 3; street level 714 m
+  L Магнит        Нижегородский район      [BR C0, BR DIAG, BR FMT, BR M0, BR TM_RHO, EQ C0, EQ DIAG, EQ M0, EQX C0, EQX DIAG, EQX DIAG_m08]: nearest fitting listing    714 m (1230 m2, 1118 / r_d 4492 = 0.25), within 500 m 0, 1 km 3; street level 714 m
+  M Перекрёсток   Пресненский район        [BR C0, BR DIAG, BR FMT, BR M0, BR TM_RHO]: nearest fitting listing   2474 m (1671 m2, 4583 / r_d 5925 = 0.77), within 500 m 0, 1 km 0; street level 2474 m
+  M Перекрёсток   район Дорогомилово       [EQ C0, EQ DIAG, EQ DIAG_m08, EQ DIAG_m12, EQ FMT, EQ M0, EQX C0, EQX DIAG]: nearest fitting listing    nan m (nan m2, nan / r_d 2975 = nan), within 500 m 0, 1 km 0; street level nan m
+  M Перекрёсток   район Дорогомилово       [EQ C0, EQ DIAG, EQ DIAG_m08, EQ DIAG_m12]: nearest fitting listing    nan m (nan m2, nan / r_d 2975 = nan), within 500 m 0, 1 km 0; street level nan m
+  M Перекрёсток   Таганский район          [EQ C0, EQ DIAG, EQ DIAG_m08, EQ DIAG_m12, EQ M0, EQX C0, EQX DIAG, EQX DIAG_m12]: nearest fitting listing    937 m (1950 m2, 2000 / r_d 3500 = 0.57), within 500 m 0, 1 km 1; street level 937 m
+  M Супер Лента   Пресненский район        [BR C0, BR DIAG, BR FMT, BR M0, BR TM_RHO]: nearest fitting listing    391 m (1298 m2, 6936 / r_d 5925 = 1.17), within 500 m 2, 1 km 2; street level 391 m
+  M Супер Лента   район Дорогомилово       [EQ C0, EQ DIAG, EQ DIAG_m08, EQ DIAG_m12, EQ M0]: nearest fitting listing    nan m (nan m2, nan / r_d 2975 = nan), within 500 m 0, 1 km 0; street level nan m
+  M Супер Лента   район Дорогомилово       [EQ C0, EQ DIAG, EQ DIAG_m08, EQ DIAG_m12, EQ FMT, EQ M0, EQX C0, EQX DIAG, EQX DIAG_m12]: nearest fitting listing   2105 m (1462 m2, 1793 / r_d 2975 = 0.60), within 500 m 0, 1 km 0; street level 2728 m
+  M Магнолия      Пресненский район        [BR C0, BR DIAG, BR FMT, BR M0, BR TM_RHO, EQ C0, EQ DIAG, EQ DIAG_m08, EQ DIAG_m12, EQ FMT, EQ M0, EQX C0, EQX DIAG, EQX DIAG_m08, EQX DIAG_m12]: nearest fitting listing    239 m (650 m2, 7692 / r_d 5925 = 1.30), within 500 m 5, 1 km 7; street level 391 m
+  M Eurospar      район Дорогомилово       [EQ C0, EQ DIAG, EQ DIAG_m08, EQ DIAG_m12]: nearest fitting listing   2973 m (1000 m2, 2680 / r_d 2975 = 0.90), within 500 m 0, 1 km 0; street level 2973 m
+  M Eurospar      район Дорогомилово       [EQ C0, EQ DIAG, EQ DIAG_m08, EQ DIAG_m12, EQ M0, EQX C0, EQX DIAG, EQX DIAG_m12]: nearest fitting listing   2105 m (1462 m2, 1793 / r_d 2975 = 0.60), within 500 m 0, 1 km 0; street level 2133 m
+  M Eurospar      Таганский район          [BR C0, BR DIAG, BR FMT, BR M0, BR TM_RHO, EQ C0, EQ DIAG, EQ DIAG_m08, EQ DIAG_m12, EQ FMT, EQ M0, EQX C0, EQX DIAG, EQX DIAG_m08, EQX DIAG_m12]: nearest fitting listing    527 m (1950 m2, 2000 / r_d 3500 = 0.57), within 500 m 0, 1 km 1; street level 527 m
+  M Eurospar Express Таганский район          [BR C0, BR DIAG, BR FMT, BR M0, BR TM_RHO]: nearest fitting listing    301 m (515 m2, 1456 / r_d 3500 = 0.42), within 500 m 2, 1 km 5; street level 301 m
+  summary: median distance 527 m, within 500 m 8 / 20, none within 3000 m 3; rate / r_d median 0.66 (net of VAT 0.63)
+
+point set lst_all (all listings inside TTK): 454 nodes; per format allowed: Eurospar 51, Азбука вкуса 88, ВкусВилл 454, Магнит 163, Магнолия 302, Перекрёсток 22, Пятёрочка 134, Супер Лента 42; cache 67,323 pairs, per-store lists 230,485 pairs (5 s)
+
+point set lst_street (street level / basement only): 367 nodes; per format allowed: Eurospar 38, Азбука вкуса 69, ВкусВилл 367, Магнит 128, Магнолия 244, Перекрёсток 18, Пятёрочка 105, Супер Лента 32; cache 54,381 pairs, per-store lists 187,398 pairs (4 s)
+
+=== lst_all / rate listed: 454 points ===
+  BR DIAG     L Пятёрочка    : best listing point Красносельский район gain +15.54 M/mo (strict Красносельский район +17.34, ratio 0.90, 514 m apart); profitable points 37 / 134; overall best move: open Красносельский район
+  BR DIAG     L Магнит       : best listing point Южнопортовый район gain +7.12 M/mo (strict Нижегородский район +15.63, ratio 0.46, 2963 m apart); profitable points 71 / 163; overall best move: open Южнопортовый район
+  BR DIAG     M Магнолия     : best listing point Пресненский район gain +23.60 M/mo (strict Пресненский район +36.96, ratio 0.64, 239 m apart); profitable points 197 / 302; overall best move: open Пресненский район
+  BR DIAG     M Перекрёсток  : best listing point Красносельский район gain +8.23 M/mo (strict Пресненский район +29.44, ratio 0.28, 8230 m apart); profitable points 4 / 22; overall best move: open Красносельский район
+  BR DIAG     M Eurospar     : best listing point Таганский район gain +13.06 M/mo (strict Таганский район +26.40, ratio 0.49, 527 m apart); profitable points 34 / 51; overall best move: open Таганский район
+  BR DIAG     M Супер Лента  : best listing point Таганский район gain +10.40 M/mo (strict Пресненский район +31.51, ratio 0.33, 10471 m apart); profitable points 25 / 42; overall best move: open Таганский район
+  BR DIAG     H ВкусВилл     : best listing point район Хамовники gain +7.63 M/mo (strict район Хамовники +11.44, ratio 0.67, 1828 m apart); profitable points 184 / 454; overall best move: open район Хамовники
+  BR DIAG     H Азбука вкуса : best listing point Даниловский район gain +4.78 M/mo (strict район Арбат +12.81, ratio 0.37, 5758 m apart); profitable points 22 / 88; overall best move: open Даниловский район
+  L DIAG game with exit (6 s): pure equilibria 0 | 6 153 points: ['X5: open Красносельский район; Магнит: open Нижегородский район']
+  H DIAG game with exit (7 s): pure equilibria 1 | 6 153 points: ['ВкусВилл: open район Хамовники; Магнит: open район Арбат']
+     ВкусВилл: open район Хамовники; Магнит: open Даниловский район | M/mo ВкусВилл +1.59; Магнит -3.21
+  M DIAG BR dynamics with exit: 300 starts (21 s) -> 2 equilibria, 0 without convergence | 6 153 points: 4 equilibria
+     [152] Магнолия: open Пресненский район; X5: open Красносельский район; Сладкая жизнь: open Таганский район; Лента: open Таганский район | M/mo Магнолия +10.10; X5 -5.60; Сладкая жизнь -16.52; Лента +0.71
+     [148] Магнолия: open Пресненский район; X5: open Красносельский район; Сладкая жизнь: open район Марьина Роща; Лента: open Таганский район | M/mo Магнолия +3.98; X5 +1.45; Сладкая жизнь -18.60; Лента +3.98
+  BR C0       L Пятёрочка    : best listing point Красносельский район gain +23.33 M/mo (strict Красносельский район +26.21, ratio 0.89, 514 m apart); profitable points 53 / 134; overall best move: open Красносельский район
+  BR C0       L Магнит       : best listing point Южнопортовый район gain +10.86 M/mo (strict Нижегородский район +23.90, ratio 0.45, 2963 m apart); profitable points 94 / 163; overall best move: open Южнопортовый район
+  BR C0       M Магнолия     : best listing point Пресненский район gain +16.09 M/mo (strict Пресненский район +25.70, ratio 0.63, 239 m apart); profitable points 175 / 302; overall best move: open Пресненский район
+  BR C0       M Перекрёсток  : best listing point Красносельский район gain +4.84 M/mo (strict Пресненский район +18.17, ratio 0.27, 8230 m apart); profitable points 3 / 22; overall best move: close Перекрёсток (район Замоскворечье)
+  BR C0       M Eurospar     : best listing point Таганский район gain +8.67 M/mo (strict Таганский район +17.68, ratio 0.49, 527 m apart); profitable points 29 / 51; overall best move: open Таганский район
+  BR C0       M Супер Лента  : best listing point Таганский район gain +6.66 M/mo (strict Пресненский район +20.25, ratio 0.33, 10471 m apart); profitable points 23 / 42; overall best move: close Супер Лента (Пресненский район)
+  BR C0       H ВкусВилл     : best listing point Тверской район gain +13.15 M/mo (strict район Хамовники +19.30, ratio 0.68, 5206 m apart); profitable points 222 / 454; overall best move: open Тверской район
+  BR C0       H Азбука вкуса : best listing point Даниловский район gain +8.61 M/mo (strict район Хамовники +23.04, ratio 0.37, 5778 m apart); profitable points 40 / 88; overall best move: open Даниловский район
+  L C0 game with exit (6 s): pure equilibria 0 | 6 153 points: ['X5: open Красносельский район; Магнит: open Нижегородский район']
+  H C0 game with exit (7 s): pure equilibria 1 | 6 153 points: ['ВкусВилл: open район Хамовники; Магнит: open район Хамовники']
+     ВкусВилл: open Тверской район; Магнит: open Даниловский район | M/mo ВкусВилл +3.28; Магнит -5.98
+  M C0 BR dynamics with exit: 300 starts (21 s) -> 1 equilibria, 0 without convergence | 6 153 points: 4 equilibria
+     [300] Магнолия: open Пресненский район; X5: close Перекрёсток (район Замоскворечье); Сладкая жизнь: open Таганский район; Лента: close Супер Лента (Пресненский район) | M/mo Магнолия +11.63; X5 +3.14; Сладкая жизнь -9.28; Лента +5.22
+  BR DIAG_m12 L Пятёрочка    : best listing point Красносельский район gain +6.83 M/mo (strict - +nan, ratio nan, nan m apart); profitable points 18 / 134; overall best move: open Красносельский район
+  BR DIAG_m12 L Магнит       : best listing point Южнопортовый район gain +2.93 M/mo (strict - +nan, ratio nan, nan m apart); profitable points 39 / 163; overall best move: open Южнопортовый район
+  BR DIAG_m12 M Магнолия     : best listing point Пресненский район gain +10.21 M/mo (strict - +nan, ratio nan, nan m apart); profitable points 147 / 302; overall best move: open Пресненский район
+  BR DIAG_m12 M Перекрёсток  : best listing point Красносельский район gain +2.18 M/mo (strict - +nan, ratio nan, nan m apart); profitable points 2 / 22; overall best move: close Перекрёсток (Пресненский район)
+  BR DIAG_m12 M Eurospar     : best listing point Таганский район gain +5.23 M/mo (strict - +nan, ratio nan, nan m apart); profitable points 20 / 51; overall best move: close Eurospar / Spar (Пресненский район)
+  BR DIAG_m12 M Супер Лента  : best listing point Таганский район gain +3.74 M/mo (strict - +nan, ratio nan, nan m apart); profitable points 15 / 42; overall best move: close Супер Лента (Пресненский район)
+  BR DIAG_m12 H ВкусВилл     : best listing point район Хамовники gain +3.48 M/mo (strict - +nan, ratio nan, nan m apart); profitable points 124 / 454; overall best move: open район Хамовники
+  BR DIAG_m12 H Азбука вкуса : best listing point Даниловский район gain +1.64 M/mo (strict - +nan, ratio nan, nan m apart); profitable points 7 / 88; overall best move: close Азбука вкуса (Тверской район)
+  L DIAG_m12 game with exit (6 s): pure equilibria 0 | 6 153 points: ['no pure equilibrium']
+  H DIAG_m12 game with exit (7 s): pure equilibria 1 | 6 153 points: ['no pure equilibrium']
+     ВкусВилл: open район Хамовники; Магнит: close Азбука вкуса (Тверской район) | M/mo ВкусВилл +4.07; Магнит -0.70
+  M DIAG_m12 BR dynamics with exit: 300 starts (20 s) -> 1 equilibria, 0 without convergence | 6 153 points: 3 equilibria
+     [300] Магнолия: open Пресненский район; X5: close Перекрёсток (Пресненский район); Сладкая жизнь: close Eurospar / Spar (Пресненский район); Лента: close Супер Лента (Пресненский район) | M/mo Магнолия +10.21; X5 +8.05; Сладкая жизнь -4.85; Лента +7.47
+
+=== lst_all / rate novat: 454 points ===
+  BR DIAG     L Пятёрочка    : best listing point Красносельский район gain +15.76 M/mo (strict Красносельский район +17.34, ratio 0.91, 514 m apart); profitable points 40 / 134; overall best move: open Красносельский район
+  BR DIAG     L Магнит       : best listing point Южнопортовый район gain +7.29 M/mo (strict Нижегородский район +15.63, ratio 0.47, 2963 m apart); profitable points 75 / 163; overall best move: open Южнопортовый район
+  BR DIAG     M Магнолия     : best listing point Пресненский район gain +23.98 M/mo (strict Пресненский район +36.96, ratio 0.65, 239 m apart); profitable points 200 / 302; overall best move: open Пресненский район
+  BR DIAG     M Перекрёсток  : best listing point Красносельский район gain +8.85 M/mo (strict Пресненский район +29.44, ratio 0.30, 8230 m apart); profitable points 7 / 22; overall best move: open Красносельский район
+  BR DIAG     M Eurospar     : best listing point Таганский район gain +13.42 M/mo (strict Таганский район +26.40, ratio 0.51, 527 m apart); profitable points 36 / 51; overall best move: open Таганский район
+  BR DIAG     M Супер Лента  : best listing point Таганский район gain +10.83 M/mo (strict Пресненский район +31.51, ratio 0.34, 10471 m apart); profitable points 26 / 42; overall best move: open Таганский район
+  BR DIAG     H ВкусВилл     : best listing point район Хамовники gain +7.70 M/mo (strict район Хамовники +11.44, ratio 0.67, 1828 m apart); profitable points 194 / 454; overall best move: open район Хамовники
+  BR DIAG     H Азбука вкуса : best listing point Даниловский район gain +4.92 M/mo (strict район Арбат +12.81, ratio 0.38, 5758 m apart); profitable points 24 / 88; overall best move: open Даниловский район
+  L DIAG game with exit (6 s): pure equilibria 0 | 6 153 points: ['X5: open Красносельский район; Магнит: open Нижегородский район']
+  H DIAG game with exit (7 s): pure equilibria 1 | 6 153 points: ['ВкусВилл: open район Хамовники; Магнит: open район Арбат']
+     ВкусВилл: open район Хамовники; Магнит: open Даниловский район | M/mo ВкусВилл +1.66; Магнит -3.07
+  M DIAG BR dynamics with exit: 300 starts (21 s) -> 2 equilibria, 0 without convergence | 6 153 points: 4 equilibria
+     [152] Магнолия: open Пресненский район; X5: open Красносельский район; Сладкая жизнь: open Таганский район; Лента: open Таганский район | M/mo Магнолия +10.49; X5 -4.98; Сладкая жизнь -16.16; Лента +1.38
+     [148] Магнолия: open Пресненский район; X5: open Красносельский район; Сладкая жизнь: open район Марьина Роща; Лента: open Таганский район | M/mo Магнолия +4.36; X5 +2.06; Сладкая жизнь -18.38; Лента +4.41
+
+=== lst_street / rate listed: 367 points ===
+  BR DIAG     L Пятёрочка    : best listing point Красносельский район gain +15.54 M/mo (strict Красносельский район +17.34, ratio 0.90, 514 m apart); profitable points 30 / 105; overall best move: open Красносельский район
+  BR DIAG     L Магнит       : best listing point Южнопортовый район gain +7.12 M/mo (strict Нижегородский район +15.63, ratio 0.46, 2963 m apart); profitable points 58 / 128; overall best move: open Южнопортовый район
+  BR DIAG     M Магнолия     : best listing point Таганский район gain +16.62 M/mo (strict Пресненский район +36.96, ratio 0.45, 10610 m apart); profitable points 153 / 244; overall best move: open Таганский район
+  BR DIAG     M Перекрёсток  : best listing point Красносельский район gain +8.23 M/mo (strict Пресненский район +29.44, ratio 0.28, 8230 m apart); profitable points 3 / 18; overall best move: open Красносельский район
+  BR DIAG     M Eurospar     : best listing point Таганский район gain +13.06 M/mo (strict Таганский район +26.40, ratio 0.49, 527 m apart); profitable points 24 / 38; overall best move: open Таганский район
+  BR DIAG     M Супер Лента  : best listing point Таганский район gain +10.40 M/mo (strict Пресненский район +31.51, ratio 0.33, 10471 m apart); profitable points 18 / 32; overall best move: open Таганский район
+  BR DIAG     H ВкусВилл     : best listing point район Хамовники gain +7.63 M/mo (strict район Хамовники +11.44, ratio 0.67, 1828 m apart); profitable points 149 / 367; overall best move: open район Хамовники
+  BR DIAG     H Азбука вкуса : best listing point Даниловский район gain +4.67 M/mo (strict район Арбат +12.81, ratio 0.36, 5758 m apart); profitable points 18 / 69; overall best move: open Даниловский район
+  L DIAG game with exit (5 s): pure equilibria 0 | 6 153 points: ['X5: open Красносельский район; Магнит: open Нижегородский район']
+  H DIAG game with exit (6 s): pure equilibria 1 | 6 153 points: ['ВкусВилл: open район Хамовники; Магнит: open район Арбат']
+     ВкусВилл: open район Хамовники; Магнит: open Даниловский район | M/mo ВкусВилл +1.59; Магнит -3.32
+  M DIAG BR dynamics with exit: 300 starts (24 s) -> 1 equilibria, 0 without convergence | 6 153 points: 4 equilibria
+     [300] Магнолия: open Таганский район; X5: open Красносельский район; Сладкая жизнь: open район Марьина Роща; Лента: open Таганский район | M/mo Магнолия -0.49; X5 -1.43; Сладкая жизнь +5.12; Лента -11.88
+
+written: p7_lst_near.csv, p7_lst_br.csv, p7_lst_eq.csv, p7_dyn_pts_<tag>.csv, p7_dyn_cache_<tag>.npz

@@ -1,0 +1,54 @@
+stores 538; store -> nearest building: median 27 m, p90 61 m
+
+stores with Q = 0 in M0 (no building is nearest; excluded from the log regression): 1 {'Пятёрочка': 1}
+
+teammates' spec (all other chains together): n 537, R2 0.095
+             coef      se       p   effect_%
+const      3.9615  1.2095  0.0011  5153.8490
+n_comp    -0.0750  0.0235  0.0014    -7.2249
+n_own     -0.2728  0.0704  0.0001   -23.8793
+logpop1km  0.4395  0.1122  0.0001    55.2001
+logarea   -0.0843  0.0668  0.2071    -8.0852
+seg_M      0.1187  0.0871  0.1728    12.6053
+seg_H     -0.3091  0.1058  0.0035   -26.5908
+
+split: other chains of the SAME type vs OTHER type: n 537, R2 0.133
+                     coef      se       p   effect_%
+const              3.5279  1.1716  0.0026  3305.3625
+n_same_type_other -0.2891  0.0566  0.0000   -25.1041
+n_other_type      -0.0126  0.0248  0.6102    -1.2558
+n_own             -0.3135  0.0697  0.0000   -26.9126
+logpop1km          0.4630  0.1091  0.0000    58.8814
+logarea           -0.0475  0.0635  0.4551    -4.6352
+seg_M              0.0508  0.0867  0.5577     5.2138
+seg_H             -0.3130  0.1043  0.0027   -26.8764
+
+ratio own / other chains: teammates' spec 3.6; split spec: own / same-type-other 1.08
+means: n_own 0.29, n_same_type_other 0.59, n_other_type 2.12
+
+SORTING (Seim): stores without district shares 0
+  store level: Pr(store is L) on district p_L: +10 p.p. -> +5.1 p.p. (se 1.0, p 0.000); mean p_L at L-stores 0.409 vs others 0.314
+  store level: Pr(store is M) on district p_M: +10 p.p. -> +2.5 p.p. (se 2.8, p 0.379); mean p_M at M-stores 0.329 vs others 0.324
+  store level: Pr(store is H) on district p_H: +10 p.p. -> +3.7 p.p. (se 1.0, p 0.000); mean p_H at H-stores 0.370 vs others 0.304
+  district level (17 districts with >= 5 stores): share of L stores vs p_L: Spearman +0.80 (p 0.000), slope +5.4 p.p. per +10 p.p.
+  district level (17 districts with >= 5 stores): share of M stores vs p_M: Spearman +0.32 (p 0.216), slope +2.9 p.p. per +10 p.p.
+  district level (17 districts with >= 5 stores): share of H stores vs p_H: Spearman +0.77 (p 0.000), slope +4.0 p.p. per +10 p.p.
+
+HOLMES: 12 formats with >= 5 stores in TTK; Spearman(area, median graph distance to own-chain store) +0.22 (p 0.491); log-log slope 0.13
+            format   n   area  nn_own_med
+      Азбука daily  33  200.0       996.0
+          ВкусВилл 139  200.0       583.0
+          Магнолия  78  280.0       678.0
+  Eurospar Express  14  280.0      1014.0
+             Дикси  49  471.0       742.0
+            Магнит  30  480.0      1143.0
+         Пятёрочка 103  561.0       587.0
+      Азбука вкуса  30  721.0      1263.0
+          Eurospar  15  963.0       650.0
+       Супер Лента   9 1184.0      1731.0
+       Перекрёсток  31 1504.0       888.0
+Перекрёсток Select   7 1550.0       884.0
+
+AREA ELASTICITY raw (P4), 10 formats: no FE slope 1.09 (se 0.23, R2 0.74); with segment FE 1.05 (se 0.27, R2 0.82)
+
+AREA ELASTICITY VAT+MOSCOW (P5b), 10 formats: no FE slope 1.26 (se 0.21, R2 0.82); with segment FE 1.23 (se 0.28, R2 0.83)

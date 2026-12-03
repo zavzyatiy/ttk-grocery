@@ -1,0 +1,22 @@
+X5: all capex per new store 2024 62 M / 2025 75 M; national avg selling area 409 / 400 m2 -> 151k / 186k rub per m2
+MGNT: all capex per new store 2024 68 M / 2025 95 M; national avg selling area 347 / 345 m2 -> 196k / 276k rub per m2
+LENT: all capex per new store 2024 13 M / 2025 28 M; national avg selling area 507 / 450 m2 -> 26k / 63k rub per m2
+
+model base: mean of 4 = 202k rub/m2; Пятёрочка 550 m2 x 0.5: 55.6 M -> annuity 0.63 M/mo
+  X5 only 2024: 151k/m2 -> all capex for 550 m2 83 M, x 0.5 = 41.5 M, annuity 0.47 M/mo; equivalent share of the model's 202k = 0.37
+  X5 only 2025: 186k/m2 -> all capex for 550 m2 103 M, x 0.5 = 51.3 M, annuity 0.58 M/mo; equivalent share of the model's 202k = 0.46
+  X5 mean 2024-25: 169k/m2 -> all capex for 550 m2 93 M, x 0.5 = 46.4 M, annuity 0.53 M/mo; equivalent share of the model's 202k = 0.42
+
+consistency: model opening capex 56 M (half of 111 M) vs X5 all capex per opening 62-75 M at ~410 m2 = 83-102 M at 550 m2; half = 42-51 M. Model value is 10-34 % above the X5-only value (Magnit 2025 276k raises the mean).
+
+m* L (DIAG, real start) by capex variant (capex0 = share 0, base = 0.5, capex1 = 1):
+ann_key    who  m_star
+   base     X5    0.17
+   base Магнит    0.78
+   base  total    0.52
+ capex0     X5    0.37
+ capex0 Магнит    0.92
+ capex0  total    0.62
+ capex1     X5    0.04
+ capex1 Магнит    0.69
+ capex1  total    0.36

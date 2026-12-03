@@ -1,0 +1,59 @@
+strict feasible points 6153; buildings 13863
+cache: 1,055,577 building-point pairs in 7 s
+
+=== L: X5 (Пятёрочка) vs Магнит (Магнит); segment demand 504,607 ===
+  status quo shares: X5 0.5444, Магнит 0.4556 (sum 1.000000); check m0_stores Q (in-ring stores): X5 0.5444, Магнит 0.4556
+  DIAG      status quo                                              X5->status quo             Магнит->status quo             | X5  54.44 % (+0.00 pp), Магнит  45.56 % (+0.00 pp)
+  DIAG      only Магнит enters (best reply to X5 status quo)        X5->status quo             Магнит->Нижегородский район    | X5  52.34 % (-2.10 pp), Магнит  47.66 % (+2.10 pp)
+  DIAG      only X5 enters (best reply to Магнит status quo)        X5->Красносельский район   Магнит->status quo             | X5  56.69 % (+2.25 pp), Магнит  43.31 % (-2.25 pp)
+  DIAG      equilibrium 1 of 1                                      X5->Красносельский район   Магнит->Нижегородский район    | X5  54.59 % (+0.15 pp), Магнит  45.41 % (-0.15 pp)
+  C0        status quo                                              X5->status quo             Магнит->status quo             | X5  54.44 % (+0.00 pp), Магнит  45.56 % (+0.00 pp)
+  C0        only Магнит enters (best reply to X5 status quo)        X5->status quo             Магнит->Нижегородский район    | X5  52.34 % (-2.10 pp), Магнит  47.66 % (+2.10 pp)
+  C0        only X5 enters (best reply to Магнит status quo)        X5->Красносельский район   Магнит->status quo             | X5  56.69 % (+2.25 pp), Магнит  43.31 % (-2.25 pp)
+  C0        equilibrium 1 of 1                                      X5->Красносельский район   Магнит->Нижегородский район    | X5  54.59 % (+0.15 pp), Магнит  45.41 % (-0.15 pp)
+  M0        status quo                                              X5->status quo             Магнит->status quo             | X5  54.44 % (+0.00 pp), Магнит  45.56 % (+0.00 pp)
+  M0        only Магнит enters (best reply to X5 status quo)        X5->status quo             Магнит->Нижегородский район    | X5  52.34 % (-2.10 pp), Магнит  47.66 % (+2.10 pp)
+  M0        only X5 enters (best reply to Магнит status quo)        X5->Красносельский район   Магнит->status quo             | X5  56.69 % (+2.25 pp), Магнит  43.31 % (-2.25 pp)
+  M0        equilibrium 1 of 1                                      X5->Красносельский район   Магнит->Нижегородский район    | X5  54.59 % (+0.15 pp), Магнит  45.41 % (-0.15 pp)
+  FMT: no pure equilibrium (counterfactuals only)
+  FMT       status quo                                              X5->status quo             Магнит->status quo             | X5  54.44 % (+0.00 pp), Магнит  45.56 % (+0.00 pp)
+  FMT       only Магнит enters (best reply to X5 status quo)        X5->status quo             Магнит->Нижегородский район    | X5  52.34 % (-2.10 pp), Магнит  47.66 % (+2.10 pp)
+  FMT       only X5 enters (best reply to Магнит status quo)        X5->Красносельский район   Магнит->status quo             | X5  56.69 % (+2.25 pp), Магнит  43.31 % (-2.25 pp)
+  DIAG_m12: no pure equilibrium (counterfactuals only)
+  DIAG_m12  status quo                                              X5->status quo             Магнит->status quo             | X5  54.44 % (+0.00 pp), Магнит  45.56 % (+0.00 pp)
+  DIAG_m12  only Магнит enters (best reply to X5 status quo)        X5->status quo             Магнит->Нижегородский район    | X5  52.34 % (-2.10 pp), Магнит  47.66 % (+2.10 pp)
+  DIAG_m12  only X5 enters (best reply to Магнит status quo)        X5->Красносельский район   Магнит->status quo             | X5  56.69 % (+2.25 pp), Магнит  43.31 % (-2.25 pp)
+  DIAG_m08: no pure equilibrium (counterfactuals only)
+  DIAG_m08  status quo                                              X5->status quo             Магнит->status quo             | X5  54.44 % (+0.00 pp), Магнит  45.56 % (+0.00 pp)
+  DIAG_m08  only Магнит enters (best reply to X5 status quo)        X5->status quo             Магнит->Нижегородский район    | X5  52.34 % (-2.10 pp), Магнит  47.66 % (+2.10 pp)
+  DIAG_m08  only X5 enters (best reply to Магнит status quo)        X5->Красносельский район   Магнит->status quo             | X5  56.69 % (+2.25 pp), Магнит  43.31 % (-2.25 pp)
+
+=== H: ВкусВилл (ВкусВилл) vs Магнит (Азбука вкуса); segment demand 471,119 ===
+  status quo shares: ВкусВилл 0.6998, Магнит 0.3002 (sum 1.000000); check m0_stores Q (in-ring stores): ВкусВилл 0.6998, Магнит 0.3002
+  DIAG      status quo                                              ВкусВилл->status quo             Магнит->status quo             | ВкусВилл  69.98 % (+0.00 pp), Магнит  30.02 % (+0.00 pp)
+  DIAG      only Магнит enters (best reply to ВкусВилл status quo)  ВкусВилл->status quo             Магнит->район Арбат            | ВкусВилл  68.44 % (-1.54 pp), Магнит  31.56 % (+1.54 pp)
+  DIAG      only ВкусВилл enters (best reply to Магнит status quo)  ВкусВилл->район Хамовники        Магнит->status quo             | ВкусВилл  71.17 % (+1.19 pp), Магнит  28.83 % (-1.19 pp)
+  DIAG      equilibrium 1 of 1                                      ВкусВилл->район Хамовники        Магнит->район Арбат            | ВкусВилл  69.63 % (-0.35 pp), Магнит  30.37 % (+0.35 pp)
+  C0        status quo                                              ВкусВилл->status quo             Магнит->status quo             | ВкусВилл  69.98 % (+0.00 pp), Магнит  30.02 % (+0.00 pp)
+  C0        only Магнит enters (best reply to ВкусВилл status quo)  ВкусВилл->status quo             Магнит->район Хамовники        | ВкусВилл  68.42 % (-1.55 pp), Магнит  31.58 % (+1.55 pp)
+  C0        only ВкусВилл enters (best reply to Магнит status quo)  ВкусВилл->район Хамовники        Магнит->status quo             | ВкусВилл  71.17 % (+1.19 pp), Магнит  28.83 % (-1.19 pp)
+  C0        equilibrium 1 of 1                                      ВкусВилл->район Хамовники        Магнит->район Хамовники        | ВкусВилл  69.61 % (-0.37 pp), Магнит  30.39 % (+0.37 pp)
+  M0        status quo                                              ВкусВилл->status quo             Магнит->status quo             | ВкусВилл  69.98 % (+0.00 pp), Магнит  30.02 % (+0.00 pp)
+  M0        only Магнит enters (best reply to ВкусВилл status quo)  ВкусВилл->status quo             Магнит->район Хамовники        | ВкусВилл  68.42 % (-1.55 pp), Магнит  31.58 % (+1.55 pp)
+  M0        only ВкусВилл enters (best reply to Магнит status quo)  ВкусВилл->район Хамовники        Магнит->status quo             | ВкусВилл  71.17 % (+1.19 pp), Магнит  28.83 % (-1.19 pp)
+  M0        equilibrium 1 of 1                                      ВкусВилл->район Хамовники        Магнит->район Хамовники        | ВкусВилл  69.61 % (-0.37 pp), Магнит  30.39 % (+0.37 pp)
+  FMT       status quo                                              ВкусВилл->status quo             Магнит->status quo             | ВкусВилл  69.98 % (+0.00 pp), Магнит  30.02 % (+0.00 pp)
+  FMT       only Магнит enters (best reply to ВкусВилл status quo)  ВкусВилл->status quo             Магнит->район Хамовники        | ВкусВилл  68.42 % (-1.55 pp), Магнит  31.58 % (+1.55 pp)
+  FMT       only ВкусВилл enters (best reply to Магнит status quo)  ВкусВилл->район Хамовники        Магнит->status quo             | ВкусВилл  71.17 % (+1.19 pp), Магнит  28.83 % (-1.19 pp)
+  FMT       equilibrium 1 of 1                                      ВкусВилл->район Хамовники        Магнит->район Хамовники        | ВкусВилл  69.61 % (-0.37 pp), Магнит  30.39 % (+0.37 pp)
+  DIAG_m12: no pure equilibrium (counterfactuals only)
+  DIAG_m12  status quo                                              ВкусВилл->status quo             Магнит->status quo             | ВкусВилл  69.98 % (+0.00 pp), Магнит  30.02 % (+0.00 pp)
+  DIAG_m12  only Магнит enters (best reply to ВкусВилл status quo)  ВкусВилл->status quo             Магнит->Даниловский район      | ВкусВилл  68.48 % (-1.50 pp), Магнит  31.52 % (+1.50 pp)
+  DIAG_m12  only ВкусВилл enters (best reply to Магнит status quo)  ВкусВилл->район Хамовники        Магнит->status quo             | ВкусВилл  71.17 % (+1.19 pp), Магнит  28.83 % (-1.19 pp)
+  DIAG_m08: no pure equilibrium (counterfactuals only)
+  DIAG_m08  status quo                                              ВкусВилл->status quo             Магнит->status quo             | ВкусВилл  69.98 % (+0.00 pp), Магнит  30.02 % (+0.00 pp)
+  DIAG_m08  only Магнит enters (best reply to ВкусВилл status quo)  ВкусВилл->status quo             Магнит->Даниловский район      | ВкусВилл  68.48 % (-1.50 pp), Магнит  31.52 % (+1.50 pp)
+  DIAG_m08  only ВкусВилл enters (best reply to Магнит status quo)  ВкусВилл->район Хамовники        Магнит->status quo             | ВкусВилл  71.17 % (+1.19 pp), Магнит  28.83 % (-1.19 pp)
+
+checks passed: equilibria = p7_full_eq.csv; one-entrant losses = react 'loss'
+written: p7_eq_shares.csv, p7_eq_shares_log.txt

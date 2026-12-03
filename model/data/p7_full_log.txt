@@ -1,0 +1,79 @@
+strategies per chain: status quo + 6153 strict feasible points; buildings 13863
+cache: 1,055,577 building-point pairs in 7 s (76 points per building)
+  check L: max |dQ cache - p7_feasible| = 0.000000
+  check M: max |dQ cache - p7_feasible| = 0.000000
+  check H: max |dQ cache - p7_feasible| = 0.000000
+
+=== status quo (no rival entry): entry optimal iff rho > rho* = min_x r S / (MU cap_others) ===
+  L X5/Пятёрочка: rho* 612 ₽/buyer at Красносельский район (cap 11,360); rho*/rho: DIAG 0.09, C0 0.06, M0 0.03, FMT 0.08, DIAG_m12 0.19, DIAG_m08 0.28
+     capacity check: best new Пятёрочка (DIAG) sells 96.0 M₽/mo = 4.7 x the reported average Пятёрочка (20.4 M₽/mo)
+  L Магнит/Магнит: rho* 645 ₽/buyer at Донской район (cap 7,199); rho*/rho: DIAG 0.10, C0 0.07, M0 0.03, FMT 0.12, DIAG_m12 0.20, DIAG_m08 0.30
+     capacity check: best new Магнит (DIAG) sells 71.1 M₽/mo = 4.5 x the reported average Магнит (15.8 M₽/mo)
+  M Магнолия/Магнолия: rho* 622 ₽/buyer at район Дорогомилово (cap 5,355); rho*/rho: DIAG 0.04, C0 0.06, M0 0.03, FMT 0.14, DIAG_m12 0.09, DIAG_m08 0.13
+     capacity check: best new Магнолия (DIAG) sells 154.5 M₽/mo = 10.9 x the reported average Магнолия (14.1 M₽/mo)
+  M X5/Перекрёсток: rho* 2,663 ₽/buyer at район Дорогомилово (cap 6,926); rho*/rho: DIAG 0.18, C0 0.26, M0 0.12, FMT 0.12, DIAG_m12 0.38, DIAG_m08 0.57
+     capacity check: best new Перекрёсток (DIAG) sells 154.5 M₽/mo = 2.3 x the reported average Перекрёсток (68.1 M₽/mo)
+  M Сладкая жизнь/Eurospar: rho* 1,657 ₽/buyer at район Дорогомилово (cap 7,183); rho*/rho: DIAG 0.11, C0 0.16, M0 0.07, FMT 0.04, DIAG_m12 0.24, DIAG_m08 0.35
+     capacity check: best new Eurospar (DIAG) sells 119.6 M₽/mo = 0.9 x the reported average Eurospar (131.4 M₽/mo)
+  M Лента/Супер Лента: rho* 1,988 ₽/buyer at район Дорогомилово (cap 7,183); rho*/rho: DIAG 0.14, C0 0.19, M0 0.09, FMT 0.17, DIAG_m12 0.28, DIAG_m08 0.42
+     capacity check: best new Супер Лента (DIAG) sells 154.5 M₽/mo = 4.4 x the reported average Супер Лента (35.5 M₽/mo)
+  H ВкусВилл/ВкусВилл: rho* 683 ₽/buyer at район Хамовники (cap 5,602); rho*/rho: DIAG 0.08, C0 0.05, M0 0.02, FMT 0.24, DIAG_m12 0.16, DIAG_m08 0.24
+     capacity check: best new ВкусВилл (DIAG) sells 57.3 M₽/mo = 8.6 x the reported average ВкусВилл (6.6 M₽/mo)
+  H Магнит/Азбука вкуса: rho* 1,714 ₽/buyer at Даниловский район (cap 7,056); rho*/rho: DIAG 0.19, C0 0.12, M0 0.05, FMT 0.07, DIAG_m12 0.40, DIAG_m08 0.61
+     capacity check: best new Азбука вкуса (DIAG) sells 65.8 M₽/mo = 1.3 x the reported average Азбука вкуса (51.5 M₽/mo)
+
+=== L: reaction functions X5 and Магнит on 6154 choices each: 89 s ===
+  DIAG: pure equilibria 1; status quo is the best reply to 0 / 0 of rival choices
+     X5 -> Красносельский район, Магнит -> Нижегородский район | payoff vs status quo M₽/mo: X5 -0.45, Магнит -3.44
+  C0: pure equilibria 1; status quo is the best reply to 0 / 0 of rival choices
+     X5 -> Красносельский район, Магнит -> Нижегородский район | payoff vs status quo M₽/mo: X5 +0.15, Магнит -4.04
+  M0: pure equilibria 1; status quo is the best reply to 0 / 0 of rival choices
+     X5 -> Красносельский район, Магнит -> Нижегородский район | payoff vs status quo M₽/mo: X5 +2.40, Магнит -6.30
+  FMT: pure equilibria 0; status quo is the best reply to 0 / 0 of rival choices
+  DIAG_m12: pure equilibria 0; status quo is the best reply to 0 / 0 of rival choices
+  DIAG_m08: pure equilibria 0; status quo is the best reply to 0 / 0 of rival choices
+
+=== H: reaction functions ВкусВилл and Магнит on 6154 choices each: 60 s ===
+  DIAG: pure equilibria 1; status quo is the best reply to 0 / 0 of rival choices
+     ВкусВилл -> район Хамовники, Магнит -> район Арбат | payoff vs status quo M₽/mo: ВкусВилл -4.61, Магнит +0.41
+  C0: pure equilibria 1; status quo is the best reply to 0 / 0 of rival choices
+     ВкусВилл -> район Хамовники, Магнит -> район Хамовники | payoff vs status quo M₽/mo: ВкусВилл -7.18, Магнит +2.78
+  M0: pure equilibria 1; status quo is the best reply to 0 / 0 of rival choices
+     ВкусВилл -> район Хамовники, Магнит -> район Хамовники | payoff vs status quo M₽/mo: ВкусВилл -14.62, Магнит +10.22
+  FMT: pure equilibria 1; status quo is the best reply to 0 / 0 of rival choices
+     ВкусВилл -> район Хамовники, Магнит -> район Хамовники | payoff vs status quo M₽/mo: ВкусВилл -2.16, Магнит +6.52
+  DIAG_m12: pure equilibria 0; status quo is the best reply to 0 / 0 of rival choices
+  DIAG_m08: pure equilibria 0; status quo is the best reply to 0 / 0 of rival choices
+
+=== M DIAG: 400 random starts in 40 s -> 4 distinct equilibria, 0 runs without convergence in 60 rounds ===
+     [298 starts] Магнолия→Пресненский район; X5→район Дорогомилово; Сладкая жизнь→Таганский район; Лента→район Дорогомилово | M₽/mo: Магнолия -11.36; X5 +0.96; Сладкая жизнь -12.22; Лента +9.27
+     [68 starts] Магнолия→Пресненский район; X5→Таганский район; Сладкая жизнь→район Дорогомилово; Лента→район Дорогомилово | M₽/mo: Магнолия -12.21; X5 +7.34; Сладкая жизнь -15.58; Лента +6.82
+     [31 starts] Магнолия→Пресненский район; X5→Таганский район; Сладкая жизнь→район Дорогомилово; Лента→район Дорогомилово | M₽/mo: Магнолия -12.21; X5 +7.34; Сладкая жизнь -16.07; Лента +7.31
+     [3 starts] Магнолия→Пресненский район; X5→район Дорогомилово; Сладкая жизнь→Таганский район; Лента→район Дорогомилово | M₽/mo: Магнолия -22.94; X5 +13.19; Сладкая жизнь -12.22; Лента +8.63
+
+=== M C0: 400 random starts in 39 s -> 4 distinct equilibria, 0 runs without convergence in 60 rounds ===
+     [298 starts] Магнолия→Пресненский район; X5→район Дорогомилово; Сладкая жизнь→Таганский район; Лента→район Дорогомилово | M₽/mo: Магнолия -8.53; X5 -0.66; Сладкая жизнь -9.68; Лента +5.53
+     [67 starts] Магнолия→Пресненский район; X5→Таганский район; Сладкая жизнь→район Дорогомилово; Лента→район Дорогомилово | M₽/mo: Магнолия -9.13; X5 +3.62; Сладкая жизнь -11.90; Лента +3.79
+     [32 starts] Магнолия→Пресненский район; X5→Таганский район; Сладкая жизнь→район Дорогомилово; Лента→район Дорогомилово | M₽/mo: Магнолия -9.13; X5 +3.62; Сладкая жизнь -12.25; Лента +4.14
+     [3 starts] Магнолия→Пресненский район; X5→район Дорогомилово; Сладкая жизнь→Таганский район; Лента→район Дорогомилово | M₽/mo: Магнолия -16.74; X5 +8.00; Сладкая жизнь -9.68; Лента +5.08
+
+=== M M0: 400 random starts in 44 s -> 2 distinct equilibria, 0 runs without convergence in 60 rounds ===
+     [312 starts] Магнолия→Пресненский район; X5→район Дорогомилово; Сладкая жизнь→Таганский район; Лента→район Дорогомилово | M₽/mo: Магнолия -16.73; X5 +4.06; Сладкая жизнь -17.05; Лента +16.39
+     [88 starts] Магнолия→Пресненский район; X5→Таганский район; Сладкая жизнь→район Дорогомилово; Лента→район Дорогомилово | M₽/mo: Магнолия -18.06; X5 +14.42; Сладкая жизнь -22.56; Лента +12.57
+
+=== M FMT: 400 random starts in 66 s -> 1 distinct equilibria, 0 runs without convergence in 60 rounds ===
+     [400 starts] Магнолия→Пресненский район; X5→район Дорогомилово; Сладкая жизнь→Таганский район; Лента→район Дорогомилово | M₽/mo: Магнолия -4.52; X5 +3.55; Сладкая жизнь -26.70; Лента +6.77
+
+=== M DIAG_m12: 400 random starts in 40 s -> 4 distinct equilibria, 0 runs without convergence in 60 rounds ===
+     [298 starts] Магнолия→Пресненский район; X5→район Дорогомилово; Сладкая жизнь→Таганский район; Лента→район Дорогомилово | M₽/mo: Магнолия -6.31; X5 -1.93; Сладкая жизнь -7.68; Лента +2.59
+     [67 starts] Магнолия→Пресненский район; X5→Таганский район; Сладкая жизнь→район Дорогомилово; Лента→район Дорогомилово | M₽/mo: Магнолия -6.72; X5 +0.70; Сладкая жизнь -9.02; Лента +1.42
+     [32 starts] Магнолия→Пресненский район; X5→Таганский район; Сладкая жизнь→район Дорогомилово; Лента→район Дорогомилово | M₽/mo: Магнолия -6.72; X5 +0.70; Сладкая жизнь -9.26; Лента +1.65
+     [3 starts] Магнолия→Пресненский район; X5→район Дорогомилово; Сладкая жизнь→Таганский район; Лента→район Дорогомилово | M₽/mo: Магнолия -11.87; X5 +3.93; Сладкая жизнь -7.68; Лента +2.29
+
+=== M DIAG_m08: 400 random starts in 38 s -> 4 distinct equilibria, 0 runs without convergence in 60 rounds ===
+     [213 starts] Магнолия→Пресненский район; X5→район Дорогомилово; Сладкая жизнь→Таганский район; Лента→район Дорогомилово | M₽/mo: Магнолия -4.76; X5 -2.83; Сладкая жизнь -6.29; Лента +0.54
+     [137 starts] Магнолия→Пресненский район; X5→Таганский район; Сладкая жизнь→район Дорогомилово; Лента→район Дорогомилово | M₽/mo: Магнолия -5.04; X5 -1.34; Сладкая жизнь -7.01; Лента -0.25
+     [48 starts] Магнолия→Пресненский район; X5→Таганский район; Сладкая жизнь→район Дорогомилово; Лента→район Дорогомилово | M₽/mo: Магнолия -5.04; X5 -1.34; Сладкая жизнь -7.17; Лента -0.09
+     [2 starts] Магнолия→Пресненский район; X5→район Дорогомилово; Сладкая жизнь→Таганский район; Лента→район Дорогомилово | M₽/mo: Магнолия -8.47; X5 +1.08; Сладкая жизнь -6.29; Лента +0.34
+
+written: p7_full_react_L.csv, p7_full_react_H.csv, p7_full_eq.csv, p7_full_statusquo.csv

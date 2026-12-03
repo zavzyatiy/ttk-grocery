@@ -1,0 +1,24 @@
+stores in calib_dist: 538; buildings: 13863
+stores nearest to no building (skipped in closures): 2 -> closures run on 536
+
+70000001028341744 | ВкусВилл | ВкусВилл | seg H | ВкусВилл | Мещанский район | <адрес> | area 200.0 | F_month 911667
+   straight-line 19 m: 70000001030360796 | Азбука daily | Магнит | <адрес>
+   straight-line 650 m: 70000001026769486 | ВкусВилл | ВкусВилл | <адрес>
+   straight-line 786 m: 70000001031156970 | ВкусВилл | ВкусВилл | <адрес>
+   5 buildings where j comes closest to being nearest: walking dist to j, to current nearest, nearest store:
+      bld 6488: 563 m vs 545 m -> Азбука daily 70000001030360796 (<адрес>), same owner: False
+      bld 5251: 567 m vs 548 m -> Азбука daily 70000001030360796 (<адрес>), same owner: False
+      bld 6403: 718 m vs 699 m -> Азбука daily 70000001030360796 (<адрес>), same owner: False
+      bld 1439: 395 m vs 376 m -> Азбука daily 70000001030360796 (<адрес>), same owner: False
+      bld 6489: 308 m vs 290 m -> Азбука daily 70000001030360796 (<адрес>), same owner: False
+
+70000001099379892 | Пятёрочка | Пятёрочка | seg L | X5 | Донской район | <адрес> | area 550.0 | F_month 1329167
+   straight-line 119 m: 4504128908709286 | Магнит | Магнит | <адрес>
+   straight-line 186 m: 4504128908476062 | Дикси | Магнит | <адрес>
+   straight-line 191 m: 70000001045892357 | Пятёрочка | X5 | <адрес>
+   5 buildings where j comes closest to being nearest: walking dist to j, to current nearest, nearest store:
+      bld 13139: 185 m vs 171 m -> Магнит 4504128908709286 (<адрес>), same owner: False
+      bld 13140: 233 m vs 182 m -> Магнит 4504128908709286 (<адрес>), same owner: False
+      bld 3743: 1078 m vs 1021 m -> Пятёрочка 70000001045892357 (<адрес>), same owner: True
+      bld 11784: 1091 m vs 1033 m -> Пятёрочка 70000001045892357 (<адрес>), same owner: True
+      bld 11852: 1120 m vs 1062 m -> Пятёрочка 70000001045892357 (<адрес>), same owner: True

@@ -1,0 +1,68 @@
+key,region,year,value,unit,source
+x5_stores,CFD,2017,4607,stores eop,Pyaterochka; X5 AR2017 Geography of operations p.47 (x5_ar2017_geography.pdf)
+x5_stores,VFD,2017,3038,stores eop,Pyaterochka; same
+x5_stores,NWFD,2017,1333,stores eop,Pyaterochka; same
+x5_stores,UFD,2017,951,stores eop,Pyaterochka; same
+x5_stores,SFD,2017,841,stores eop,Pyaterochka; same
+x5_stores,SibFD,2017,277,stores eop,Pyaterochka; same
+x5_stores,NCFD,2017,178,stores eop,Pyaterochka; same
+x5_sales,CFD,2017,51.9,% of net retail sales,Pyaterochka net retail sales by region; X5 AR2017 Pyaterochka (x5_ar2017_pyaterochka.pdf)
+x5_sales,VFD,2017,20.1,%,same
+x5_sales,NWFD,2017,14.7,%,same
+x5_sales,UFD,2017,6.8,%,same
+x5_sales,SFD,2017,4.9,%,same
+x5_sales,SibFD,2017,0.7,%,same
+x5_sales,NCFD,2017,0.9,%,same
+pk_stores,CFD,2017,389,stores eop,Perekrestok; X5 AR2017 Geography of operations p.47
+pk_stores,VFD,2017,107,stores eop,Perekrestok; same
+pk_stores,NWFD,2017,65,stores eop,Perekrestok; same
+pk_stores,UFD,2017,40,stores eop,Perekrestok; same
+pk_stores,SFD,2017,28,stores eop,Perekrestok; same
+pk_stores,SibFD,2017,0,stores eop,Perekrestok; same
+pk_stores,NCFD,2017,9,stores eop,Perekrestok; same
+pk_sales,CFD,2017,72.2,%,Perekrestok net retail sales by region; X5 AR2017 Perekrestok (x5_ar2017_perekrestok.pdf)
+pk_sales,NWFD,2017,10.5,%,same
+pk_sales,VFD,2017,9.9,%,same
+pk_sales,SFD,2017,3.5,%,same
+pk_sales,UFD,2017,3.2,%,same
+pk_sales,NCFD,2017,0.7,%,same
+turn_pc,RF,2015,187304,rub/yr per capita,Rosstat Regiony Rossii 2025 t.16.3
+turn_pc,RF,2020,229329,rub,same
+turn_pc,RF,2024,381779,rub,same
+turn_pc,CFD,2015,234797,rub,same
+turn_pc,CFD,2020,293453,rub,same
+turn_pc,NWFD,2015,187827,rub,same
+turn_pc,NWFD,2020,244961,rub,same
+turn_pc,SFD,2015,184052,rub,same (SFD boundaries per footnote 1)
+turn_pc,SFD,2020,211077,rub,same
+turn_pc,NCFD,2015,153961,rub,same
+turn_pc,NCFD,2020,158856,rub,same
+turn_pc,VFD,2015,164317,rub,same
+turn_pc,VFD,2020,198152,rub,same
+turn_pc,UFD,2015,202182,rub,same
+turn_pc,UFD,2020,229281,rub,same
+turn_pc,SibFD,2015,142402,rub,same (SibFD boundaries per footnote 2; 2018 change)
+turn_pc,SibFD,2020,173749,rub,same
+turn_pc,Moscow,2015,351042,rub,same
+turn_pc,Moscow,2020,399328,rub,same
+turn_pc,Moscow,2024,568145,rub,same
+food_sh,RF,2015,48.7,% food incl. drinks & tobacco,Rosstat Regiony Rossii 2025 t.16.9
+food_sh,RF,2020,49.0,%,same
+food_sh,RF,2024,47.3,%,same
+food_sh,CFD,2015,50.3,%,same
+food_sh,CFD,2020,50.7,%,same
+food_sh,NWFD,2015,45.9,%,same
+food_sh,NWFD,2020,44.9,%,same
+food_sh,SFD,2015,46.6,%,same
+food_sh,SFD,2020,46.5,%,same
+food_sh,NCFD,2015,49.9,%,same
+food_sh,NCFD,2020,51.7,%,same
+food_sh,VFD,2015,48.2,%,same
+food_sh,VFD,2020,48.2,%,same
+food_sh,UFD,2015,47.6,%,same
+food_sh,UFD,2020,47.8,%,same
+food_sh,SibFD,2015,48.0,%,same
+food_sh,SibFD,2020,47.8,%,same
+food_sh,Moscow,2015,53.2,%,same
+food_sh,Moscow,2020,53.9,%,same
+food_sh,Moscow,2024,49.4,%,same

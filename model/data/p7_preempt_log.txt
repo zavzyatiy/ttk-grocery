@@ -1,0 +1,29 @@
+DIAG (13 s): exit pays with rivals passive 231 / 536; with the rival's reply 225; preemption value median 0.00 M₽/mo, p90 0.00, zero for 97% of stores
+    X5: stores 140, exit pays 85 -> 84, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    ВкусВилл: stores 138, exit pays 60 -> 56, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Лента: stores 9, exit pays 2 -> 2, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Магнит: stores 142, exit pays 53 -> 53, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Магнолия: stores 78, exit pays 20 -> 20, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Сладкая жизнь: stores 29, exit pays 11 -> 10, median preemption 0.00 M₽/mo; typical rival reply: status quo
+C0 (11 s): exit pays with rivals passive 215 / 536; with the rival's reply 209; preemption value median 0.00 M₽/mo, p90 0.00, zero for 97% of stores
+    X5: stores 140, exit pays 79 -> 77, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    ВкусВилл: stores 138, exit pays 53 -> 50, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Лента: stores 9, exit pays 4 -> 4, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Магнит: stores 142, exit pays 41 -> 41, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Магнолия: stores 78, exit pays 22 -> 22, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Сладкая жизнь: stores 29, exit pays 16 -> 15, median preemption 0.00 M₽/mo; typical rival reply: status quo
+DIAG_m12 (11 s): exit pays with rivals passive 351 / 536; with the rival's reply 343; preemption value median 0.00 M₽/mo, p90 0.00, zero for 97% of stores
+    X5: stores 140, exit pays 118 -> 116, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    ВкусВилл: stores 138, exit pays 86 -> 82, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Лента: stores 9, exit pays 5 -> 5, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Магнит: stores 142, exit pays 95 -> 95, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Магнолия: stores 78, exit pays 31 -> 29, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Сладкая жизнь: stores 29, exit pays 16 -> 16, median preemption 0.00 M₽/mo; typical rival reply: status quo
+DIAG_m08 (11 s): exit pays with rivals passive 408 / 536; with the rival's reply 400; preemption value median 0.00 M₽/mo, p90 0.00, zero for 97% of stores
+    X5: stores 140, exit pays 127 -> 125, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    ВкусВилл: stores 138, exit pays 103 -> 100, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Лента: stores 9, exit pays 7 -> 7, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Магнит: stores 142, exit pays 114 -> 114, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Магнолия: stores 78, exit pays 38 -> 36, median preemption 0.00 M₽/mo; typical rival reply: status quo
+    Сладкая жизнь: stores 29, exit pays 19 -> 18, median preemption 0.00 M₽/mo; typical rival reply: status quo
+written: p7_exit_preempt.csv

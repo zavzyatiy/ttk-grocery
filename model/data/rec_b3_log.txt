@@ -1,0 +1,37 @@
+smart-lab IFRS rows (bn rub, stores, th. m2):
+ticker  year  amortization  ebitda  employment_expenses  gross_margin  number_of_stores  opex  revenue  stores_square
+  LENT  2024          23.1    68.1                 69.8          21.7            5149.0 158.8    888.3         2610.0
+  LENT  2025          26.3    83.7                 94.4          22.9            6760.0 207.0   1104.0         3043.0
+  MGNT  2024         147.0   171.9                355.9          22.5           31482.0 585.9   3043.0        10934.0
+  MGNT  2025         166.3   169.3                426.0          22.5           33440.0 707.6   3509.0        11544.0
+    X5  2024         181.3   256.2                410.0          24.0           27015.0 806.4   3908.0        11062.0
+    X5  2025         193.0   285.0                498.5          23.8           29790.0 966.6   4642.0        11912.0
+
+model stores: 538
+
+X5 2025: cash opex 773.6 bn = 16.7% of revenue; stores 29790, selling space 11.91 M m2 (avg 400 m2); per store 2.16 M/mo (staff 1.39); per m2 5412 rub/mo (staff 3487); opex incl. D&A per store 2.70 M/mo
+   Пятёрочка: TTK stores 103, area median 550 m2, r_d median 4200, rent median 2.31 M/mo -> m per store 0.94, per m2 x area 1.29; staff only 0.60 / 0.83
+   Перекрёсток: TTK stores 31, area median 1550 m2, r_d median 4558, rent median 6.97 M/mo -> m per store 0.31, per m2 x area 1.20; staff only 0.20 / 0.77
+
+MGNT 2025: cash opex 541.3 bn = 15.4% of revenue; stores 33440, selling space 11.54 M m2 (avg 345 m2); per store 1.35 M/mo (staff 1.06); per m2 3908 rub/mo (staff 3075); opex incl. D&A per store 1.76 M/mo
+   Магнит: TTK stores 30, area median 480 m2, r_d median 4379, rent median 2.10 M/mo -> m per store 0.64, per m2 x area 0.89; staff only 0.51 / 0.70
+
+LENT 2025: cash opex 180.7 bn = 16.4% of revenue; stores 6760, selling space 3.04 M m2 (avg 450 m2); per store 2.23 M/mo (staff 1.16); per m2 4949 rub/mo (staff 2585); opex incl. D&A per store 2.55 M/mo
+   Супер Лента: TTK stores 9, area median 1200 m2, r_d median 4142, rent median 4.97 M/mo -> m per store 0.45, per m2 x area 1.19; staff only 0.23 / 0.62
+
+range m (cash opex, both scalings, all formats): 0.31 - 1.29; L formats (Пятёрочка, Магнит): 0.64 - 1.29
+
+p7_dyn_implied.csv (m* from dynamics) head:
+seg model ann_key start      who  real   m_star    n_at_m0  n_at_mmax
+  H    C0    base empty ВкусВилл   139 2.093864 347.369333  75.862000
+  H    C0    base empty   Магнит    63 0.387469  76.860667   7.222667
+  H    C0    base empty    total   202 1.387669 424.230000  83.084667
+  H    C0    base  real ВкусВилл   139 3.504601 353.162000 119.112667
+  H    C0    base  real   Магнит    63 0.235490  86.502667  33.698000
+  H    C0    base  real    total   202 2.381637 439.664667 152.810667
+  H  DIAG    base empty ВкусВилл   139 0.905694 217.280000  43.404667
+  H  DIAG    base empty   Магнит    63      NaN  56.074667   5.492000
+  H  DIAG    base empty    total   202 0.429603 273.354667  48.896667
+  H  DIAG    base  real ВкусВилл   139 1.737950 253.132000  91.439333
+  H  DIAG    base  real   Магнит    63      NaN  54.798000  14.365333
+  H  DIAG    base  real    total   202 0.994339 307.930000 105.804667

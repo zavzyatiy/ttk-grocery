@@ -1,0 +1,134 @@
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<dynamic-code>:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+54 traces x 3000 rounds in 2777 s
+seg  m_mult start  seed  steady_at  burn  tail_mean  tail_sd  mean_1000_2000  mean_2000_3000
+  H     0.0 empty     0        NaN   400      279.4      0.9           279.4           279.4
+  H     0.0 empty     1        NaN  1300      280.9      1.0           279.6           280.9
+  H     0.0 empty     2        NaN   200      265.3      1.0           265.3           265.3
+  H     0.0  real     0        NaN   800      309.3      1.0           308.8           309.3
+  H     0.0  real     1        NaN   700      309.7      1.2           309.3           309.7
+  H     0.0  real     2        NaN   600      305.8      1.2           305.7           305.8
+  H     1.0 empty     0        NaN   200      151.1      1.0           151.0           151.1
+  H     1.0 empty     1        NaN   200      149.0      1.0           149.0           149.0
+  H     1.0 empty     2        NaN   100      150.8      1.0           150.9           150.8
+  H     1.0  real     0        NaN   300      199.4      1.1           199.4           199.4
+  H     1.0  real     1        NaN     0      203.7      1.0           203.7           203.7
+  H     1.0  real     2        NaN   100      201.7      1.2           201.4           201.7
+  H     4.0 empty     0        NaN   700       75.8      1.0            76.0            75.8
+  H     4.0 empty     1        NaN   500       73.3      1.0            73.3            73.3
+  H     4.0 empty     2        NaN   100       66.8      1.0            66.8            66.8
+  H     4.0  real     0        NaN  1600      128.1      1.0           126.7           128.1
+  H     4.0  real     1        NaN   100      132.9      1.0           132.9           132.9
+  H     4.0  real     2        NaN   100      132.9      1.0           132.9           132.9
+  L     0.0 empty     0        NaN   200      268.6      0.9           268.6           268.6
+  L     0.0 empty     1        NaN   200      265.4      0.9           265.4           265.4
+  L     0.0 empty     2        NaN   200      267.4      0.9           267.4           267.4
+  L     0.0  real     0        NaN   100      238.3      1.1           238.3           238.3
+  L     0.0  real     1        NaN   100      239.3      1.0           239.3           239.3
+  L     0.0  real     2        NaN   100      238.3      1.1           238.3           238.3
+  L     1.0 empty     0        NaN   100      158.3      1.4           158.3           158.3
+  L     1.0 empty     1        NaN   100      157.4      0.9           157.4           157.4
+  L     1.0 empty     2        NaN   100      157.4      0.9           157.4           157.4
+  L     1.0  real     0        NaN   100      135.7      0.7           135.7           135.7
+  L     1.0  real     1        NaN   100      135.7      0.7           135.7           135.7
+  L     1.0  real     2        NaN   100      139.2      1.0           139.2           139.2
+  L     4.0 empty     0        NaN   100       73.0      1.0            73.0            73.0
+  L     4.0 empty     1        NaN   100       69.3      0.9            69.3            69.3
+  L     4.0 empty     2        NaN   100       74.0      1.0            74.0            74.0
+  L     4.0  real     0        NaN   100       62.4      0.8            62.4            62.4
+  L     4.0  real     1        NaN   100       63.2      1.0            63.2            63.2
+  L     4.0  real     2        NaN   100       61.1      1.0            61.0            61.1
+  M     0.0 empty     0        NaN   300      308.2      0.7           308.3           308.2
+  M     0.0 empty     1        NaN   300      306.2      1.1           306.1           306.2
+  M     0.0 empty     2        NaN   500      311.2      0.9           311.2           311.2
+  M     0.0  real     0        NaN   300      329.0      0.8           329.0           329.0
+  M     0.0  real     1        NaN   300      322.5      0.9           322.6           322.5
+  M     0.0  real     2        NaN   400      323.0      1.0           323.0           323.0
+  M     1.0 empty     0        NaN   200      182.0      0.8           182.0           182.0
+  M     1.0 empty     1        NaN   700      181.1      1.0           181.1           181.1
+  M     1.0 empty     2        NaN   200      182.0      0.8           182.0           182.0
+  M     1.0  real     0        NaN   100      196.5      1.0           196.6           196.5
+  M     1.0  real     1        NaN   100      200.5      1.0           200.4           200.5
+  M     1.0  real     2        NaN  1600      195.8      1.1           197.5           195.8
+  M     4.0 empty     0        NaN   300       82.0      1.0            82.0            82.0
+  M     4.0 empty     1        NaN   100       82.7      1.0            82.7            82.7
+  M     4.0 empty     2        NaN   100       79.1      0.8            79.1            79.1
+  M     4.0  real     0        NaN   100      109.8      1.0           109.7           109.8
+  M     4.0  real     1        NaN   100      109.7      1.0           109.7           109.7
+  M     4.0  real     2        NaN   100      109.3      1.0           109.2           109.3
+
+between-seed spread of tail means:
+                   mean   min   max
+seg m_mult start                  
+H   0.0    empty 275.2 265.3 280.9
+           real  308.3 305.8 309.7
+    1.0    empty 150.3 149.0 151.1
+           real  201.6 199.4 203.7
+    4.0    empty  72.0  66.8  75.8
+           real  131.3 128.1 132.9
+L   0.0    empty 267.1 265.4 268.6
+           real  238.6 238.3 239.3
+    1.0    empty 157.7 157.4 158.3
+           real  136.9 135.7 139.2
+    4.0    empty  72.1  69.3  74.0
+           real   62.2  61.1  63.2
+M   0.0    empty 308.5 306.2 311.2
+           real  324.9 322.5 329.0
+    1.0    empty 181.7 181.1 182.0
+           real  197.6 195.8 200.5
+    4.0    empty  81.2  79.1  82.7
+           real  109.6 109.3 109.8
+
+burn-in (rounds until block means stay within 2 stores of the tail mean): median 100, 90 % 700, max 1600

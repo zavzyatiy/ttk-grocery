@@ -1,0 +1,28 @@
+graph: 95167 lines, 276494 nodes, main component 98.8% nodes
+stores 538, unique graph nodes 529
+
+TEST 1: median NN walking distance to a SAME-type store, m (null: 20000 permutations of type labels)
+  L: observed 415 | null median 413 [5%-95%: 373-451] | ratio 1.00 | p(null >= obs) 0.471
+  M: observed 448 | null median 446 [5%-95%: 403-489] | ratio 1.00 | p(null >= obs) 0.484
+  H: observed 437 | null median 395 [5%-95%: 355-430] | ratio 1.11 | p(null >= obs) 0.024
+  cross-type: median NN distance from a type-a store to the nearest type-b store
+  L->M: observed 452 | null median 445 | ratio 1.02 | p(null <= obs) 0.651 (small p = attraction)
+  L->H: observed 356 | null median 395 | ratio 0.90 | p(null <= obs) 0.036 (small p = attraction)
+  M->L: observed 449 | null median 412 | ratio 1.09 | p(null <= obs) 0.947 (small p = attraction)
+  M->H: observed 309 | null median 395 | ratio 0.78 | p(null <= obs) 0.000 (small p = attraction)
+  H->L: observed 409 | null median 412 | ratio 0.99 | p(null <= obs) 0.402 (small p = attraction)
+  H->M: observed 395 | null median 445 | ratio 0.89 | p(null <= obs) 0.004 (small p = attraction)
+
+TEST 2: inside a type, median NN distance to an OWN-chain store (null: chain labels permuted within type)
+  L Дикси (n=49): observed 742 | null 787 | ratio 0.94 | p(null >= obs) 0.645
+  L Магнит (n=30): observed 1143 | null 1028 | ratio 1.11 | p(null >= obs) 0.226
+  L Пятёрочка (n=103): observed 587 | null 540 | ratio 1.09 | p(null >= obs) 0.042
+  M Eurospar / Spar (n=29): observed 734 | null 1042 | ratio 0.70 | p(null >= obs) 0.972
+  M Магнолия (n=78): observed 678 | null 612 | ratio 1.11 | p(null >= obs) 0.193
+  M Перекрёсток (n=38): observed 884 | null 905 | ratio 0.98 | p(null >= obs) 0.593
+  M Супер Лента (n=9): observed 1731 | null 1952 | ratio 0.89 | p(null >= obs) 0.655
+  H Азбука daily (n=33): observed 996 | null 962 | ratio 1.04 | p(null >= obs) 0.395
+  H Азбука вкуса (n=30): observed 1263 | null 1004 | ratio 1.26 | p(null >= obs) 0.053
+  H ВкусВилл (n=139): observed 583 | null 506 | ratio 1.15 | p(null >= obs) 0.000
+
+wrote spacing_stores.csv

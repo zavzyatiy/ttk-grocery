@@ -1,0 +1,414 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A6. Проверка на помещениях ЦИАН</title><link rel="stylesheet" href="style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head><body><header><div class="in"><a class="home" href="index.html">Онлайн-приложение</a> <a href="a1.html" title="Данные">A1</a> <a href="a2.html" title="Структура рынка и формы конкуренции">A2</a> <a href="a3.html" title="Модель">A3</a> <a href="a4.html" title="Калибровка и альтернативные модели">A4</a> <a href="a5.html" title="Игра размещения">A5</a> <a class=cur href="a6.html" title="Проверка на помещениях ЦИАН">A6</a> <a href="a7.html" title="Динамика входа и выхода">A7</a> <a href="a8.html" title="Интерактивная карта">A8</a> <a href="a9.html" title="Код и воспроизводимость">A9</a></div></header><main><h1>A6. Проверка на помещениях ЦИАН</h1>
+<p class="lead">Текст длинной версии работы, номера разделов, рисунков и таблиц -- по ней. Рисунки с номером A6.k есть только здесь.</p>
+<h2 id="a6-sec-robust">4.6 Устойчивость и ограничения рекомендаций</h2>
+<p>Места входа устойчивы к площади магазина, марже, уровню выручки и выбору множества допустимых мест. Отдельно проверен главный выброс спроса – Москва-Сити, где многофункциональные комплексы целиком считаются офисами (туда попали апартаменты, гостиницы и паркинги). Если вдвое уменьшить число работников этих комплексов, лучшее место меняется только у “Перекрестка” (Пресненский на Таганский), а у сегментов L и H не меняется ничего. Затраты на открытие и прочие издержки магазина учтены в многоходовой динамике (раздел <a href="a7.html#a7-sec-dyn">4.7</a>).</p>
+<h4 id="проверка-на-реальных-свободных-помещениях.">Проверка на реальных свободных помещениях.</h4>
+<p>Основное множество мест показывает, где помещение есть физически, но не говорит, свободно ли оно, какой оно площади и сколько стоит. Поэтому мы повторили расчеты на объявлениях ЦИАН об аренде торговых помещений и помещений свободного назначения, собранных 29.11.2026: внутри ТТК их 2487, после отсечения выбросов ставки 2480. Помещение подходит формату, если его площадь не меньше типовой площади формата, а аренда равна ставке объявления, умноженной на эту площадь. Подходящих объявлений от 30 у “Перекрестка” (от 1550 м<span class="math inline">\(^2\)</span>) до 729 у “ВкусВилла” (от 200 м<span class="math inline">\(^2\)</span>). Крупные свободные помещения дешевле районной ставки: медиана ставки по форматам 2700-3260 руб. за м<span class="math inline">\(^2\)</span> в месяц против 4170-4560 в среднем по районам.</p>
+<p>Сначала проверим, есть ли свободное помещение рядом с рекомендованными точками. Для 20 пар “точка – формат” из наилучших ответов и равновесий всех версий модели ближайшее подходящее объявление находится в среднем (медиана) в 527 м по пешему графу, ближе 500 м – у 8 пар из 20, а для трех мест крупных форматов в Дорогомилово подходящего помещения нет и в пределах 3 км (таблица <a href="#a6-lstnear">24</a> в приложении). Ставка ближайшего помещения составляет в среднем 0.66 районной.</p>
+<p>Затем те же игры решены так, как если бы открываться можно было только в помещениях из объявлений (454 узла графа). Выигрыш наилучшего ответа в таком помещении составляет от 27 до 91% выигрыша на всех 6153 местах, но выгодное помещение находится для каждого формата (рисунок <a href="#a6-cian">16</a>). Место почти не меняется у “Пятерочки”, “Магнолии”, Eurospar и “ВкусВилла”: лучшее помещение лежит в 0.2-1.8 км от расчетной точки и дает от половины до 90% выигрыша. У “Магнита”, “Супер Ленты” и “Азбуки вкуса” лучшее помещение оказывается в другом районе (Южнопортовом, Таганском и Даниловском) и дает от трети до половины выигрыша. Для “Перекрестка” открытие почти теряет смысл (28% выигрыша), и наилучшим ходом X5 в этом формате становится закрытие магазина в Замоскворечье.</p>
+<figure id="a6-cian" data-latex-placement="H">
+<img src="figures/p7d_listings_gain.png" />
+<p><em>Источник: расчеты авторов по данным ЦИАН (объявления на 29.11.2026), 2ГИС, OpenStreetMap, ГИС ЖКХ, Росстата, АКГ “Реноме” и отчетности сетей.</em></p>
+<p><em>Примечание</em>. Круг – лучшая из 6153 допустимых точек. Ромб – лучшее свободное помещение площадью не меньше типовой площади формата, подпись – число выгодных помещений из всех подходящих. Квадрат – только помещения на первом этаже и в цоколе, крест – ставка объявления без НДС. Аренда равна ставке объявления, умноженной на типовую площадь формата. Соперники не отвечают.</p>
+<figcaption><b>Рисунок 16.</b> Выигрыш сети в лучшей точке на всех допустимых местах и только в свободных помещениях, модель M3</figcaption>
+</figure>
+<p>Равновесия на реальных помещениях подтверждают главные выводы, кроме одного (таблицы <a href="#a6-lsteq">25</a> и <a href="#a6-lsteqm">26</a> в приложении). В сегменте L чистого равновесия больше нет ни в одной версии модели. Вероятная причина – точка “Магнита” в Нижегородском районе, на которой держалось прежнее равновесие: ближайшее подходящее свободное помещение от нее в 714 м. В сегменте H равновесие одно, и “ВкусВилл” в нем по-прежнему открывается в Хамовниках, а “Азбука вкуса” – в Даниловском районе вместо Арбата. В сегменте M во всех найденных равновесиях “Магнолия”, как и на всех местах, открывается в Пресненском районе, а X5 вместо открытия “Перекрестка” закрывает магазин в Замоскворечье. Тем самым рекомендация открыть “Перекресток” – самая хрупкая из рекомендаций X5: она требует помещения площадью от 1550 м<span class="math inline">\(^2\)</span>, а таких свободных помещений внутри ТТК всего 30. Ставка без НДС (около половины объявлений указывают цену с НДС) и ограничение первыми этажами и цоколем выводов не меняют. Исключение одно: при одних первых этажах лучшее место “Магнолии” переходит из Пресненского района в Таганский.</p>
+<p>Ограничения рекомендаций следуют из предпосылок модели. Пропускная способность магазина не ограничена, поэтому выигрыши в незанятых местах завышены в 1.3-10.9 раза. Игра однократная: каждая сеть открывает или закрывает один магазин, а многоходовая динамика (раздел <a href="a7.html#a7-sec-dyn">4.7</a>) снимает это ограничение лишь отчасти, потому что сети в ней близоруки. Конкуренция между сегментами, например “Пятерочки” с “Перекрестком”, не моделируется. Ставки аренды – цены предложения по районам, а проверка на реальных помещениях опирается на снимок объявлений за один день. Это запрашиваемые, а не договорные ставки, и помещения освобождаются постоянно, так что за год выбор свободных мест шире, чем в одном снимке. Поэтому рекомендации стоит читать как ранжирование мест и направлений, а не как бизнес-план отдельной точки.</p>
+<div class="tbl" id="a6-all">
+<table>
+<caption><b>Таблица 18.</b> Сводка рекомендаций по владельцам</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Владелец</th>
+<th style="text-align: left;">Валовая маржа (M3)</th>
+<th style="text-align: left;">Маржа 12% и 8% (M3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">X5</td>
+<td style="text-align: left;">Пятерочка – Красносельский (равновесный ход, подтверждается на свободных помещениях), Перекресток – Дорогомилово или Таганский (на свободных помещениях не подтверждается)</td>
+<td style="text-align: left;">закрыть Перекресток в Пресненском (12%), Пятерочку в Беговом (8%)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Магнит</td>
+<td style="text-align: left;">Магнит у дома – Нижегородский (вход ради защиты доли, на свободных помещениях – Южнопортовый), Азбука – Арбат (на свободных помещениях – Даниловский)</td>
+<td style="text-align: left;">при 8% закрыть Азбуку в Тверском</td>
+</tr>
+<tr>
+<td style="text-align: left;">ВкусВилл</td>
+<td style="text-align: left;">Хамовники, только ради защиты доли (в равновесии в минусе)</td>
+<td style="text-align: left;">сеть слишком плотная, закрытия выгодны</td>
+</tr>
+<tr>
+<td style="text-align: left;">Магнолия</td>
+<td style="text-align: left;">Пресненский, в равновесии в минусе</td>
+<td style="text-align: left;">при 8% открывается в Пресненском (+9.6), когда остальные закрывают там свои магазины</td>
+</tr>
+<tr>
+<td style="text-align: left;">Сладкая жизнь</td>
+<td style="text-align: left;">Eurospar – Таганский, в минусе</td>
+<td style="text-align: left;">при 8% закрыть магазин в Пресненском</td>
+</tr>
+<tr>
+<td style="text-align: left;">Лента</td>
+<td style="text-align: left;">Супер Лента – Пресненский или Дорогомилово, в плюсе</td>
+<td style="text-align: left;">при 8% закрыть магазин в Пресненском</td>
+</tr>
+<tr>
+<td style="text-align: left;">Новый игрок</td>
+<td style="text-align: left;">независимый магазин: сегмент M в Пресненском (M3) или L в Красносельском (M2, M1)</td>
+<td style="text-align: left;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Источник: расчеты авторов.</em></p>
+<p>Проверка на реальных свободных помещениях ЦИАН (раздел <a href="#a6-sec-robust">4.6</a>): ближайшее подходящее помещение к каждой рекомендованной точке (таблица <a href="#a6-lstnear">24</a>) и равновесия игры, когда открываться можно только в помещениях из объявлений (таблицы <a href="#a6-lsteq">25</a> и <a href="#a6-lsteqm">26</a>).</p>
+<div class="tbl" id="a6-lstnear">
+<table>
+<caption><b>Таблица 24.</b> Ближайшее свободное помещение нужной площади к рекомендованным точкам</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Формат</th>
+<th style="text-align: left;">Точка</th>
+<th style="text-align: left;">До помещения, м</th>
+<th style="text-align: left;">Площадь, м<span class="math inline">\(^2\)</span></th>
+<th style="text-align: left;">Ставка к районной</th>
+<th style="text-align: left;">В 500 м</th>
+<th style="text-align: left;">В 1 км</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ВкусВилл</td>
+<td style="text-align: left;">Хамовники</td>
+<td style="text-align: left;">349</td>
+<td style="text-align: left;">472</td>
+<td style="text-align: left;">1.64</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">11</td>
+</tr>
+<tr>
+<td style="text-align: left;">Азбука daily</td>
+<td style="text-align: left;">Хамовники</td>
+<td style="text-align: left;">461</td>
+<td style="text-align: left;">1134</td>
+<td style="text-align: left;">0.66</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">Азбука daily</td>
+<td style="text-align: left;">Арбат</td>
+<td style="text-align: left;">388</td>
+<td style="text-align: left;">546</td>
+<td style="text-align: left;">0.41</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">23</td>
+</tr>
+<tr>
+<td style="text-align: left;">Азбука вкуса</td>
+<td style="text-align: left;">Хамовники</td>
+<td style="text-align: left;">461</td>
+<td style="text-align: left;">1134</td>
+<td style="text-align: left;">0.66</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Азбука вкуса</td>
+<td style="text-align: left;">Арбат</td>
+<td style="text-align: left;">818</td>
+<td style="text-align: left;">1134</td>
+<td style="text-align: left;">0.70</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Пятерочка</td>
+<td style="text-align: left;">Красносельский</td>
+<td style="text-align: left;">381</td>
+<td style="text-align: left;">1452</td>
+<td style="text-align: left;">0.98</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Дикси</td>
+<td style="text-align: left;">Нижегородский</td>
+<td style="text-align: left;">714</td>
+<td style="text-align: left;">1230</td>
+<td style="text-align: left;">0.25</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Магнит</td>
+<td style="text-align: left;">Нижегородский</td>
+<td style="text-align: left;">714</td>
+<td style="text-align: left;">1230</td>
+<td style="text-align: left;">0.25</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Перекресток</td>
+<td style="text-align: left;">Пресненский</td>
+<td style="text-align: left;">2474</td>
+<td style="text-align: left;">1671</td>
+<td style="text-align: left;">0.77</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Перекресток</td>
+<td style="text-align: left;">Дорогомилово</td>
+<td style="text-align: left;">больше 3 км</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Перекресток</td>
+<td style="text-align: left;">Дорогомилово</td>
+<td style="text-align: left;">больше 3 км</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Перекресток</td>
+<td style="text-align: left;">Таганский</td>
+<td style="text-align: left;">937</td>
+<td style="text-align: left;">1950</td>
+<td style="text-align: left;">0.57</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Супер Лента</td>
+<td style="text-align: left;">Пресненский</td>
+<td style="text-align: left;">391</td>
+<td style="text-align: left;">1298</td>
+<td style="text-align: left;">1.17</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Супер Лента</td>
+<td style="text-align: left;">Дорогомилово</td>
+<td style="text-align: left;">больше 3 км</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Супер Лента</td>
+<td style="text-align: left;">Дорогомилово</td>
+<td style="text-align: left;">2105</td>
+<td style="text-align: left;">1462</td>
+<td style="text-align: left;">0.60</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Магнолия</td>
+<td style="text-align: left;">Пресненский</td>
+<td style="text-align: left;">239</td>
+<td style="text-align: left;">650</td>
+<td style="text-align: left;">1.30</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Eurospar</td>
+<td style="text-align: left;">Дорогомилово</td>
+<td style="text-align: left;">2973</td>
+<td style="text-align: left;">1000</td>
+<td style="text-align: left;">0.90</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Eurospar</td>
+<td style="text-align: left;">Дорогомилово</td>
+<td style="text-align: left;">2105</td>
+<td style="text-align: left;">1462</td>
+<td style="text-align: left;">0.60</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Eurospar</td>
+<td style="text-align: left;">Таганский</td>
+<td style="text-align: left;">527</td>
+<td style="text-align: left;">1950</td>
+<td style="text-align: left;">0.57</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Eurospar Express</td>
+<td style="text-align: left;">Таганский</td>
+<td style="text-align: left;">301</td>
+<td style="text-align: left;">515</td>
+<td style="text-align: left;">0.42</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Источник: расчеты авторов по данным ЦИАН (объявления на 29.11.2026).</em></p>
+<p><em>Примечание</em>. Точка – рекомендованное место: лучший ответ или равновесное место сети в одном из вариантов модели. В 500 м, в 1 км – число подходящих помещений в этом радиусе. Ставка к районной – ставка аренды в объявлении, деленная на ставку района, использованную в модели.</p>
+<div class="tbl" id="a6-lsteq">
+<table>
+<caption><b>Таблица 25.</b> Равновесия игры размещения с закрытием магазинов, когда открываться можно только в свободных помещениях: сегменты L и H</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Сегмент</th>
+<th style="text-align: left;">Вариант</th>
+<th style="text-align: left;">Число равновесий</th>
+<th style="text-align: left;">Размещение</th>
+<th style="text-align: left;">Выигрыши, млн руб. в месяц</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">L</td>
+<td style="text-align: left;">все варианты</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">нет чистого равновесия ни в одном варианте</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">H</td>
+<td style="text-align: left;">M3, все помещения</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">ВкусВилл: открывает магазин (Хамовники)<br />
+Магнит: открывает магазин (Даниловский)</td>
+<td style="text-align: left;">ВкусВилл +1.59<br />
+Магнит -3.21</td>
+</tr>
+<tr>
+<td style="text-align: left;">H</td>
+<td style="text-align: left;">M2, все помещения</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">ВкусВилл: открывает магазин (Тверской)<br />
+Магнит: открывает магазин (Даниловский)</td>
+<td style="text-align: left;">ВкусВилл +3.28<br />
+Магнит -5.98</td>
+</tr>
+<tr>
+<td style="text-align: left;">H</td>
+<td style="text-align: left;">M3, маржа 12%, все помещения</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">ВкусВилл: открывает магазин (Хамовники)<br />
+Магнит: закрывает Азбука вкуса (Тверской)</td>
+<td style="text-align: left;">ВкусВилл +4.07<br />
+Магнит -0.70</td>
+</tr>
+<tr>
+<td style="text-align: left;">H</td>
+<td style="text-align: left;">M3, первый этаж</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">ВкусВилл: открывает магазин (Хамовники)<br />
+Магнит: открывает магазин (Даниловский)</td>
+<td style="text-align: left;">ВкусВилл +1.59<br />
+Магнит -3.32</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Источник: расчеты авторов по данным ЦИАН (объявления на 29.11.2026), 2ГИС и OpenStreetMap.</em></p>
+<p><em>Примечание</em>. Свободные помещения – объявления ЦИАН об аренде торговых помещений и помещений свободного назначения внутри ТТК площадью не меньше площади формата, аренда по ставке объявления с НДС. Ставка без НДС дает те же равновесия, выигрыши выше на 0.1-0.6 млн руб. в месяц. Выигрыш – изменение прибыли владельца в месяц к сегодняшней карте.</p>
+<div class="tbl" id="a6-lsteqm">
+<table>
+<caption><b>Таблица 26.</b> Равновесия игры размещения с закрытием магазинов, когда открываться можно только в свободных помещениях: сегмент M</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Вариант</th>
+<th style="text-align: left;">Число равновесий</th>
+<th style="text-align: left;">Размещение</th>
+<th style="text-align: left;">Выигрыши, млн руб. в месяц</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">M3, все помещения</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Магнолия: открывает магазин (Пресненский)<br />
+X5: открывает магазин (Красносельский)<br />
+Сладкая жизнь: открывает магазин (Таганский)<br />
+Лента: открывает магазин (Таганский)</td>
+<td style="text-align: left;">Магнолия +10.10<br />
+X5 -5.60<br />
+Сладкая жизнь -16.52<br />
+Лента +0.71</td>
+</tr>
+<tr>
+<td style="text-align: left;">M3, все помещения</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Магнолия: открывает магазин (Пресненский)<br />
+X5: открывает магазин (Красносельский)<br />
+Сладкая жизнь: открывает магазин (Марьина Роща)<br />
+Лента: открывает магазин (Таганский)</td>
+<td style="text-align: left;">Магнолия +3.98<br />
+X5 +1.45<br />
+Сладкая жизнь -18.60<br />
+Лента +3.98</td>
+</tr>
+<tr>
+<td style="text-align: left;">M2, все помещения</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Магнолия: открывает магазин (Пресненский)<br />
+X5: закрывает Перекресток (Замоскворечье)<br />
+Сладкая жизнь: открывает магазин (Таганский)<br />
+Лента: закрывает Супер Лента (Пресненский)</td>
+<td style="text-align: left;">Магнолия +11.63<br />
+X5 +3.14<br />
+Сладкая жизнь -9.28<br />
+Лента +5.22</td>
+</tr>
+<tr>
+<td style="text-align: left;">M3, маржа 12%, все помещения</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Магнолия: открывает магазин (Пресненский)<br />
+X5: закрывает Перекресток (Пресненский)<br />
+Сладкая жизнь: закрывает Eurospar (Пресненский)<br />
+Лента: закрывает Супер Лента (Пресненский)</td>
+<td style="text-align: left;">Магнолия +10.21<br />
+X5 +8.05<br />
+Сладкая жизнь -4.85<br />
+Лента +7.47</td>
+</tr>
+<tr>
+<td style="text-align: left;">M3, первый этаж</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Магнолия: открывает магазин (Таганский)<br />
+X5: открывает магазин (Красносельский)<br />
+Сладкая жизнь: открывает магазин (Марьина Роща)<br />
+Лента: открывает магазин (Таганский)</td>
+<td style="text-align: left;">Магнолия -0.49<br />
+X5 -1.43<br />
+Сладкая жизнь +5.12<br />
+Лента -11.88</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Источник: расчеты авторов по данным ЦИАН (объявления на 29.11.2026), 2ГИС и OpenStreetMap.</em></p>
+<p><em>Примечание</em>. Свободные помещения – объявления ЦИАН об аренде торговых помещений и помещений свободного назначения внутри ТТК площадью не меньше площади формата, аренда по ставке объявления с НДС. Ставка без НДС дает те же равновесия, выигрыши выше на 0.1-0.6 млн руб. в месяц. Выигрыш – изменение прибыли владельца в месяц к сегодняшней карте. Приведены все найденные равновесия (300 случайных стартов динамики наилучших ответов).</p>
+<figure id="a6-listings-map">
+<img src="figures/p7d_listings_map.png" />
+<figcaption><b>Рисунок A6.1.</b> Свободные помещения ЦИАН внутри ТТК по площади и сдвиг лучшей точки при открытии только в свободном помещении нужной площади</figcaption>
+</figure>
+</main></body></html>

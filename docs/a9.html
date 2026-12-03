@@ -1,0 +1,119 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A9. Код и воспроизводимость</title><link rel="stylesheet" href="style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head><body><header><div class="in"><a class="home" href="index.html">Онлайн-приложение</a> <a href="a1.html" title="Данные">A1</a> <a href="a2.html" title="Структура рынка и формы конкуренции">A2</a> <a href="a3.html" title="Модель">A3</a> <a href="a4.html" title="Калибровка и альтернативные модели">A4</a> <a href="a5.html" title="Игра размещения">A5</a> <a href="a6.html" title="Проверка на помещениях ЦИАН">A6</a> <a href="a7.html" title="Динамика входа и выхода">A7</a> <a href="a8.html" title="Интерактивная карта">A8</a> <a class=cur href="a9.html" title="Код и воспроизводимость">A9</a></div></header><main><h1>A9. Код и воспроизводимость</h1>
+<p class="lead">Репозиторий: <a href="https://github.com/zavzyatiy/ttk-grocery">https://github.com/zavzyatiy/ttk-grocery</a>. Ниже -- его README.</p>
+<p>Онлайн-приложение к командному проекту по курсу "Микроэкономика-2", команда "Товароведы".</p>
+<p>Сайт: <a href="https://zavzyatiy.github.io/ttk-grocery/">https://zavzyatiy.github.io/ttk-grocery/</a> -- длинная версия работы по разделам, все рисунки и таблицы, интерактивная карта, видео динамики.</p>
+<h2 id="a9-что-где">Что где</h2>
+<table>
+<thead>
+<tr>
+<th>Где</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/</code></td>
+<td>сайт (GitHub Pages из папки <code>docs</code>): разделы <code>a1.html</code>-<code>a9.html</code>, карта <code>a8.html</code>, видео</td>
+</tr>
+<tr>
+<td><code>01_*.py</code>-<code>16_*.py</code></td>
+<td>сбор и чистка данных: район исследования, здания OSM, ГИС ЖКХ, 2ГИС, население, отчетность сетей, концентрация</td>
+</tr>
+<tr>
+<td><code>model/</code></td>
+<td>модель, скрипты по порядку номеров. <code>model/fig/</code> -- рисунки и таблицы работы</td>
+</tr>
+<tr>
+<td><code>model/data/</code></td>
+<td>производные данные модели: магазины, спрос по зданиям, параметры, калибровка, игра размещения, динамика, журналы расчетов (<code>*_log.txt</code>)</td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td>отчетность сетей, московские коэффициенты, ставки Мосбиржи для WACC, сводки по районам</td>
+</tr>
+<tr>
+<td><code>site_build/</code></td>
+<td>сборка сайта и этой папки из рабочего проекта: <code>01_long_pdf.py</code>, <code>02_site.py</code>, <code>03_map.py</code>, <code>04_export.py</code>, <code>05_check.py</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="a9-как-запускать">Как запускать</h2>
+<p>Python 3.12, <code>pip install -r requirements.txt</code>. Скрипты запускаются из корня по порядку номеров, первая строка каждого -- команда запуска. Ключ API 2ГИС берется из переменной среды <code>DGIS_API_KEY</code> (<code>config.py</code>). В Windows перед запуском задайте <code>PYTHONIOENCODING=utf-8</code>: журналы печатают кириллицу и знак рубля.</p>
+<p>Полный пересчет с нуля требует сырых данных, которых здесь нет (см. ниже). Здесь код и производные таблицы, из которых взяты числа, рисунки и таблицы работы.</p>
+<h3 id="a9-порядок-запуска">Порядок запуска</h3>
+<ol type="1">
+<li>Данные: <code>01_*.py</code>-<code>16_*.py</code> в корне, по номерам.</li>
+<li>Модель: <code>model/01_stores.py</code>-<code>model/23_eq_shares.py</code> по номерам, вариант с буквой идет сразу после основного номера (<code>03b</code> после <code>03</code>, <code>17b</code> после <code>17</code>, <code>19b</code>, <code>19c</code> после <code>19</code>, <code>20b</code>-<code>20e</code> после <code>20</code>). <code>model/p7_dynlib.py</code> и <code>model/p7_exitlib.py</code> -- общие функции, отдельно их не запускают.</li>
+<li>Проверки по замечаниям к работе (декабрь 2026): <code>model/24_rec_b*.py</code>, после <code>23_eq_shares.py</code>, друг от друга не зависят. Дольше других идут <code>24_rec_b2.py</code> (около 15 мин), <code>24_rec_b13.py</code> (около 10 мин) и <code>24_rec_b11.py</code> (около 9 мин). Журнал каждой проверки -- <code>model/data/rec_b*_log.txt</code>.</li>
+<li>Рисунки и таблицы: <code>model/fig/f01</code>-<code>f06</code> по номерам (<code>f00_common.py</code> -- общие функции), затем <code>f08_final.py</code> (рисунки и таблицы основного текста), последним -- <code>f07_tables.py</code>. Порядок важен: <code>f03</code> перерисовывает <code>a3_spacing_perm.png</code> (20 000 перестановок), <code>f06</code> читает его результаты для рисунков динамики, <code>f08</code> собирает подписи и таблицы из всех предыдущих.</li>
+</ol>
+<p>Расстояния считаются по пешеходному графу улиц <code>New Documents/lines.ttk.csv</code> (выгрузка OpenStreetMap). Граф и основные кэши расстояний лежат в репозитории, поэтому скрипты модели, которые их читают, можно запускать сразу.</p>
+<table>
+<thead>
+<tr>
+<th>Кэш в <code>model/data/</code></th>
+<th>Пишет</th>
+<th>Читают</th>
+<th>В репозитории</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>calib_dist.npz</code></td>
+<td><code>13_e3_huff.py</code></td>
+<td><code>15</code>, <code>18_phantom_exit</code>, <code>19</code>, <code>19c</code>, <code>20</code>, <code>24_rec_b3</code>, <code>b4</code>, <code>b5</code></td>
+<td>да</td>
+</tr>
+<tr>
+<td><code>p7_graph.npz</code>, <code>p7_cand_dist.npz</code></td>
+<td><code>16_candidates.py</code></td>
+<td><code>17</code>, <code>17b</code>, <code>18_phantom_exit</code>, <code>19</code>, <code>23</code>, <code>24_rec_b4</code>, <code>b11</code>, <code>b13</code>, <code>fig/f02</code>-<code>f04</code></td>
+<td>да</td>
+</tr>
+<tr>
+<td><code>p7_exit_cache.npz</code></td>
+<td><code>19_exit_game.py</code></td>
+<td><code>20</code>, <code>p7_dynlib</code>, <code>p7_exitlib</code> (через них <code>24_rec_b2</code>, <code>b4</code>, <code>b12</code>)</td>
+<td>да, в сжатом виде</td>
+</tr>
+<tr>
+<td><code>p7_dyn_cache_&lt;набор&gt;.npz</code></td>
+<td><code>19c_listings_game.py</code></td>
+<td><code>20</code>, <code>p7_dynlib</code></td>
+<td>нет: расстояния до помещений ЦИАН</td>
+</tr>
+<tr>
+<td><code>p7_dyn_*.npy</code></td>
+<td><code>20_dynamics.py</code></td>
+<td><code>p7_dynlib</code></td>
+<td>нет: 365 МБ, <code>20_dynamics.py</code> пишет их сам</td>
+</tr>
+</tbody>
+</table>
+<p><code>16_candidates.py</code> кроме графа читает контуры зданий OSM и точки-кандидаты из материалов команды, которых здесь нет, поэтому его результат дан готовым (<code>p7_graph.npz</code>, <code>p7_cand_dist.npz</code>). Проверено на чистой копии репозитория 03.12.2026: все 11 проверок <code>24_rec_b*.py</code> запускаются и дают те же журналы и таблицы, что лежат в <code>model/data/</code>, байт в байт. Исключение -- строки журнала <code>rec_b2_log.txt</code> со временем счета (например, "(14 s)").</p>
+<h2 id="a9-что-не-запускается-повторно">Что не запускается повторно</h2>
+<ul>
+<li><code>model/20b_repeat_test.py</code> (проверка правила "три повтора состояния = цикл"): <code>p7_dynlib</code> после этой проверки отказался от правила остановки по повторам, и скрипт падает с <code>KeyError: 'cycle_len'</code>. Файл <code>model/data/p7_dyn_reptest.csv</code> -- результат прогона 30.11.2026, он оставлен как есть (в заголовке скрипта то же сказано).</li>
+<li><code>model/20c_burnin.py</code> (длина прогрева динамики): читает пары <code>p7_dyn_*.npy</code>, которые пишет <code>20_dynamics.py</code> (365 МБ, в репозитории их нет, см. таблицу кэшей). Результат пересчитан 03.12.2026 и лежит в <code>p7_dyn_burnin.csv</code>, <code>p7_dyn_burnin_log.txt</code>, <code>p7_dyn_traces_diag.csv</code>.</li>
+<li>Из них запускаются из репозитория <code>model/20e_dyn_diag_plots.py</code> (по этим таблицам строит рисунки и <code>p7_dyn_diag_numbers.csv</code>) и <code>model/24_rec_b12.py</code> (выигрыш новой точки при разных уровнях выручки: читает <code>p7_exit_cache.npz</code> и <code>p7_graph.npz</code>, пишет <code>rec_b12_log.txt</code>, <code>rec_b12_peaks.csv</code>).</li>
+</ul>
+<h2 id="a9-чего-здесь-нет">Чего здесь нет</h2>
+<ul>
+<li>Выгрузок 2ГИС, объявлений ЦИАН и выгрузок ГИС ЖКХ по одному объекту, а также названий и адресов магазинов, номеров объявлений, координат помещений ЦИАН и цен жилья по зданиям. Вместо них -- производные таблицы и сводки по районам.</li>
+<li>Скриптов сбора объявлений ЦИАН и вспомогательных скриптов для расчета на двух компьютерах.</li>
+<li>PDF годовых отчетов X5 (числа из них -- в <code>data/external/moscow_coef/inputs.csv</code>) и архивов Росстата.</li>
+<li>Контуров зданий OpenStreetMap в рабочем виде (<code>building.ttk.csv</code>) и кэшей расстояний до помещений ЦИАН (см. выше).</li>
+<li>Сохраненных страниц smart-lab.ru с МСФО сетей (smart-lab.ru/q/&lt;тикер&gt;/f/y/MSFO/). Нужные из них строки выписаны в <code>data/financials/smartlab_ifrs_fields.csv</code>, <code>24_rec_b3.py</code> читает эту таблицу, если страниц нет.</li>
+</ul>
+<p>Данные OpenStreetMap -- (c) участники OpenStreetMap, лицензия ODbL.</p>
+<h2 id="a9-как-сделано">Как сделано</h2>
+<!-- Это писал человек, честно-честно. Вот этот комментарий -- тому доказательство. Я хотя бы открыл файл и запарился его оставить -->
+
+<p>Код написан с помощью Claude (Anthropic, Opus 5.5), разбор и чистка данных -- тоже с его помощью. Идеи, выбор источников для обоснований, модель, способ оценки и поиск следствий последней, а также итоговые выводы и наблюдения полностью оригинальны.</p>
+<h2 id="a9-reproduce">Воспроизводимость (из длинной версии)</h2>
+<p>Все расчеты выполняются скриптами проекта в порядке их номеров (<code>model/01_stores.py</code> <span class="math inline">\(\ldots\)</span> <code>model/19b_preempt.py</code>). Полный пересчет модели и игры занимает около 15 минут на ноутбуке, калибровка E1 – около 45 минут.</p>
+</main></body></html>

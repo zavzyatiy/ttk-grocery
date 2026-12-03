@@ -1,0 +1,233 @@
+
+##### run 2026-11-30 09:38 #####
+risk-free (MOEX G-curve 2026-11-27): 10 y 16.97 %, 7 y 16.77 %; OFZ-IN 52004/52005 real 6.03 % -> breakeven inflation 10.13 %
+  X5: E 644 bn, net debt 362 bn, ke 23.3 %, kd 14.1 % -> WACC 18.7 % nominal / 7.8 % real; capex per new store 2024 62 M (2025 75), per m2 151k / 186k
+  MGNT: E 204 bn, net debt 514 bn, ke 23.3 %, kd 13.7 % -> WACC 14.0 % nominal / 3.5 % real; capex per new store 2024 68 M (2025 95), per m2 196k / 276k
+  LENT: E 220 bn, net debt 124 bn, ke 23.3 %, kd 9.7 % -> WACC 17.5 % nominal / 6.7 % real; capex per new store 2024 13 M (2025 28), per m2 26k / 63k
+sector WACC (EV-weighted) 16.9 % nominal, 6.1 % real (base: real - payoffs are constant real RUB per month); capex per m2 upper bound (X5, Magnit 2024-25) 202k RUB, base share 0.5
+  Пятёрочка       550 m2: capex base 56 M -> annuity 0.63 M/mo (upper 1.27); rent at TTK median r_d 2.51 M/mo
+  Магнит          480 m2: capex base 49 M -> annuity 0.55 M/mo (upper 1.11); rent at TTK median r_d 2.19 M/mo
+  Магнолия        280 m2: capex base 28 M -> annuity 0.32 M/mo (upper 0.64); rent at TTK median r_d 1.28 M/mo
+  Перекрёсток    1550 m2: capex base 157 M -> annuity 1.78 M/mo (upper 3.57); rent at TTK median r_d 7.07 M/mo
+  Eurospar       1000 m2: capex base 101 M -> annuity 1.15 M/mo (upper 2.30); rent at TTK median r_d 4.56 M/mo
+  Супер Лента    1200 m2: capex base 121 M -> annuity 1.38 M/mo (upper 2.76); rent at TTK median r_d 5.47 M/mo
+  ВкусВилл        200 m2: capex base 20 M -> annuity 0.23 M/mo (upper 0.46); rent at TTK median r_d 0.91 M/mo
+  Азбука вкуса    720 m2: capex base 73 M -> annuity 0.83 M/mo (upper 1.66); rent at TTK median r_d 3.28 M/mo
+
+pairs building - point <= 3000 m: 18,255,134 (20 s)
+  check vs p7_exit_cache: pairs within radius here 1,057,643, P7 1,055,577, unmatched 6872, max |d diff| 0.000 m
+pairs loaded: 18,255,134
+  check L Пятёрочка    : best point Красносельский район gain 17.342 M vs 17b Красносельский район 17.337; close pays 69 vs 18: 68 (max |diff| 180.5k RUB); max |share - P7 Wo| 0.500
+  check L Магнит       : best point Нижегородский район gain 15.630 M vs 17b Нижегородский район 15.630; close pays 37 vs 18: 37 (max |diff| 180.5k RUB); max |share - P7 Wo| 0.500
+  check M Магнолия     : best point Пресненский район gain 33.017 M vs 17b Пресненский район 33.017; close pays 20 vs 18: 20 (max |diff| 517.1k RUB); max |share - P7 Wo| 0.500
+  check M Перекрёсток  : best point Пресненский район gain 25.492 M vs 17b Пресненский район 25.492; close pays 18 vs 18: 18 (max |diff| 476.9k RUB); max |share - P7 Wo| 0.500
+  check M Eurospar     : best point Таганский район gain 23.348 M vs 17b Таганский район 23.348; close pays 11 vs 18: 11 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.500
+  check M Супер Лента  : best point Пресненский район gain 27.566 M vs 17b Пресненский район 27.566; close pays 3 vs 18: 3 (max |diff| 40.1k RUB); max |share - P7 Wo| 0.500
+  check H ВкусВилл     : best point район Хамовники gain 11.436 M vs 17b район Хамовники 11.436; close pays 61 vs 18: 60 (max |diff| 707.8k RUB); max |share - P7 Wo| 0.500
+  check H Азбука вкуса : best point район Арбат gain 12.807 M vs 17b район Арбат 12.807; close pays 15 vs 18: 16 (max |diff| 1385.0k RUB); max |share - P7 Wo| 0.500
+  probe L m=0 base capex: 200 moves in 4 s (22 ms/move), opens 130, closes 70
+  probe M m=0 base capex: 203 moves in 3 s (15 ms/move), opens 143, closes 60
+  probe H m=0 base capex: 200 moves in 2 s (12 ms/move), opens 147, closes 53
+
+scenario grid: 816 runs, already done 0, to run 816 on 9 workers
+
+##### run 2026-11-30 13:02 #####
+risk-free (MOEX G-curve 2026-11-27): 10 y 16.97 %, 7 y 16.77 %; OFZ-IN 52004/52005 real 6.03 % -> breakeven inflation 10.13 %
+  X5: E 644 bn, net debt 362 bn, ke 23.3 %, kd 14.1 % -> WACC 18.7 % nominal / 7.8 % real; capex per new store 2024 62 M (2025 75), per m2 151k / 186k
+  MGNT: E 204 bn, net debt 514 bn, ke 23.3 %, kd 13.7 % -> WACC 14.0 % nominal / 3.5 % real; capex per new store 2024 68 M (2025 95), per m2 196k / 276k
+  LENT: E 220 bn, net debt 124 bn, ke 23.3 %, kd 9.7 % -> WACC 17.5 % nominal / 6.7 % real; capex per new store 2024 13 M (2025 28), per m2 26k / 63k
+sector WACC (EV-weighted) 16.9 % nominal, 6.1 % real (base: real - payoffs are constant real RUB per month); capex per m2 upper bound (X5, Magnit 2024-25) 202k RUB, base share 0.5
+  Пятёрочка       550 m2: capex base 56 M -> annuity 0.63 M/mo (upper 1.27); rent at TTK median r_d 2.51 M/mo
+  Магнит          480 m2: capex base 49 M -> annuity 0.55 M/mo (upper 1.11); rent at TTK median r_d 2.19 M/mo
+  Магнолия        280 m2: capex base 28 M -> annuity 0.32 M/mo (upper 0.64); rent at TTK median r_d 1.28 M/mo
+  Перекрёсток    1550 m2: capex base 157 M -> annuity 1.78 M/mo (upper 3.57); rent at TTK median r_d 7.07 M/mo
+  Eurospar       1000 m2: capex base 101 M -> annuity 1.15 M/mo (upper 2.30); rent at TTK median r_d 4.56 M/mo
+  Супер Лента    1200 m2: capex base 121 M -> annuity 1.38 M/mo (upper 2.76); rent at TTK median r_d 5.47 M/mo
+  ВкусВилл        200 m2: capex base 20 M -> annuity 0.23 M/mo (upper 0.46); rent at TTK median r_d 0.91 M/mo
+  Азбука вкуса    720 m2: capex base 73 M -> annuity 0.83 M/mo (upper 1.66); rent at TTK median r_d 3.28 M/mo
+pairs loaded: 18,255,134
+  check L Пятёрочка    : best point Красносельский район gain 17.342 M vs 17b Красносельский район 17.337; close pays 69 vs 18: 68 (max |diff| 180.5k RUB); max |share - P7 Wo| 0.500
+  check L Магнит       : best point Нижегородский район gain 15.630 M vs 17b Нижегородский район 15.630; close pays 37 vs 18: 37 (max |diff| 180.5k RUB); max |share - P7 Wo| 0.500
+  check M Магнолия     : best point Пресненский район gain 33.017 M vs 17b Пресненский район 33.017; close pays 20 vs 18: 20 (max |diff| 517.1k RUB); max |share - P7 Wo| 0.500
+  check M Перекрёсток  : best point Пресненский район gain 25.492 M vs 17b Пресненский район 25.492; close pays 18 vs 18: 18 (max |diff| 476.9k RUB); max |share - P7 Wo| 0.500
+  check M Eurospar     : best point Таганский район gain 23.348 M vs 17b Таганский район 23.348; close pays 11 vs 18: 11 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.500
+  check M Супер Лента  : best point Пресненский район gain 27.566 M vs 17b Пресненский район 27.566; close pays 3 vs 18: 3 (max |diff| 40.1k RUB); max |share - P7 Wo| 0.500
+  check H ВкусВилл     : best point район Хамовники gain 11.436 M vs 17b район Хамовники 11.436; close pays 61 vs 18: 60 (max |diff| 707.8k RUB); max |share - P7 Wo| 0.500
+  check H Азбука вкуса : best point район Арбат gain 12.807 M vs 17b район Арбат 12.807; close pays 15 vs 18: 16 (max |diff| 1385.0k RUB); max |share - P7 Wo| 0.500
+  probe L m=0 base capex: 200 moves in 8 s (41 ms/move), opens 130, closes 70
+  probe M m=0 base capex: 203 moves in 6 s (28 ms/move), opens 143, closes 60
+  probe H m=0 base capex: 200 moves in 4 s (21 ms/move), opens 147, closes 53
+
+scenario grid: 816 runs, already done 0, to run 816 on 9 workers
+
+##### run 2026-11-30 14:56 #####
+risk-free (MOEX G-curve 2026-11-27): 10 y 16.97 %, 7 y 16.77 %; OFZ-IN 52004/52005 real 6.03 % -> breakeven inflation 10.13 %
+  X5: E 644 bn, net debt 362 bn, ke 23.3 %, kd 14.1 % -> WACC 18.7 % nominal / 7.8 % real; capex per new store 2024 62 M (2025 75), per m2 151k / 186k
+  MGNT: E 204 bn, net debt 514 bn, ke 23.3 %, kd 13.7 % -> WACC 14.0 % nominal / 3.5 % real; capex per new store 2024 68 M (2025 95), per m2 196k / 276k
+  LENT: E 220 bn, net debt 124 bn, ke 23.3 %, kd 9.7 % -> WACC 17.5 % nominal / 6.7 % real; capex per new store 2024 13 M (2025 28), per m2 26k / 63k
+sector WACC (EV-weighted) 16.9 % nominal, 6.1 % real (base: real - payoffs are constant real RUB per month); capex per m2 upper bound (X5, Magnit 2024-25) 202k RUB, base share 0.5
+  Пятёрочка       550 m2: capex base 56 M -> annuity 0.63 M/mo (upper 1.27); rent at TTK median r_d 2.51 M/mo
+  Магнит          480 m2: capex base 49 M -> annuity 0.55 M/mo (upper 1.11); rent at TTK median r_d 2.19 M/mo
+  Магнолия        280 m2: capex base 28 M -> annuity 0.32 M/mo (upper 0.64); rent at TTK median r_d 1.28 M/mo
+  Перекрёсток    1550 m2: capex base 157 M -> annuity 1.78 M/mo (upper 3.57); rent at TTK median r_d 7.07 M/mo
+  Eurospar       1000 m2: capex base 101 M -> annuity 1.15 M/mo (upper 2.30); rent at TTK median r_d 4.56 M/mo
+  Супер Лента    1200 m2: capex base 121 M -> annuity 1.38 M/mo (upper 2.76); rent at TTK median r_d 5.47 M/mo
+  ВкусВилл        200 m2: capex base 20 M -> annuity 0.23 M/mo (upper 0.46); rent at TTK median r_d 0.91 M/mo
+  Азбука вкуса    720 m2: capex base 73 M -> annuity 0.83 M/mo (upper 1.66); rent at TTK median r_d 3.28 M/mo
+pairs loaded: 18,255,134
+  check L Пятёрочка    : best point Красносельский район gain 17.337 M vs 17b Красносельский район 17.337; close pays 69 vs 18: 68 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check L Магнит       : best point Нижегородский район gain 15.630 M vs 17b Нижегородский район 15.630; close pays 37 vs 18: 37 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check M Магнолия     : best point Пресненский район gain 33.017 M vs 17b Пресненский район 33.017; close pays 20 vs 18: 20 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check M Перекрёсток  : best point Пресненский район gain 25.492 M vs 17b Пресненский район 25.492; close pays 18 vs 18: 18 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check M Eurospar     : best point Таганский район gain 23.348 M vs 17b Таганский район 23.348; close pays 11 vs 18: 11 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check M Супер Лента  : best point Пресненский район gain 27.566 M vs 17b Пресненский район 27.566; close pays 3 vs 18: 3 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check H ВкусВилл     : best point район Хамовники gain 11.436 M vs 17b район Хамовники 11.436; close pays 61 vs 18: 60 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.500
+  check H Азбука вкуса : best point район Арбат gain 12.807 M vs 17b район Арбат 12.807; close pays 16 vs 18: 16 (max |diff| 1385.0k RUB); max |share - P7 Wo| 0.500
+  probe L m=0 base capex: 200 moves in 4 s (20 ms/move), opens 127, closes 73
+  probe M m=0 base capex: 200 moves in 3 s (14 ms/move), opens 140, closes 60
+  probe H m=0 base capex: 200 moves in 2 s (11 ms/move), opens 148, closes 52
+
+scenario grid: 816 runs, already done 0, to run 816 on 9 workers
+  20 / 816 runs (4 min); last: L C0 m=32.0 base real -> 14 stores, moves 492, cycle (cycle 2, flip 2)
+  40 / 816 runs (7 min); last: M DIAG_m08 m=32.0 base real -> 4 stores, moves 150, steady (cycle 0, flip 0)
+  60 / 816 runs (8 min); last: H DIAG m=32.0 base real -> 69 stores, moves 187, cycle (cycle 2, flip 2)
+  80 / 816 runs (9 min); last: H DIAG m=32.0 wacc+3 real -> 74 stores, moves 156, cycle (cycle 2, flip 2)
+  100 / 816 runs (10 min); last: H C0 m=32.0 base empty -> 12 stores, moves 56, cycle (cycle 2, flip 2)
+  120 / 816 runs (13 min); last: L DIAG m=16.0 capex1 real -> 24 stores, moves 212, cycle (cycle 2, flip 2)
+  140 / 816 runs (14 min); last: M C0 m=16.0 base real -> 49 stores, moves 171, cycle (cycle 2, flip 2)
+  160 / 816 runs (16 min); last: M DIAG m=16.0 wacc+3 real -> 52 stores, moves 448, cycle (cycle 2, flip 3)
+  180 / 816 runs (17 min); last: H DIAG m=16.0 wacc-3 real -> 94 stores, moves 220, cycle (cycle 2, flip 2)
+  200 / 816 runs (19 min); last: L DIAG m=8.0 base real -> 52 stores, moves 160, cycle (cycle 2, flip 2)
+  220 / 816 runs (28 min); last: L DIAG m=8.0 capex0 real -> 40 stores, moves 270, cycle (cycle 2, flip 2)
+  240 / 816 runs (30 min); last: M DIAG_m12 m=8.0 base real -> 59 stores, moves 291, cycle (cycle 4, flip 4)
+  260 / 816 runs (31 min); last: H DIAG m=8.0 base real -> 120 stores, moves 136, cycle (cycle 4, flip 4)
+  280 / 816 runs (32 min); last: H DIAG_m08 m=8.0 base real -> 72 stores, moves 196, cycle (cycle 2, flip 2)
+  300 / 816 runs (33 min); last: H DIAG m=8.0 base empty -> 36 stores, moves 160, cycle (cycle 2, flip 2)
+  320 / 816 runs (35 min); last: L DIAG_m12 m=4.0 base real -> 36 stores, moves 190, cycle (cycle 2, flip 2)
+  340 / 816 runs (36 min); last: M C0 m=4.0 base real -> 89 stores, moves 207, cycle (cycle 2, flip 2)
+  360 / 816 runs (36 min); last: H DIAG m=4.0 base real -> 136 stores, moves 102, cycle (cycle 2, flip 2)
+  380 / 816 runs (37 min); last: H DIAG m=4.0 capex1 real -> 122 stores, moves 204, cycle (cycle 4, flip 4)
+  400 / 816 runs (38 min); last: M C0 m=4.0 base empty -> 58 stores, moves 328, cycle (cycle 6, flip 3)
+  420 / 816 runs (40 min); last: L DIAG_m12 m=2.0 base real -> 50 stores, moves 198, cycle (cycle 4, flip 4)
+  440 / 816 runs (40 min); last: M DIAG m=2.0 base real -> 136 stores, moves 272, cycle (cycle 6, flip 3)
+  460 / 816 runs (41 min); last: M DIAG m=2.0 wacc-3 real -> 136 stores, moves 258, cycle (cycle 8, flip 5)
+  480 / 816 runs (41 min); last: H DIAG_m12 m=2.0 base real -> 132 stores, moves 180, cycle (cycle 2, flip 2)
+  500 / 816 runs (42 min); last: M DIAG m=2.0 base empty -> 107 stores, moves 455, cycle (cycle 4, flip 4)
+  520 / 816 runs (43 min); last: L C0 m=1.0 base real -> 198 stores, moves 222, cycle (cycle 4, flip 4)
+  540 / 816 runs (44 min); last: M DIAG m=1.0 base real -> 185 stores, moves 387, cycle (cycle 2, flip 2)
+  560 / 816 runs (45 min); last: M DIAG m=1.0 capex1 real -> 170 stores, moves 498, cycle (cycle 2, flip 2)
+  580 / 816 runs (45 min); last: H DIAG_m08 m=1.0 base real -> 136 stores, moves 76, cycle (cycle 2, flip 2)
+  600 / 816 runs (52 min); last: M DIAG m=1.0 base empty -> 157 stores, moves 605, cycle (cycle 2, flip 2)
+  620 / 816 runs (58 min); last: M C0 m=1.0 base empty -> 125 stores, moves 895, cycle (cycle 8, flip 8)
+  640 / 816 runs (59 min); last: M DIAG m=0.5 base real -> 213 stores, moves 321, cycle (cycle 2, flip 2)
+  660 / 816 runs (60 min); last: M DIAG m=0.5 wacc-3 real -> 221 stores, moves 361, cycle (cycle 2, flip 2)
+  680 / 816 runs (60 min); last: H C0 m=0.5 base real -> 314 stores, moves 272, cycle (cycle 2, flip 2)
+  700 / 816 runs (61 min); last: L DIAG m=0.5 base empty -> 200 stores, moves 260, cycle (cycle 2, flip 2)
+  720 / 816 runs (62 min); last: L C0 m=0.0 base real -> 304 stores, moves 258, cycle (cycle 2, flip 2)
+  740 / 816 runs (63 min); last: L DIAG m=0.0 nominal real -> 224 stores, moves 218, cycle (cycle 2, flip 2)
+  760 / 816 runs (63 min); last: M DIAG_m12 m=0.0 base real -> 159 stores, moves 499, cycle (cycle 16, flip 10)
+  780 / 816 runs (64 min); last: H C0 m=0.0 base real -> 428 stores, moves 584, cycle (cycle 2, flip 2)
+  800 / 816 runs (65 min); last: M DIAG m=0.0 base empty -> 283 stores, moves 929, cycle (cycle 2, flip 2)
+  816 / 816 runs (66 min); last: H C0 m=0.0 base empty -> 398 stores, moves 1788, cycle (cycle 2, flip 2)
+
+##### run 2026-11-30 16:06 #####
+risk-free (MOEX G-curve 2026-11-27): 10 y 16.97 %, 7 y 16.77 %; OFZ-IN 52004/52005 real 6.03 % -> breakeven inflation 10.13 %
+  X5: E 644 bn, net debt 362 bn, ke 23.3 %, kd 14.1 % -> WACC 18.7 % nominal / 7.8 % real; capex per new store 2024 62 M (2025 75), per m2 151k / 186k
+  MGNT: E 204 bn, net debt 514 bn, ke 23.3 %, kd 13.7 % -> WACC 14.0 % nominal / 3.5 % real; capex per new store 2024 68 M (2025 95), per m2 196k / 276k
+  LENT: E 220 bn, net debt 124 bn, ke 23.3 %, kd 9.7 % -> WACC 17.5 % nominal / 6.7 % real; capex per new store 2024 13 M (2025 28), per m2 26k / 63k
+sector WACC (EV-weighted) 16.9 % nominal, 6.1 % real (base: real - payoffs are constant real RUB per month); capex per m2 upper bound (X5, Magnit 2024-25) 202k RUB, base share 0.5
+  Пятёрочка       550 m2: capex base 56 M -> annuity 0.63 M/mo (upper 1.27); rent at TTK median r_d 2.51 M/mo
+  Магнит          480 m2: capex base 49 M -> annuity 0.55 M/mo (upper 1.11); rent at TTK median r_d 2.19 M/mo
+  Магнолия        280 m2: capex base 28 M -> annuity 0.32 M/mo (upper 0.64); rent at TTK median r_d 1.28 M/mo
+  Перекрёсток    1550 m2: capex base 157 M -> annuity 1.78 M/mo (upper 3.57); rent at TTK median r_d 7.07 M/mo
+  Eurospar       1000 m2: capex base 101 M -> annuity 1.15 M/mo (upper 2.30); rent at TTK median r_d 4.56 M/mo
+  Супер Лента    1200 m2: capex base 121 M -> annuity 1.38 M/mo (upper 2.76); rent at TTK median r_d 5.47 M/mo
+  ВкусВилл        200 m2: capex base 20 M -> annuity 0.23 M/mo (upper 0.46); rent at TTK median r_d 0.91 M/mo
+  Азбука вкуса    720 m2: capex base 73 M -> annuity 0.83 M/mo (upper 1.66); rent at TTK median r_d 3.28 M/mo
+pairs loaded: 18,255,134
+  check L Пятёрочка    : best point Красносельский район gain 17.337 M vs 17b Красносельский район 17.337; close pays 69 vs 18: 68 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check L Магнит       : best point Нижегородский район gain 15.630 M vs 17b Нижегородский район 15.630; close pays 37 vs 18: 37 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check M Магнолия     : best point Пресненский район gain 33.017 M vs 17b Пресненский район 33.017; close pays 20 vs 18: 20 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check M Перекрёсток  : best point Пресненский район gain 25.492 M vs 17b Пресненский район 25.492; close pays 18 vs 18: 18 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check M Eurospar     : best point Таганский район gain 23.348 M vs 17b Таганский район 23.348; close pays 11 vs 18: 11 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check M Супер Лента  : best point Пресненский район gain 27.566 M vs 17b Пресненский район 27.566; close pays 3 vs 18: 3 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.000
+  check H ВкусВилл     : best point район Хамовники gain 11.436 M vs 17b район Хамовники 11.436; close pays 61 vs 18: 60 (max |diff| 0.0k RUB); max |share - P7 Wo| 0.500
+  check H Азбука вкуса : best point район Арбат gain 12.807 M vs 17b район Арбат 12.807; close pays 16 vs 18: 16 (max |diff| 1385.0k RUB); max |share - P7 Wo| 0.500
+  probe L m=0 base capex: 200 moves in 5 s (23 ms/move), opens 127, closes 73
+  probe M m=0 base capex: 200 moves in 3 s (15 ms/move), opens 140, closes 60
+  probe H m=0 base capex: 200 moves in 3 s (13 ms/move), opens 148, closes 52
+  model/data/p7_dyn_runs.csv: re-written with one header for all segments (816 rows; original -> p7_dyn_runs_raw.csv)
+
+scenario grid: 816 runs, already done 816, to run 0 on 9 workers
+
+=== end states: steady state or best-reply cycle (3-fold repetition), mean over seeds; real in brackets ===
+  H C0 base start=empty: m=0: ВкусВилл 321, Магнит 77 (steady 0%, cycle 100%) | m=0.5: ВкусВилл 231, Магнит 62 (steady 0%, cycle 100%) | m=1: ВкусВилл 183, Магнит 36 (steady 0%, cycle 100%) | m=2: ВкусВилл 120, Магнит 41 (steady 0%, cycle 100%) | m=4: ВкусВилл 83, Магнит 26 (steady 0%, cycle 100%) | m=8: ВкусВилл 49, Магнит 10 (steady 0%, cycle 100%) | m=16: ВкусВилл 23, Магнит 4 (steady 0%, cycle 100%) | m=32: ВкусВилл 12, Магнит 1 (steady 0%, cycle 100%)  [real: ВкусВилл 139, Магнит 63]
+  H C0 base start=real: m=0: ВкусВилл 333, Магнит 97 (steady 0%, cycle 100%) | m=0.5: ВкусВилл 250, Магнит 64 (steady 0%, cycle 100%) | m=1: ВкусВилл 207, Магнит 52 (steady 0%, cycle 100%) | m=2: ВкусВилл 162, Магнит 49 (steady 0%, cycle 100%) | m=4: ВкусВилл 129, Магнит 38 (steady 0%, cycle 100%) | m=8: ВкусВилл 105, Магнит 24 (steady 0%, cycle 100%) | m=16: ВкусВилл 88, Магнит 9 (steady 0%, cycle 100%) | m=32: ВкусВилл 96, Магнит 20 (steady 0%, cycle 100%)  [real: ВкусВилл 139, Магнит 63]
+  H DIAG base start=empty: m=0: ВкусВилл 214, Магнит 59 (steady 0%, cycle 100%) | m=0.5: ВкусВилл 149, Магнит 50 (steady 0%, cycle 100%) | m=1: ВкусВилл 118, Магнит 32 (steady 0%, cycle 100%) | m=2: ВкусВилл 88, Магнит 21 (steady 0%, cycle 100%) | m=4: ВкусВилл 56, Магнит 9 (steady 0%, cycle 100%) | m=8: ВкусВилл 28, Магнит 7 (steady 0%, cycle 100%) | m=16: ВкусВилл 15, Магнит 1 (steady 0%, cycle 100%) | m=32: ВкусВилл 7, Магнит 1 (steady 0%, cycle 100%)  [real: ВкусВилл 139, Магнит 63]
+  H DIAG base start=real: m=0: ВкусВилл 242, Магнит 53 (steady 0%, cycle 100%) | m=0.5: ВкусВилл 193, Магнит 46 (steady 0%, cycle 100%) | m=1: ВкусВилл 166, Магнит 35 (steady 0%, cycle 100%) | m=2: ВкусВилл 131, Магнит 39 (steady 0%, cycle 100%) | m=4: ВкусВилл 110, Магнит 24 (steady 0%, cycle 100%) | m=8: ВкусВилл 96, Магнит 19 (steady 0%, cycle 100%) | m=16: ВкусВилл 94, Магнит 18 (steady 0%, cycle 100%) | m=32: ВкусВилл 70, Магнит 1 (steady 0%, cycle 100%)  [real: ВкусВилл 139, Магнит 63]
+  H DIAG capex0 start=real: m=0: ВкусВилл 258, Магнит 64 (steady 0%, cycle 100%) | m=0.5: ВкусВилл 195, Магнит 52 (steady 0%, cycle 100%) | m=1: ВкусВилл 163, Магнит 49 (steady 0%, cycle 100%) | m=2: ВкусВилл 132, Магнит 42 (steady 0%, cycle 100%) | m=4: ВкусВилл 114, Магнит 34 (steady 0%, cycle 100%) | m=8: ВкусВилл 94, Магнит 14 (steady 0%, cycle 100%) | m=16: ВкусВилл 92, Магнит 16 (steady 0%, cycle 100%) | m=32: ВкусВилл 71, Магнит 1 (steady 0%, cycle 100%)  [real: ВкусВилл 139, Магнит 63]
+  H DIAG capex1 start=real: m=0: ВкусВилл 222, Магнит 49 (steady 0%, cycle 100%) | m=0.5: ВкусВилл 188, Магнит 37 (steady 0%, cycle 100%) | m=1: ВкусВилл 150, Магнит 42 (steady 0%, cycle 100%) | m=2: ВкусВилл 130, Магнит 38 (steady 0%, cycle 100%) | m=4: ВкусВилл 106, Магнит 22 (steady 0%, cycle 100%) | m=8: ВкусВилл 87, Магнит 8 (steady 0%, cycle 100%) | m=16: ВкусВилл 92, Магнит 16 (steady 0%, cycle 100%) | m=32: ВкусВилл 71, Магнит 1 (steady 0%, cycle 100%)  [real: ВкусВилл 139, Магнит 63]
+  H DIAG nominal start=real: m=0: ВкусВилл 228, Магнит 49 (steady 0%, cycle 100%) | m=0.5: ВкусВилл 187, Магнит 44 (steady 0%, cycle 100%) | m=1: ВкусВилл 159, Магнит 37 (steady 0%, cycle 100%) | m=2: ВкусВилл 130, Магнит 36 (steady 0%, cycle 100%) | m=4: ВкусВилл 108, Магнит 20 (steady 0%, cycle 100%) | m=8: ВкусВилл 88, Магнит 8 (steady 0%, cycle 100%) | m=16: ВкусВилл 92, Магнит 16 (steady 0%, cycle 100%) | m=32: ВкусВилл 71, Магнит 1 (steady 0%, cycle 100%)  [real: ВкусВилл 139, Магнит 63]
+  H DIAG wacc+3 start=real: m=0: ВкусВилл 235, Магнит 56 (steady 0%, cycle 100%) | m=0.5: ВкусВилл 197, Магнит 41 (steady 0%, cycle 100%) | m=1: ВкусВилл 167, Магнит 33 (steady 0%, cycle 100%) | m=2: ВкусВилл 128, Магнит 34 (steady 0%, cycle 100%) | m=4: ВкусВилл 110, Магнит 21 (steady 0%, cycle 100%) | m=8: ВкусВилл 88, Магнит 10 (steady 0%, cycle 100%) | m=16: ВкусВилл 92, Магнит 16 (steady 0%, cycle 100%) | m=32: ВкусВилл 71, Магнит 1 (steady 0%, cycle 100%)  [real: ВкусВилл 139, Магнит 63]
+  H DIAG wacc-3 start=real: m=0: ВкусВилл 240, Магнит 58 (steady 0%, cycle 100%) | m=0.5: ВкусВилл 198, Магнит 43 (steady 0%, cycle 100%) | m=1: ВкусВилл 167, Магнит 36 (steady 0%, cycle 100%) | m=2: ВкусВилл 130, Магнит 39 (steady 0%, cycle 100%) | m=4: ВкусВилл 110, Магнит 23 (steady 0%, cycle 100%) | m=8: ВкусВилл 94, Магнит 14 (steady 0%, cycle 100%) | m=16: ВкусВилл 92, Магнит 16 (steady 0%, cycle 100%) | m=32: ВкусВилл 71, Магнит 1 (steady 0%, cycle 100%)  [real: ВкусВилл 139, Магнит 63]
+  H DIAG_m08 base start=real: m=0: ВкусВилл 127, Магнит 35 (steady 0%, cycle 100%) | m=0.5: ВкусВилл 113, Магнит 31 (steady 0%, cycle 100%) | m=1: ВкусВилл 105, Магнит 26 (steady 0%, cycle 100%) | m=2: ВкусВилл 87, Магнит 7 (steady 0%, cycle 100%) | m=4: ВкусВилл 94, Магнит 18 (steady 0%, cycle 100%) | m=8: ВкусВилл 73, Магнит 1 (steady 0%, cycle 100%) | m=16: ВкусВилл 49, Магнит 0 (steady 0%, cycle 100%) | m=32: ВкусВилл 54, Магнит 1 (steady 0%, cycle 100%)  [real: ВкусВилл 139, Магнит 63]
+  H DIAG_m12 base start=real: m=0: ВкусВилл 151, Магнит 39 (steady 0%, cycle 100%) | m=0.5: ВкусВилл 128, Магнит 36 (steady 0%, cycle 100%) | m=1: ВкусВилл 119, Магнит 33 (steady 0%, cycle 100%) | m=2: ВкусВилл 103, Магнит 25 (steady 0%, cycle 100%) | m=4: ВкусВилл 90, Магнит 16 (steady 0%, cycle 100%) | m=8: ВкусВилл 92, Магнит 17 (steady 0%, cycle 100%) | m=16: ВкусВилл 59, Магнит 1 (steady 0%, cycle 100%) | m=32: ВкусВилл 54, Магнит 0 (steady 0%, cycle 100%)  [real: ВкусВилл 139, Магнит 63]
+  L C0 base start=empty: m=0: X5 165, Магнит 185 (steady 0%, cycle 100%) | m=0.5: X5 125, Магнит 135 (steady 0%, cycle 100%) | m=1: X5 104, Магнит 110 (steady 0%, cycle 100%) | m=2: X5 72, Магнит 79 (steady 0%, cycle 100%) | m=4: X5 46, Магнит 46 (steady 0%, cycle 100%) | m=8: X5 25, Магнит 30 (steady 0%, cycle 100%) | m=16: X5 16, Магнит 18 (steady 0%, cycle 100%) | m=32: X5 8, Магнит 7 (steady 0%, cycle 100%)  [real: X5 103, Магнит 79]
+  L C0 base start=real: m=0: X5 153, Магнит 154 (steady 0%, cycle 100%) | m=0.5: X5 114, Магнит 119 (steady 0%, cycle 100%) | m=1: X5 96, Магнит 98 (steady 0%, cycle 100%) | m=2: X5 65, Магнит 68 (steady 0%, cycle 100%) | m=4: X5 42, Магнит 44 (steady 0%, cycle 100%) | m=8: X5 28, Магнит 25 (steady 0%, cycle 100%) | m=16: X5 15, Магнит 14 (steady 0%, cycle 100%) | m=32: X5 7, Магнит 8 (steady 0%, cycle 100%)  [real: X5 103, Магнит 79]
+  L DIAG base start=empty: m=0: X5 129, Магнит 138 (steady 0%, cycle 100%) | m=0.5: X5 98, Магнит 102 (steady 0%, cycle 100%) | m=1: X5 78, Магнит 79 (steady 0%, cycle 100%) | m=2: X5 54, Магнит 58 (steady 0%, cycle 100%) | m=4: X5 36, Магнит 38 (steady 0%, cycle 100%) | m=8: X5 22, Магнит 20 (steady 0%, cycle 100%) | m=16: X5 8, Магнит 11 (steady 0%, cycle 100%) | m=32: X5 5, Магнит 4 (steady 0%, cycle 100%)  [real: X5 103, Магнит 79]
+  L DIAG base start=real: m=0: X5 118, Магнит 120 (steady 0%, cycle 100%) | m=0.5: X5 93, Магнит 90 (steady 0%, cycle 100%) | m=1: X5 67, Магнит 72 (steady 0%, cycle 100%) | m=2: X5 55, Магнит 57 (steady 0%, cycle 100%) | m=4: X5 33, Магнит 34 (steady 0%, cycle 100%) | m=8: X5 25, Магнит 20 (steady 0%, cycle 100%) | m=16: X5 13, Магнит 11 (steady 0%, cycle 100%) | m=32: X5 5, Магнит 6 (steady 0%, cycle 100%)  [real: X5 103, Магнит 79]
+  L DIAG capex0 start=real: m=0: X5 128, Магнит 130 (steady 0%, cycle 100%) | m=0.5: X5 100, Магнит 94 (steady 0%, cycle 100%) | m=1: X5 73, Магнит 77 (steady 0%, cycle 100%) | m=2: X5 54, Магнит 62 (steady 0%, cycle 100%) | m=4: X5 38, Магнит 36 (steady 0%, cycle 100%) | m=8: X5 24, Магнит 20 (steady 0%, cycle 100%) | m=16: X5 12, Магнит 10 (steady 0%, cycle 100%) | m=32: X5 5, Магнит 6 (steady 0%, cycle 100%)  [real: X5 103, Магнит 79]
+  L DIAG capex1 start=real: m=0: X5 108, Магнит 110 (steady 0%, cycle 100%) | m=0.5: X5 84, Магнит 84 (steady 0%, cycle 100%) | m=1: X5 66, Магнит 72 (steady 0%, cycle 100%) | m=2: X5 50, Магнит 54 (steady 0%, cycle 100%) | m=4: X5 38, Магнит 34 (steady 0%, cycle 100%) | m=8: X5 16, Магнит 18 (steady 0%, cycle 100%) | m=16: X5 14, Магнит 12 (steady 0%, cycle 100%) | m=32: X5 4, Магнит 6 (steady 0%, cycle 100%)  [real: X5 103, Магнит 79]
+  L DIAG nominal start=real: m=0: X5 112, Магнит 114 (steady 0%, cycle 100%) | m=0.5: X5 89, Магнит 87 (steady 0%, cycle 100%) | m=1: X5 64, Магнит 69 (steady 0%, cycle 100%) | m=2: X5 56, Магнит 56 (steady 0%, cycle 100%) | m=4: X5 30, Магнит 32 (steady 0%, cycle 100%) | m=8: X5 18, Магнит 18 (steady 0%, cycle 100%) | m=16: X5 14, Магнит 12 (steady 0%, cycle 100%) | m=32: X5 4, Магнит 6 (steady 0%, cycle 100%)  [real: X5 103, Магнит 79]
+  L DIAG wacc+3 start=real: m=0: X5 116, Магнит 117 (steady 0%, cycle 100%) | m=0.5: X5 92, Магнит 90 (steady 0%, cycle 100%) | m=1: X5 66, Магнит 71 (steady 0%, cycle 100%) | m=2: X5 57, Магнит 58 (steady 0%, cycle 100%) | m=4: X5 34, Магнит 34 (steady 0%, cycle 100%) | m=8: X5 26, Магнит 20 (steady 0%, cycle 100%) | m=16: X5 14, Магнит 12 (steady 0%, cycle 100%) | m=32: X5 5, Магнит 6 (steady 0%, cycle 100%)  [real: X5 103, Магнит 79]
+  L DIAG wacc-3 start=real: m=0: X5 120, Магнит 119 (steady 0%, cycle 100%) | m=0.5: X5 92, Магнит 94 (steady 0%, cycle 100%) | m=1: X5 68, Магнит 72 (steady 0%, cycle 100%) | m=2: X5 50, Магнит 59 (steady 0%, cycle 100%) | m=4: X5 36, Магнит 34 (steady 0%, cycle 100%) | m=8: X5 26, Магнит 20 (steady 0%, cycle 100%) | m=16: X5 12, Магнит 11 (steady 0%, cycle 100%) | m=32: X5 5, Магнит 6 (steady 0%, cycle 100%)  [real: X5 103, Магнит 79]
+  L DIAG_m08 base start=real: m=0: X5 44, Магнит 48 (steady 0%, cycle 100%) | m=0.5: X5 29, Магнит 33 (steady 0%, cycle 100%) | m=1: X5 26, Магнит 25 (steady 0%, cycle 100%) | m=2: X5 18, Магнит 18 (steady 0%, cycle 100%) | m=4: X5 14, Магнит 12 (steady 0%, cycle 100%) | m=8: X5 5, Магнит 7 (steady 0%, cycle 100%) | m=16: X5 3, Магнит 4 (steady 0%, cycle 100%) | m=32: X5 1, Магнит 1 (steady 100%, cycle 0%)  [real: X5 103, Магнит 79]
+  L DIAG_m12 base start=real: m=0: X5 65, Магнит 70 (steady 0%, cycle 100%) | m=0.5: X5 46, Магнит 50 (steady 0%, cycle 100%) | m=1: X5 37, Магнит 38 (steady 0%, cycle 100%) | m=2: X5 26, Магнит 25 (steady 0%, cycle 100%) | m=4: X5 17, Магнит 15 (steady 0%, cycle 100%) | m=8: X5 7, Магнит 9 (steady 0%, cycle 100%) | m=16: X5 3, Магнит 6 (steady 0%, cycle 100%) | m=32: X5 2, Магнит 3 (steady 0%, cycle 100%)  [real: X5 103, Магнит 79]
+  M C0 base start=empty: m=0: Магнолия 173, X5 0, Сладкая жизнь 27, Лента 8 (steady 0%, cycle 100%) | m=0.5: Магнолия 135, X5 0, Сладкая жизнь 21, Лента 4 (steady 0%, cycle 100%) | m=1: Магнолия 104, X5 1, Сладкая жизнь 13, Лента 5 (steady 0%, cycle 100%) | m=2: Магнолия 76, X5 0, Сладкая жизнь 9, Лента 3 (steady 0%, cycle 100%) | m=4: Магнолия 54, X5 0, Сладкая жизнь 6, Лента 0 (steady 0%, cycle 100%) | m=8: Магнолия 31, X5 0, Сладкая жизнь 4, Лента 0 (steady 0%, cycle 100%) | m=16: Магнолия 17, X5 0, Сладкая жизнь 1, Лента 0 (steady 0%, cycle 100%) | m=32: Магнолия 8, X5 0, Сладкая жизнь 0, Лента 0 (steady 0%, cycle 100%)  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  M C0 base start=real: m=0: Магнолия 194, X5 1, Сладкая жизнь 29, Лента 8 (steady 0%, cycle 100%) | m=0.5: Магнолия 141, X5 1, Сладкая жизнь 35, Лента 5 (steady 0%, cycle 100%) | m=1: Магнолия 119, X5 1, Сладкая жизнь 18, Лента 3 (steady 0%, cycle 100%) | m=2: Магнолия 94, X5 1, Сладкая жизнь 16, Лента 2 (steady 0%, cycle 100%) | m=4: Магнолия 74, X5 1, Сладкая жизнь 12, Лента 0 (steady 0%, cycle 100%) | m=8: Магнолия 63, X5 0, Сладкая жизнь 5, Лента 0 (steady 0%, cycle 100%) | m=16: Магнолия 48, X5 0, Сладкая жизнь 3, Лента 0 (steady 0%, cycle 100%) | m=32: Магнолия 27, X5 0, Сладкая жизнь 1, Лента 0 (steady 0%, cycle 100%)  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  M DIAG base start=empty: m=0: Магнолия 223, X5 2, Сладкая жизнь 42, Лента 15 (steady 0%, cycle 100%) | m=0.5: Магнолия 168, X5 0, Сладкая жизнь 28, Лента 6 (steady 0%, cycle 100%) | m=1: Магнолия 134, X5 1, Сладкая жизнь 17, Лента 6 (steady 0%, cycle 100%) | m=2: Магнолия 94, X5 0, Сладкая жизнь 13, Лента 3 (steady 0%, cycle 100%) | m=4: Магнолия 68, X5 0, Сладкая жизнь 7, Лента 2 (steady 0%, cycle 100%) | m=8: Магнолия 38, X5 0, Сладкая жизнь 4, Лента 1 (steady 0%, cycle 100%) | m=16: Магнолия 24, X5 0, Сладкая жизнь 2, Лента 0 (steady 0%, cycle 100%) | m=32: Магнолия 11, X5 0, Сладкая жизнь 1, Лента 0 (steady 0%, cycle 100%)  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  M DIAG base start=real: m=0: Магнолия 233, X5 2, Сладкая жизнь 44, Лента 12 (steady 0%, cycle 100%) | m=0.5: Магнолия 180, X5 2, Сладкая жизнь 30, Лента 6 (steady 0%, cycle 100%) | m=1: Магнолия 146, X5 1, Сладкая жизнь 34, Лента 5 (steady 0%, cycle 100%) | m=2: Магнолия 116, X5 0, Сладкая жизнь 16, Лента 4 (steady 0%, cycle 100%) | m=4: Магнолия 85, X5 1, Сладкая жизнь 17, Лента 2 (steady 0%, cycle 100%) | m=8: Магнолия 66, X5 1, Сладкая жизнь 7, Лента 0 (steady 0%, cycle 100%) | m=16: Магнолия 49, X5 0, Сладкая жизнь 3, Лента 0 (steady 0%, cycle 100%) | m=32: Магнолия 42, X5 0, Сладкая жизнь 2, Лента 0 (steady 0%, cycle 100%)  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  M DIAG capex0 start=real: m=0: Магнолия 268, X5 1, Сладкая жизнь 64, Лента 22 (steady 0%, cycle 100%) | m=0.5: Магнолия 197, X5 1, Сладкая жизнь 37, Лента 10 (steady 0%, cycle 100%) | m=1: Магнолия 154, X5 1, Сладкая жизнь 36, Лента 8 (steady 0%, cycle 100%) | m=2: Магнолия 117, X5 0, Сладкая жизнь 18, Лента 4 (steady 0%, cycle 100%) | m=4: Магнолия 84, X5 1, Сладкая жизнь 14, Лента 2 (steady 0%, cycle 100%) | m=8: Магнолия 68, X5 1, Сладкая жизнь 6, Лента 0 (steady 0%, cycle 100%) | m=16: Магнолия 50, X5 0, Сладкая жизнь 4, Лента 0 (steady 0%, cycle 100%) | m=32: Магнолия 44, X5 0, Сладкая жизнь 2, Лента 0 (steady 0%, cycle 100%)  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  M DIAG capex1 start=real: m=0: Магнолия 211, X5 2, Сладкая жизнь 30, Лента 14 (steady 0%, cycle 100%) | m=0.5: Магнолия 171, X5 1, Сладкая жизнь 29, Лента 6 (steady 0%, cycle 100%) | m=1: Магнолия 134, X5 1, Сладкая жизнь 29, Лента 4 (steady 0%, cycle 100%) | m=2: Магнолия 108, X5 1, Сладкая жизнь 16, Лента 4 (steady 0%, cycle 100%) | m=4: Магнолия 82, X5 1, Сладкая жизнь 16, Лента 1 (steady 0%, cycle 100%) | m=8: Магнолия 67, X5 1, Сладкая жизнь 6, Лента 0 (steady 0%, cycle 100%) | m=16: Магнолия 49, X5 0, Сладкая жизнь 2, Лента 0 (steady 0%, cycle 100%) | m=32: Магнолия 43, X5 0, Сладкая жизнь 2, Лента 0 (steady 0%, cycle 100%)  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  M DIAG nominal start=real: m=0: Магнолия 216, X5 2, Сладкая жизнь 34, Лента 15 (steady 0%, cycle 100%) | m=0.5: Магнолия 174, X5 1, Сладкая жизнь 30, Лента 6 (steady 0%, cycle 100%) | m=1: Магнолия 138, X5 1, Сладкая жизнь 29, Лента 6 (steady 0%, cycle 100%) | m=2: Магнолия 112, X5 0, Сладкая жизнь 18, Лента 2 (steady 0%, cycle 100%) | m=4: Магнолия 84, X5 1, Сладкая жизнь 18, Лента 1 (steady 0%, cycle 100%) | m=8: Магнолия 68, X5 1, Сладкая жизнь 6, Лента 0 (steady 0%, cycle 100%) | m=16: Магнолия 48, X5 0, Сладкая жизнь 3, Лента 0 (steady 0%, cycle 100%) | m=32: Магнолия 43, X5 0, Сладкая жизнь 2, Лента 0 (steady 0%, cycle 100%)  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  M DIAG wacc+3 start=real: m=0: Магнолия 232, X5 2, Сладкая жизнь 46, Лента 9 (steady 0%, cycle 100%) | m=0.5: Магнолия 178, X5 2, Сладкая жизнь 30, Лента 4 (steady 0%, cycle 100%) | m=1: Магнолия 143, X5 1, Сладкая жизнь 35, Лента 5 (steady 0%, cycle 100%) | m=2: Магнолия 113, X5 0, Сладкая жизнь 18, Лента 6 (steady 0%, cycle 100%) | m=4: Магнолия 86, X5 1, Сладкая жизнь 16, Лента 1 (steady 0%, cycle 100%) | m=8: Магнолия 68, X5 1, Сладкая жизнь 6, Лента 0 (steady 0%, cycle 100%) | m=16: Магнолия 50, X5 0, Сладкая жизнь 3, Лента 0 (steady 0%, cycle 100%) | m=32: Магнолия 43, X5 0, Сладкая жизнь 2, Лента 0 (steady 0%, cycle 100%)  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  M DIAG wacc-3 start=real: m=0: Магнолия 244, X5 2, Сладкая жизнь 43, Лента 14 (steady 0%, cycle 100%) | m=0.5: Магнолия 182, X5 1, Сладкая жизнь 30, Лента 7 (steady 0%, cycle 100%) | m=1: Магнолия 149, X5 1, Сладкая жизнь 32, Лента 5 (steady 0%, cycle 100%) | m=2: Магнолия 116, X5 0, Сладкая жизнь 16, Лента 5 (steady 0%, cycle 100%) | m=4: Магнолия 86, X5 1, Сладкая жизнь 16, Лента 2 (steady 0%, cycle 100%) | m=8: Магнолия 68, X5 1, Сладкая жизнь 6, Лента 0 (steady 0%, cycle 100%) | m=16: Магнолия 51, X5 0, Сладкая жизнь 3, Лента 0 (steady 0%, cycle 100%) | m=32: Магнолия 43, X5 0, Сладкая жизнь 2, Лента 0 (steady 0%, cycle 100%)  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  M DIAG_m08 base start=real: m=0: Магнолия 104, X5 1, Сладкая жизнь 15, Лента 2 (steady 0%, cycle 100%) | m=0.5: Магнолия 84, X5 1, Сладкая жизнь 14, Лента 0 (steady 0%, cycle 100%) | m=1: Магнолия 73, X5 1, Сладкая жизнь 13, Лента 0 (steady 0%, cycle 100%) | m=2: Магнолия 65, X5 0, Сладкая жизнь 6, Лента 0 (steady 0%, cycle 100%) | m=4: Магнолия 54, X5 0, Сладкая жизнь 2, Лента 0 (steady 0%, cycle 100%) | m=8: Магнолия 43, X5 0, Сладкая жизнь 3, Лента 0 (steady 0%, cycle 100%) | m=16: Магнолия 31, X5 0, Сладкая жизнь 1, Лента 0 (steady 0%, cycle 100%) | m=32: Магнолия 4, X5 0, Сладкая жизнь 0, Лента 0 (steady 100%, cycle 0%)  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  M DIAG_m12 base start=real: m=0: Магнолия 129, X5 1, Сладкая жизнь 26, Лента 3 (steady 0%, cycle 100%) | m=0.5: Магнолия 107, X5 1, Сладкая жизнь 16, Лента 2 (steady 0%, cycle 100%) | m=1: Магнолия 88, X5 1, Сладкая жизнь 16, Лента 2 (steady 0%, cycle 100%) | m=2: Магнолия 75, X5 1, Сладкая жизнь 13, Лента 0 (steady 0%, cycle 100%) | m=4: Магнолия 63, X5 0, Сладкая жизнь 7, Лента 0 (steady 0%, cycle 100%) | m=8: Магнолия 45, X5 0, Сладкая жизнь 3, Лента 0 (steady 0%, cycle 100%) | m=16: Магнолия 34, X5 0, Сладкая жизнь 2, Лента 1 (steady 0%, cycle 100%) | m=32: Магнолия 9, X5 0, Сладкая жизнь 1, Лента 0 (steady 0%, cycle 100%)  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+
+=== implied other fixed costs m* (x rent) at which the steady-state number of stores = real ===
+  H C0 base empty: m* = 1.25 (stores at m=0 399, at m=max 13, real 202)
+  H C0 base real: m* = 2.34 (stores at m=0 430, at m=max 117, real 202)
+  H DIAG base empty: m* = 0.48 (stores at m=0 273, at m=max 7, real 202)
+  H DIAG base real: m* = 0.98 (stores at m=0 295, at m=max 71, real 202)
+  H DIAG capex0 real: m* = 1.23 (stores at m=0 322, at m=max 72, real 202)
+  H DIAG capex1 real: m* = 0.83 (stores at m=0 271, at m=max 72, real 202)
+  H DIAG nominal real: m* = 0.91 (stores at m=0 277, at m=max 72, real 202)
+  H DIAG wacc+3 real: m* = 0.97 (stores at m=0 291, at m=max 72, real 202)
+  H DIAG wacc-3 real: m* = 1.02 (stores at m=0 298, at m=max 72, real 202)
+  H DIAG_m08 base real: m* = nan (stores at m=0 161, at m=max 55, real 202)
+  H DIAG_m12 base real: m* = nan (stores at m=0 190, at m=max 54, real 202)
+  L C0 base empty: m* = 1.46 (stores at m=0 351, at m=max 15, real 182)
+  L C0 base real: m* = 1.17 (stores at m=0 307, at m=max 14, real 182)
+  L DIAG base empty: m* = 0.69 (stores at m=0 267, at m=max 9, real 182)
+  L DIAG base real: m* = 0.51 (stores at m=0 238, at m=max 11, real 182)
+  L DIAG capex0 real: m* = 0.62 (stores at m=0 258, at m=max 11, real 182)
+  L DIAG capex1 real: m* = 0.34 (stores at m=0 218, at m=max 9, real 182)
+  L DIAG nominal real: m* = 0.43 (stores at m=0 226, at m=max 9, real 182)
+  L DIAG wacc+3 real: m* = 0.50 (stores at m=0 233, at m=max 11, real 182)
+  L DIAG wacc-3 real: m* = 0.54 (stores at m=0 239, at m=max 11, real 182)
+  L DIAG_m08 base real: m* = nan (stores at m=0 93, at m=max 2, real 182)
+  L DIAG_m12 base real: m* = nan (stores at m=0 135, at m=max 5, real 182)
+  M C0 base empty: m* = 0.58 (stores at m=0 207, at m=max 8, real 154)
+  M C0 base real: m* = 0.82 (stores at m=0 232, at m=max 28, real 154)
+  M DIAG base empty: m* = 1.06 (stores at m=0 282, at m=max 11, real 154)
+  M DIAG base real: m* = 1.59 (stores at m=0 291, at m=max 44, real 154)
+  M DIAG capex0 real: m* = 1.72 (stores at m=0 355, at m=max 46, real 154)
+  M DIAG capex1 real: m* = 1.32 (stores at m=0 256, at m=max 45, real 154)
+  M DIAG nominal real: m* = 1.43 (stores at m=0 268, at m=max 45, real 154)
+  M DIAG wacc+3 real: m* = 1.59 (stores at m=0 290, at m=max 45, real 154)
+  M DIAG wacc-3 real: m* = 1.61 (stores at m=0 304, at m=max 45, real 154)
+  M DIAG_m08 base real: m* = nan (stores at m=0 122, at m=max 4, real 154)
+  M DIAG_m12 base real: m* = 0.06 (stores at m=0 159, at m=max 10, real 154)
+
+written: p7_dyn_runs.csv, p7_dyn_maps.csv, p7_dyn_implied.csv, p7_dyn_wacc.csv, p7_dyn_check.csv

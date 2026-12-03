@@ -1,0 +1,8 @@
+check,model,reports,value
+corr_log_rev_per_store,M1,rep,-0.023
+corr_log_rev_per_store,M1,rep_k,-0.131
+corr_log_rev_per_store,M3,rep,0.53
+corr_log_rev_per_store,M3,rep_k,0.488
+loss_making_M3,M3,margin 0.25,93.0
+loss_making_M3,M3,margin 0.12,204.0
+loss_making_M3,M3,margin 0.08,278.0

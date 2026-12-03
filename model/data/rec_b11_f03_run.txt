@@ -1,0 +1,23 @@
+  table paper/tables/m_params.tex
+  fig paper/figures/m_type_shares.png
+  living cost: 5934 bld, R 979430; cuts 1967/2489 (check 1966/2488)
+  fig paper/figures/m_living_cost_hist.png
+  fig paper/figures/m_p3_map_time.png
+  fig paper/figures/m_time_dist.png
+  time L: demand 504607; within 5 min 43.4%, 10 min 84.5%; median 5.5, p90 11.4
+  time M: demand 472900; within 5 min 35.3%, 10 min 84.9%; median 6.1, p90 11.2
+  time H: demand 471119; within 5 min 48.0%, 10 min 93.1%; median 5.2, p90 9.1
+  table paper/tables/m_m0_segments.tex
+  calibration M1: RMSE log 1.126
+  calibration M2: RMSE log 0.853
+  calibration M3: RMSE log 0.726
+  fig paper/figures/m_calibration.png
+  table paper/tables/m_v_bounds.tex
+  fig paper/figures/appendix/a3_v_curve.png
+  fig paper/figures/appendix/a3_spacing_perm.png
+  table paper/tables/m_spacing.tex
+  fig paper/figures/appendix/a3_level_ladder.png
+  table paper/tables/appendix/a3_ladder.tex
+  fig paper/figures/appendix/a3_e1_profile.png
+  fig paper/figures/appendix/a3_sorting.png
+  table paper/tables/m_alternatives.tex

@@ -1,0 +1,59 @@
+PI per chain (with / without discount):
+                 basket_disc  PI_disc  PI_nodisc
+chain                                           
+Пятёрочка            1209.47   100.00     100.00
+Магнит               1218.39   100.74     104.44
+Дикси                1199.29    99.16      96.91
+Фасоль               1357.70   112.26     110.44
+Магнолия             1262.00   104.34     101.98
+Eurospar / Spar      1244.20   102.87     115.25
+Перекрёсток          1324.48   109.51     108.16
+Супер Лента          1285.48   106.28     111.82
+ВкусВилл             1628.00   134.60     131.56
+Азбука вкуса         2104.40   173.99     170.06
+Азбука daily         2104.40   173.99     170.06
+
+Stores in TTK by chain:
+segment           chain  n_ttk  PI_disc  PI_nodisc
+      H    Азбука daily     33   173.99     170.06
+      H    Азбука вкуса     30   173.99     170.06
+      H        ВкусВилл    139   134.60     131.56
+      L           Дикси     49    99.16      96.91
+      L          Магнит     30   100.74     104.44
+      L       Пятёрочка    103   100.00     100.00
+      M Eurospar / Spar     29   102.87     115.25
+      M        Магнолия     78   104.34     101.98
+      M     Перекрёсток     38   109.51     108.16
+      M     Супер Лента      9   106.28     111.82
+type H disc  : simple 160.86  store-weighted 146.88  spread  29.3%
+type H nodisc: simple 157.23  store-weighted 143.57  spread  29.3%
+type L disc  : simple  99.97  store-weighted  99.90  spread   1.6%
+type L nodisc: simple 100.45  store-weighted  99.90  spread   7.8%
+type M disc  : simple 105.75  store-weighted 105.45  spread   6.5%
+type M nodisc: simple 109.30  store-weighted 106.58  spread  13.0%
+
+E_food = 90424 x 0.239 = 21,611 ₽/month; incl. alc/tobacco 23,329
+check via turnover: food turnover 3,708 bn ₽ / pop -> 23,499 (incl. alc/tob), food only ≈ 21,769
+
+D-weighted type shares in TTK (base): {'L': np.float64(0.3483), 'M': np.float64(0.3264), 'H': np.float64(0.3252)}
+disc   storew: PI_avg 116.99 | E0 base 21,611 (TTK mean 25,283) | P̄ base: L 21,589, M 22,790, H 31,744
+disc   simple: PI_avg 121.66 | E0 base 21,611 (TTK mean 26,292) | P̄ base: L 21,604, M 22,854, H 34,764
+nodisc storew: PI_avg 116.28 | E0 base 21,611 (TTK mean 25,130) | P̄ base: L 21,590, M 23,033, H 31,027
+nodisc simple: PI_avg 121.80 | E0 base 21,611 (TTK mean 26,324) | P̄ base: L 21,709, M 23,622, H 33,979
+
+markets & fairs: 4.0% of all turnover, ≤ 8.1% of food turnover
+outside share: narrow 12.9% (markets + online), broad 50.8% (non-chain, Russia)
+captured share (base): rev 11.25 bn ₽/month / budget 36.63 bn ₽/month = 30.7%
+captured share (alt_moscow_avg): rev 11.25 bn ₽/month / budget 31.31 bn ₽/month = 35.9%
+revenue by chain in TTK, mln ₽/month:
+chain
+Супер Лента         252.2
+Магнит              283.0
+Дикси               611.7
+ВкусВилл            922.8
+Магнолия           1101.8
+Пятёрочка          1257.5
+Азбука вкуса       1545.8
+Перекрёсток        1690.4
+Азбука daily       1700.3
+Eurospar / Spar    1885.8

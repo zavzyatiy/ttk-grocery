@@ -1,0 +1,41 @@
+cache 1,055,577 pairs in 7 s
+
+=== A. workers of 'Многофункциональный комплекс' x 0.5 (Moscow-City etc.) ===
+  MFC buildings 28, workers 113,435 of 1,563,980
+  L X5: best Красносельский район +17.34 -> Красносельский район +17.34 M₽/mo (moved 0 m)
+  L Магнит: best Нижегородский район +15.63 -> Нижегородский район +15.63 M₽/mo (moved 0 m)
+  M Магнолия: best Пресненский район +36.96 -> Пресненский район +30.28 M₽/mo (moved 0 m)
+  M X5: best Пресненский район +29.44 -> Пресненский район +22.76 M₽/mo (moved 0 m)
+  M Сладкая жизнь: best Таганский район +26.40 -> Таганский район +26.40 M₽/mo (moved 0 m)
+  M Лента: best Пресненский район +31.51 -> Пресненский район +24.83 M₽/mo (moved 0 m)
+  H ВкусВилл: best район Хамовники +11.44 -> район Хамовники +11.44 M₽/mo (moved 0 m)
+  H Магнит: best район Арбат +12.81 -> район Арбат +12.81 M₽/mo (moved 0 m)
+check L: |min calib_dist - M0 dcur| <= 0.5 m for 100.00% of buildings; real site -> nearest strict point median 0.0 m
+check M: |min calib_dist - M0 dcur| <= 0.5 m for 100.00% of buildings; real site -> nearest strict point median 0.0 m
+check H: |min calib_dist - M0 dcur| <= 0.5 m for 100.00% of buildings; real site -> nearest strict point median 0.0 m
+
+exit + phantom for 538 stores in 23 s; stores without own buildings (co-located, tie to partner): 2
+
+=== B. real exit: closing a store pays (rent saved > margin on demand lost to rivals) ===
+  DIAG: exit pays for 231 of 536 stores; by owner X5 85, ВкусВилл 60, Лента 2, Магнит 53, Магнолия 20, Сладкая жизнь 11 | of P4 loss-making stores (pi_model<0, 26): exit pays for 25
+  C0: exit pays for 215 of 536 stores; by owner X5 79, ВкусВилл 53, Лента 4, Магнит 41, Магнолия 22, Сладкая жизнь 16 | of P4 loss-making stores (pi_model<0, 26): exit pays for 25
+  DIAG_m12: exit pays for 351 of 536 stores; by owner X5 118, ВкусВилл 86, Лента 5, Магнит 95, Магнолия 31, Сладкая жизнь 16 | of P4 loss-making stores (pi_model<0, 26): exit pays for 25
+  DIAG_m08: exit pays for 408 of 536 stores; by owner X5 127, ВкусВилл 103, Лента 7, Магнит 114, Магнолия 38, Сладкая жизнь 19 | of P4 loss-making stores (pi_model<0, 26): exit pays for 25
+  demand lost to rivals when a store closes: median 47% of its demand (rest stays in the own network)
+
+=== C. phantom test: rank of the real site among all 6 153 points in the owner's best response without it ===
+  DIAG: median share of points better than the real site 30.8% (random = 50%); real site in top 1% 4%, top 5% 12%, top 10% 21% of stores; BR within 500 m of the real site 2%
+  DIAG_m08: median share of points better than the real site 32.5% (random = 50%); real site in top 1% 4%, top 5% 11%, top 10% 20% of stores; BR within 500 m of the real site 2%
+  geography only (captured demand, no rent): median 33.1%; within 500 m of the site the real point beats 68% of neighbours (median)
+    Eurospar / Spar: n 29, median rank 58.6%, top-10% 17%, BR within 500 m 0%
+    Азбука daily: n 33, median rank 22.0%, top-10% 21%, BR within 500 m 3%
+    Азбука вкуса: n 30, median rank 18.2%, top-10% 17%, BR within 500 m 7%
+    ВкусВилл: n 138, median rank 25.9%, top-10% 25%, BR within 500 m 4%
+    Дикси: n 49, median rank 24.9%, top-10% 16%, BR within 500 m 0%
+    Магнит: n 30, median rank 62.8%, top-10% 13%, BR within 500 m 0%
+    Магнолия: n 78, median rank 25.3%, top-10% 32%, BR within 500 m 0%
+    Перекрёсток: n 38, median rank 28.7%, top-10% 26%, BR within 500 m 5%
+    Пятёрочка: n 102, median rank 40.5%, top-10% 14%, BR within 500 m 1%
+    Супер Лента: n 9, median rank 13.8%, top-10% 33%, BR within 500 m 11%
+
+written: p7_outlier.csv, p7_exit.csv, p7_phantom.csv

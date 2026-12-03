@@ -1,0 +1,67 @@
+buildings with demand 13863; with non-residential premises (GIS ZhKH) 3894, with 2GIS organisations 5468; union 9103
+OSM polygons 74005; retail/commercial/supermarket buildings or buildings with a shop tag inside TTK: 2027
+feasible points before exclusions: 11668 {'bld_2gis_only': 5209, 'bld_nonres': 3894, 'osm_retail': 2027, 'store': 538}
+exclusion polygons 12419; feasible points inside them dropped: 190 {'bld_2gis_only': 103, 'osm_retail': 75, 'bld_nonres': 12}
+graph: nodes 276494, edges 329809, main component 273177 nodes
+feasible points farther than 150 m from the graph dropped: 1
+feasible set L (BROAD): 9864 graph nodes (from 11477 points); STRICT: 6153; nodes with non-res building 3848, 2GIS-only 4834, OSM retail 1887, existing store 529
+candidates without district rent -> TTK median 4492: 0
+  check vs m0_stores.csv Q by owner: max |diff| 0.000
+L: demand 504,607; current owner demand X5 274,704, Магнит 229,903
+  check vs m0_stores.csv Q by owner: max |diff| 0.000
+M: demand 472,900; current owner demand X5 111,457, Лента 27,025, Магнолия 254,391, Сладкая жизнь 80,027
+  check vs m0_stores.csv Q by owner: max |diff| 0.000
+H: demand 471,119; current owner demand ВкусВилл 329,678, Магнит 141,441
+screening: 9864 candidates x 13863 buildings in 7 s (10 processes); search radius median 750 m, max 2728 m
+  check L: max |dQ building-side - forward| = 0.000000
+  check M: max |dQ building-side - forward| = 0.000000
+  check H: max |dQ building-side - forward| = 0.000000
+L: max dQ 14,548, p90 4,678, median 1,647
+M: max dQ 10,536, p90 3,401, median 1,842
+H: max dQ 7,939, p90 2,965, median 1,149
+
+teammates' candidates: 18; feasible (a feasible point within 75 m, not in park/water/rail): STRICT 10, BROAD 10
+  L x1 Красносельский район: nearest feasible strict 43 m / broad 43 m, in park/water/rail False, graph snap 13 m
+  L x2 район Дорогомилово: nearest feasible strict 38 m / broad 38 m, in park/water/rail False, graph snap 20 m
+  L x3 Басманный район: nearest feasible strict 27 m / broad 27 m, in park/water/rail False, graph snap 12 m
+  L x4 Пресненский район: nearest feasible strict 46 m / broad 44 m, in park/water/rail False, graph snap 8 m
+  L x5 Басманный район: nearest feasible strict 53 m / broad 53 m, in park/water/rail True, graph snap 12 m
+  L x6 Таганский район: nearest feasible strict 72 m / broad 72 m, in park/water/rail False, graph snap 5 m
+  M x1 Южнопортовый район: nearest feasible strict 43 m / broad 43 m, in park/water/rail False, graph snap 8 m
+  M x2 Нижегородский район: nearest feasible strict 499 m / broad 127 m, in park/water/rail False, graph snap 101 m
+  M x3 Южнопортовый район: nearest feasible strict 51 m / broad 51 m, in park/water/rail False, graph snap 11 m
+  M x4 Таганский район: nearest feasible strict 77 m / broad 77 m, in park/water/rail True, graph snap 3 m
+  M x5 Южнопортовый район: nearest feasible strict 104 m / broad 104 m, in park/water/rail False, graph snap 22 m
+  M x6 Пресненский район: nearest feasible strict 102 m / broad 102 m, in park/water/rail False, graph snap 5 m
+  H x1 Пресненский район: nearest feasible strict 58 m / broad 58 m, in park/water/rail False, graph snap 25 m
+  H x2 Даниловский район: nearest feasible strict 72 m / broad 70 m, in park/water/rail False, graph snap 23 m
+  H x3 Даниловский район: nearest feasible strict 183 m / broad 111 m, in park/water/rail False, graph snap 9 m
+  H x4 Пресненский район: nearest feasible strict 17 m / broad 17 m, in park/water/rail False, graph snap 11 m
+  H x5 Нижегородский район: nearest feasible strict 499 m / broad 127 m, in park/water/rail False, graph snap 101 m
+  H x6 район Дорогомилово: nearest feasible strict 156 m / broad 156 m, in park/water/rail True, graph snap 65 m
+
+L our candidates (rule [('dQ', 4), ('unserved', 1), ('reach', 1)], spacing 800 m):
+  y1 Красносельский район: dQ 14,548, reach 15,816, unserved 5,382, r_d 3158, bld_2gis_only+osm_retail (dQ)
+  y2 Нижегородский район: dQ 10,593, reach 5,658, unserved 0, r_d 4492, bld_2gis_only+store (dQ)
+  y3 Басманный район: dQ 9,210, reach 9,461, unserved 5,421, r_d 4142, bld_nonres (dQ)
+  y4 Южнопортовый район: dQ 9,196, reach 9,604, unserved 49, r_d 3092, store (dQ)
+  y5 Донской район: dQ 5,518, reach 5,138, unserved 4,470, r_d 2417, bld_nonres (unserved)
+  y6 Таганский район: dQ 4,730, reach 20,544, unserved 0, r_d 3500, store (reach)
+
+M our candidates (rule [('dQ', 4), ('unserved', 1), ('reach', 1)], spacing 800 m):
+  y1 Пресненский район: dQ 10,536, reach 18,054, unserved 0, r_d 5925, store (dQ)
+  y2 Таганский район: dQ 8,158, reach 10,717, unserved 2,834, r_d 3500, store (dQ)
+  y3 район Дорогомилово: dQ 7,183, reach 10,738, unserved 1,108, r_d 2975, bld_nonres (dQ)
+  y4 район Дорогомилово: dQ 6,691, reach 7,254, unserved 1,458, r_d 2975, bld_nonres (dQ)
+  y5 Таганский район: dQ 4,207, reach 3,957, unserved 3,600, r_d 3500, bld_nonres (unserved)
+  y6 Таганский район: dQ 2,091, reach 10,073, unserved 0, r_d 3500, bld_2gis_only+osm_retail (reach)
+
+H our candidates (rule [('dQ', 4), ('unserved', 1), ('reach', 1)], spacing 800 m):
+  y1 район Хамовники: dQ 7,939, reach 11,685, unserved 0, r_d 4783, osm_retail (dQ)
+  y2 район Хамовники: dQ 7,692, reach 19,161, unserved 0, r_d 4783, bld_nonres (dQ)
+  y3 Пресненский район: dQ 7,333, reach 14,089, unserved 0, r_d 5925, osm_retail (dQ)
+  y4 район Замоскворечье: dQ 7,096, reach 6,296, unserved 998, r_d 5000, bld_2gis_only+osm_retail (dQ)
+  y5 Даниловский район: dQ 3,351, reach 2,622, unserved 2,622, r_d 4200, bld_2gis_only+osm_retail (unserved)
+  y6 район Хамовники: dQ 3,219, reach 19,353, unserved 0, r_d 4783, bld_nonres (reach)
+
+written: p7_feasible.csv, p7_cand_tm.csv, p7_cand_our.csv, p7_cand_dist.npz, p7_graph.npz

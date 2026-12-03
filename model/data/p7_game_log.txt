@@ -1,0 +1,327 @@
+rho DIAG: L 6,716, M 14,663, H 8,849 ₽/buyer/month
+rho C0: L 9,839, M 10,386, H 14,467 ₽/buyer/month
+rho M0: L 21,589, M 22,790, H 31,744 ₽/buyer/month
+rho TM_RHO: Пятёрочка 6,000, Магнит 4,400, Магнолия 2,280, Перекрёсток 13,860, Eurospar 9,720, Супер Лента 12,060, ВкусВилл 2,280, Азбука вкуса 8,760
+rho FMT: Пятёрочка 7,644 (x0.39), Магнит 5,455 (x0.28), Магнолия 4,331 (x0.21), Перекрёсток 21,455 (x1.04), Eurospar 39,017 (x1.88), Супер Лента 11,812 (x0.57), ВкусВилл 2,799 (x0.10), Азбука вкуса 23,160 (x0.80)
+S (format anchor, variant A): Eurospar 1000, Eurospar Express 280, Азбука daily 200, Азбука вкуса 720, ВкусВилл 200, Дикси 470, Магнит 480, Магнолия 280, Перекрёсток 1550, Перекрёсток Select 1550, Пятёрочка 550, Супер Лента 1200, Фасоль 150
+S independent entrant (store-weighted mean area in TTK): L 523, M 703, H 278
+feasible: broad 9864, strict 6153; buildings 13863
+
+=== A. best response to the current map over the feasible set (one entrant, nobody answers) ===
+-- DIAG (strict L):
+  L X5/Пятёрочка S 550: best Красносельский район gain +17.34 M₽/mo, new demand 14,295, cannib 21%, profitable points 1617 (26%), break-even dQ 1,035
+  L Магнит/Магнит S 480: best Нижегородский район gain +15.63 M₽/mo, new demand 10,593, cannib 0%, profitable points 1720 (28%), break-even dQ 1,284
+  M Магнолия/Магнолия S 280: best Пресненский район gain +36.96 M₽/mo, new demand 10,536, cannib 0%, profitable points 3412 (55%), break-even dQ 453
+  M X5/Перекрёсток S 1550: best Пресненский район gain +29.44 M₽/mo, new demand 10,536, cannib 0%, profitable points 2088 (34%), break-even dQ 2,505
+  M Сладкая жизнь/Eurospar S 1000: best Таганский район gain +26.40 M₽/mo, new demand 8,158, cannib 0%, profitable points 3857 (63%), break-even dQ 955
+  M Лента/Супер Лента S 1200: best Пресненский район gain +31.51 M₽/mo, new demand 10,536, cannib 0%, profitable points 3642 (59%), break-even dQ 1,940
+  H ВкусВилл/ВкусВилл S 200: best район Хамовники gain +11.44 M₽/mo, new demand 6,480, cannib 14%, profitable points 1941 (32%), break-even dQ 432
+  H Магнит/Азбука вкуса S 720: best район Арбат gain +12.81 M₽/mo, new demand 7,440, cannib 3%, profitable points 1385 (23%), break-even dQ 1,465
+  L Магнит/Дикси S 470: best Нижегородский район gain +15.67 M₽/mo, new demand 10,593, cannib 0%, profitable points 1762 (29%), break-even dQ 1,257
+  M Сладкая жизнь/Eurospar Express S 280: best Таганский район gain +28.92 M₽/mo, new demand 8,158, cannib 0%, profitable points 5504 (89%), break-even dQ 267
+  H Магнит/Азбука daily S 200: best район Хамовники gain +15.24 M₽/mo, new demand 7,692, cannib 5%, profitable points 4278 (70%), break-even dQ 432
+-- C0 (strict L):
+  L X5/Пятёрочка S 550: best Красносельский район gain +26.21 M₽/mo, new demand 14,295, cannib 21%, profitable points 2291 (37%), break-even dQ 706
+  L Магнит/Магнит S 480: best Нижегородский район gain +23.90 M₽/mo, new demand 10,593, cannib 0%, profitable points 2563 (42%), break-even dQ 877
+  M Магнолия/Магнолия S 280: best Пресненский район gain +25.70 M₽/mo, new demand 10,536, cannib 0%, profitable points 2966 (48%), break-even dQ 639
+  M X5/Перекрёсток S 1550: best Пресненский район gain +18.17 M₽/mo, new demand 10,536, cannib 0%, profitable points 918 (15%), break-even dQ 3,537
+  M Сладкая жизнь/Eurospar S 1000: best Таганский район gain +17.68 M₽/mo, new demand 8,158, cannib 0%, profitable points 2886 (47%), break-even dQ 1,348
+  M Лента/Супер Лента S 1200: best Пресненский район gain +20.25 M₽/mo, new demand 10,536, cannib 0%, profitable points 2301 (37%), break-even dQ 2,738
+  H ВкусВилл/ВкусВилл S 200: best район Хамовники gain +19.30 M₽/mo, new demand 6,480, cannib 14%, profitable points 2608 (42%), break-even dQ 265
+  H Магнит/Азбука вкуса S 720: best район Хамовники gain +23.04 M₽/mo, new demand 7,692, cannib 5%, profitable points 2666 (43%), break-even dQ 952
+  L Магнит/Дикси S 470: best Нижегородский район gain +23.94 M₽/mo, new demand 10,593, cannib 0%, profitable points 2604 (42%), break-even dQ 858
+  M Сладкая жизнь/Eurospar Express S 280: best Таганский район gain +20.20 M₽/mo, new demand 8,158, cannib 0%, profitable points 5273 (86%), break-even dQ 377
+  H Магнит/Азбука daily S 200: best район Хамовники gain +25.53 M₽/mo, new demand 7,692, cannib 5%, profitable points 4936 (80%), break-even dQ 265
+-- M0 (strict L):
+  L X5/Пятёрочка S 550: best Красносельский район gain +59.57 M₽/mo, new demand 14,295, cannib 21%, profitable points 3336 (54%), break-even dQ 322
+  L Магнит/Магнит S 480: best Нижегородский район gain +55.01 M₽/mo, new demand 10,593, cannib 0%, profitable points 4030 (65%), break-even dQ 399
+  M Магнолия/Магнолия S 280: best Пресненский район gain +58.37 M₽/mo, new demand 10,536, cannib 0%, profitable points 3901 (63%), break-even dQ 291
+  M X5/Перекрёсток S 1550: best Пресненский район gain +50.85 M₽/mo, new demand 10,536, cannib 0%, profitable points 3506 (57%), break-even dQ 1,612
+  M Сладкая жизнь/Eurospar S 1000: best Таганский район gain +42.98 M₽/mo, new demand 8,158, cannib 0%, profitable points 4714 (77%), break-even dQ 614
+  M Лента/Супер Лента S 1200: best Пресненский район gain +52.92 M₽/mo, new demand 10,536, cannib 0%, profitable points 4760 (77%), break-even dQ 1,248
+  H ВкусВилл/ВкусВилл S 200: best район Хамовники gain +43.50 M₽/mo, new demand 6,480, cannib 14%, profitable points 3296 (54%), break-even dQ 121
+  H Магнит/Азбука вкуса S 720: best район Хамовники gain +54.67 M₽/mo, new demand 7,692, cannib 5%, profitable points 4271 (69%), break-even dQ 434
+  L Магнит/Дикси S 470: best Нижегородский район gain +55.06 M₽/mo, new demand 10,593, cannib 0%, profitable points 4043 (66%), break-even dQ 391
+  M Сладкая жизнь/Eurospar Express S 280: best Таганский район gain +45.50 M₽/mo, new demand 8,158, cannib 0%, profitable points 5725 (93%), break-even dQ 172
+  H Магнит/Азбука daily S 200: best район Хамовники gain +57.16 M₽/mo, new demand 7,692, cannib 5%, profitable points 5431 (88%), break-even dQ 121
+-- FMT (strict L):
+  L X5/Пятёрочка S 550: best Красносельский район gain +19.97 M₽/mo, new demand 14,295, cannib 21%, profitable points 1848 (30%), break-even dQ 909
+  L Магнит/Магнит S 480: best Нижегородский район gain +12.29 M₽/mo, new demand 10,593, cannib 0%, profitable points 1397 (23%), break-even dQ 1,581
+  M Магнолия/Магнолия S 280: best Пресненский район gain +9.75 M₽/mo, new demand 10,536, cannib 0%, profitable points 1741 (28%), break-even dQ 1,532
+  M X5/Перекрёсток S 1550: best Пресненский район gain +47.33 M₽/mo, new demand 10,536, cannib 0%, profitable points 3321 (54%), break-even dQ 1,712
+  M Сладкая жизнь/Eurospar S 1000: best Таганский район gain +76.07 M₽/mo, new demand 8,158, cannib 0%, profitable points 5321 (86%), break-even dQ 359
+  M Лента/Супер Лента S 1200: best Пресненский район gain +24.00 M₽/mo, new demand 10,536, cannib 0%, profitable points 2871 (47%), break-even dQ 2,408
+  H ВкусВилл/ВкусВилл S 200: best район Хамовники gain +2.96 M₽/mo, new demand 6,480, cannib 14%, profitable points 544 (9%), break-even dQ 1,367
+  H Магнит/Азбука вкуса S 720: best район Хамовники gain +38.96 M₽/mo, new demand 7,692, cannib 5%, profitable points 3747 (61%), break-even dQ 595
+  L Магнит/Дикси S 470: best Нижегородский район gain +12.98 M₽/mo, new demand 10,593, cannib 0%, profitable points 1484 (24%), break-even dQ 1,481
+  M Сладкая жизнь/Eurospar Express S 280: best Таганский район gain +64.94 M₽/mo, new demand 8,158, cannib 0%, profitable points 5826 (95%), break-even dQ 121
+  H Магнит/Азбука daily S 200: best район Хамовники gain +40.72 M₽/mo, new demand 7,692, cannib 5%, profitable points 5273 (86%), break-even dQ 168
+-- TM_RHO (strict L):
+  L X5/Пятёрочка S 550: best Красносельский район gain +15.30 M₽/mo, new demand 14,295, cannib 21%, profitable points 1435 (23%), break-even dQ 1,158
+  L Магнит/Магнит S 480: best Нижегородский район gain +9.50 M₽/mo, new demand 10,593, cannib 0%, profitable points 1136 (18%), break-even dQ 1,960
+  M Магнолия/Магнолия S 280: best Пресненский район gain +4.35 M₽/mo, new demand 10,536, cannib 0%, profitable points 692 (11%), break-even dQ 2,911
+  M X5/Перекрёсток S 1550: best Пресненский район gain +27.32 M₽/mo, new demand 10,536, cannib 0%, profitable points 1862 (30%), break-even dQ 2,650
+  M Сладкая жизнь/Eurospar S 1000: best Таганский район gain +16.32 M₽/mo, new demand 8,158, cannib 0%, profitable points 2635 (43%), break-even dQ 1,440
+  M Лента/Супер Лента S 1200: best Пресненский район gain +24.66 M₽/mo, new demand 10,536, cannib 0%, profitable points 2956 (48%), break-even dQ 2,358
+  H ВкусВилл/ВкусВилл S 200: best район Хамовники gain +2.24 M₽/mo, new demand 6,480, cannib 14%, profitable points 371 (6%), break-even dQ 1,678
+  H Магнит/Азбука вкуса S 720: best район Арбат gain +12.65 M₽/mo, new demand 7,440, cannib 3%, profitable points 1368 (22%), break-even dQ 1,479
+  L Магнит/Дикси S 470: best Нижегородский район gain +9.96 M₽/mo, new demand 10,593, cannib 0%, profitable points 1213 (20%), break-even dQ 1,852
+  M Сладкая жизнь/Eurospar Express S 280: best Таганский район gain +18.84 M₽/mo, new demand 8,158, cannib 0%, profitable points 5217 (85%), break-even dQ 403
+  H Магнит/Азбука daily S 200: best район Арбат gain +4.76 M₽/mo, new demand 7,440, cannib 3%, profitable points 2071 (34%), break-even dQ 1,154
+DIAG strict vs broad best gain (M₽): ВкусВилл 11.44/11.44; Азбука daily 15.24/15.63; Азбука вкуса 12.81/13.29; Пятёрочка 17.34/17.34; Дикси 15.67/15.67; Магнит 15.63/15.63; Перекрёсток 29.44/29.44; Супер Лента 31.51/31.51; Магнолия 36.96/36.96; Eurospar 26.40/26.40; Eurospar Express 28.92/28.92
+S / margin sensitivity (DIAG strict): best point unchanged in 64/66 cases; moved > 800 m in 0
+REC2 G3 margin 12% (DIAG strict): best point unchanged in 10/11 formats; moved > 800 m in 1; max move 3822 m; formats with no profitable point 0
+REC2 G3 margin 8% (DIAG strict): best point unchanged in 8/11 formats; moved > 800 m in 2; max move 9458 m; formats with no profitable point 0
+  M Перекрёсток S x1.0 mu 0.08: best -> Таганский район (9458 m away)
+  H Азбука вкуса S x0.5 mu nan: best -> район Хамовники (287 m away)
+  H Азбука вкуса S x0.75 mu nan: best -> район Хамовники (287 m away)
+  H Азбука вкуса S x1.0 mu 0.12: best -> Даниловский район (3822 m away)
+  H Азбука вкуса S x1.0 mu 0.08: best -> Даниловский район (3822 m away)
+  H Азбука daily S x1.0 mu 0.08: best -> район Арбат (287 m away)
+
+=== B. location games (pure Nash; all owners of a segment are players, so dQ sums to zero) ===
+-- B1. teammates' candidates x1..x6 (as given)
+  [TM DIAG L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→x1 +14.52, Магнит→x1 +5.59
+      X5→x1, Магнит→x1  |  M₽/mo: X5 +2.84, Магнит -6.09
+  [TM C0 L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→x1 +22.08, Магнит→x1 +8.90
+      X5→x1, Магнит→x1  |  M₽/mo: X5 +4.96, Магнит -8.22
+  [TM M0 L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→x1 +50.52, Магнит→x1 +21.33
+      X5→x1, Магнит→x1  |  M₽/mo: X5 +12.97, Магнит -16.22
+  [TM FMT L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→x1 +16.77, Магнит→x1 +4.26
+      X5→x1, Магнит→x1  |  M₽/mo: X5 +3.47, Магнит -5.23
+  [TM TM_RHO L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→x1 +12.79, Магнит→x1 +3.14
+      X5→x1, Магнит→x1  |  M₽/mo: X5 +2.35, Магнит -4.51
+  [TM DIAG L same-point=exclude] equilibria 2, distinct payoff vectors 2; BR to current: X5→x1 +14.52, Магнит→x1 +5.59
+      X5→x1, Магнит→x5  |  M₽/mo: X5 +7.96, Магнит -11.69
+      X5→x5, Магнит→x1  |  M₽/mo: X5 -1.43, Магнит -2.36
+  [TM TM_RHO L same-point=exclude] equilibria 2, distinct payoff vectors 2; BR to current: X5→x1 +12.79, Магнит→x1 +3.14
+      X5→x1, Магнит→x5  |  M₽/mo: X5 +6.93, Магнит -8.34
+      X5→x5, Магнит→x1  |  M₽/mo: X5 -1.52, Магнит -2.07
+  [TM DIAG M same-point=split] equilibria 4, distinct payoff vectors 4; BR to current: Магнолия→x6 +8.10, X5→x4 +8.32, Сладкая жизнь→x4 +10.25, Лента→x4 +9.55
+      Магнолия→x6, X5→x3, Сладкая жизнь→x1, Лента→x4  |  M₽/mo: Магнолия -17.61, X5 -10.82, Сладкая жизнь +5.14, Лента +9.55
+      Магнолия→x6, X5→x3, Сладкая жизнь→x4, Лента→x1  |  M₽/mo: Магнолия -17.61, X5 -10.82, Сладкая жизнь +8.80, Лента +5.97
+      Магнолия→x6, X5→x4, Сладкая жизнь→x1, Лента→x3  |  M₽/mo: Магнолия -17.61, X5 -8.24, Сладкая жизнь +5.14, Лента +6.83
+      Магнолия→x6, X5→x4, Сладкая жизнь→x3, Лента→x1  |  M₽/mo: Магнолия -17.61, X5 -8.24, Сладкая жизнь +6.00, Лента +5.97
+  [TM C0 M same-point=split] equilibria 6, distinct payoff vectors 6; BR to current: Магнолия→x6 +5.25, X5→x4 +4.31, Сладкая жизнь→x4 +6.24, Лента→x4 +5.54
+      Магнолия→x6, X5→—, Сладкая жизнь→x3, Лента→x4  |  M₽/mo: Магнолия -11.95, X5 -5.89, Сладкая жизнь +3.35, Лента +5.54
+      Магнолия→x6, X5→—, Сладкая жизнь→x4, Лента→x3  |  M₽/mo: Магнолия -11.95, X5 -5.89, Сладкая жизнь +5.22, Лента +3.75
+      Магнолия→x6, X5→x3, Сладкая жизнь→x1, Лента→x4  |  M₽/mo: Магнолия -12.96, X5 -9.06, Сладкая жизнь +2.74, Лента +5.54
+      Магнолия→x6, X5→x3, Сладкая жизнь→x4, Лента→x1  |  M₽/mo: Магнолия -12.96, X5 -9.06, Сладкая жизнь +5.22, Лента +3.14
+      Магнолия→x6, X5→x4, Сладкая жизнь→x1, Лента→x3  |  M₽/mo: Магнолия -12.96, X5 -7.42, Сладкая жизнь +2.74, Лента +3.75
+      Магнолия→x6, X5→x4, Сладкая жизнь→x3, Лента→x1  |  M₽/mo: Магнолия -12.96, X5 -7.42, Сладкая жизнь +3.35, Лента +3.14
+  [TM M0 M same-point=split] equilibria 6, distinct payoff vectors 6; BR to current: Магнолия→x6 +13.51, X5→x4 +15.94, Сладкая жизнь→x4 +17.87, Лента→x4 +17.17
+      Магнолия→x1, X5→x3, Сладкая жизнь→x4, Лента→x6  |  M₽/mo: Магнолия -25.78, X5 -14.16, Сладкая жизнь +15.62, Лента +8.06
+      Магнолия→x1, X5→x4, Сладкая жизнь→x3, Лента→x6  |  M₽/mo: Магнолия -25.78, X5 -9.81, Сладкая жизнь +11.04, Лента +8.06
+      Магнолия→x6, X5→x3, Сладкая жизнь→x1, Лента→x4  |  M₽/mo: Магнолия -26.45, X5 -14.16, Сладкая жизнь +9.70, Лента +17.17
+      Магнолия→x6, X5→x3, Сладкая жизнь→x4, Лента→x1  |  M₽/mo: Магнолия -26.45, X5 -14.16, Сладкая жизнь +15.62, Лента +11.33
+      Магнолия→x6, X5→x4, Сладкая жизнь→x1, Лента→x3  |  M₽/mo: Магнолия -26.45, X5 -9.81, Сладкая жизнь +9.70, Лента +12.67
+      Магнолия→x6, X5→x4, Сладкая жизнь→x3, Лента→x1  |  M₽/mo: Магнолия -26.45, X5 -9.81, Сладкая жизнь +11.04, Лента +11.33
+  [TM FMT M same-point=split] equilibria 7, distinct payoff vectors 7; BR to current: Магнолия→x1 +1.57, X5→x4 +14.69, Сладкая жизнь→x4 +33.08, Лента→x4 +6.87
+      Магнолия→x1, X5→x3, Сладкая жизнь→x6, Лента→x4  |  M₽/mo: Магнолия -5.60, X5 -13.61, Сладкая жизнь +16.20, Лента +6.87
+      Магнолия→x1, X5→x4, Сладкая жизнь→x3, Лента→x4  |  M₽/mo: Магнолия -5.60, X5 -7.44, Сладкая жизнь +24.94, Лента +1.34
+      Магнолия→x1, X5→x4, Сладкая жизнь→x6, Лента→x3  |  M₽/mo: Магнолия -5.60, X5 -9.55, Сладкая жизнь +16.20, Лента +4.78
+      Магнолия→x6, X5→x3, Сладкая жизнь→x1, Лента→x4  |  M₽/mo: Магнолия -6.37, X5 -13.61, Сладкая жизнь +18.81, Лента +6.87
+      Магнолия→x6, X5→x3, Сладкая жизнь→x4, Лента→x1  |  M₽/mo: Магнолия -6.37, X5 -13.61, Сладкая жизнь +29.24, Лента +4.08
+      Магнолия→x6, X5→x4, Сладкая жизнь→x1, Лента→x3  |  M₽/mo: Магнолия -6.37, X5 -9.55, Сладкая жизнь +18.81, Лента +4.78
+      ... 1 more
+  [TM TM_RHO M same-point=split] equilibria 7, distinct payoff vectors 7; BR to current: Магнолия→x1 +0.42, X5→x4 +7.57, Сладкая жизнь→x4 +5.61, Лента→x4 +7.11
+      Магнолия→x1, X5→x3, Сладкая жизнь→x4, Лента→x4  |  M₽/mo: Магнолия -3.36, X5 -2.63, Сладкая жизнь +1.06, Лента +1.45
+      Магнолия→x1, X5→x4, Сладкая жизнь→x3, Лента→x4  |  M₽/mo: Магнолия -3.36, X5 -6.73, Сладкая жизнь +3.89, Лента +1.45
+      Магнолия→x1, X5→x4, Сладкая жизнь→x4, Лента→x3  |  M₽/mo: Магнолия -3.36, X5 -6.73, Сладкая жизнь +1.06, Лента +4.96
+      Магнолия→x4, X5→x3, Сладкая жизнь→x1, Лента→x4  |  M₽/mo: Магнолия -3.91, X5 -2.63, Сладкая жизнь +3.32, Лента +1.45
+      Магнолия→x4, X5→x3, Сладкая жизнь→x4, Лента→x1  |  M₽/mo: Магнолия -3.91, X5 -2.63, Сладкая жизнь +1.06, Лента +4.25
+      Магнолия→x4, X5→x4, Сладкая жизнь→x1, Лента→x3  |  M₽/mo: Магнолия -3.91, X5 -6.73, Сладкая жизнь +3.32, Лента +4.96
+      ... 1 more
+  [TM DIAG M same-point=exclude] equilibria 10, distinct payoff vectors 10; BR to current: Магнолия→x6 +8.10, X5→x4 +8.32, Сладкая жизнь→x4 +10.25, Лента→x4 +9.55
+      Магнолия→x1, X5→x3, Сладкая жизнь→x4, Лента→x6  |  M₽/mo: Магнолия -16.90, X5 -10.82, Сладкая жизнь +8.80, Лента +2.65
+      Магнолия→x1, X5→x3, Сладкая жизнь→x6, Лента→x4  |  M₽/mo: Магнолия -16.90, X5 -10.82, Сладкая жизнь +2.39, Лента +9.55
+      Магнолия→x1, X5→x4, Сладкая жизнь→x3, Лента→x6  |  M₽/mo: Магнолия -16.90, X5 -8.24, Сладкая жизнь +6.00, Лента +2.65
+      Магнолия→x1, X5→x4, Сладкая жизнь→x6, Лента→x3  |  M₽/mo: Магнолия -16.90, X5 -8.24, Сладкая жизнь +2.39, Лента +6.83
+      Магнолия→x6, X5→x2, Сладкая жизнь→x3, Лента→x4  |  M₽/mo: Магнолия -22.63, X5 -8.20, Сладкая жизнь +6.00, Лента +9.55
+      Магнолия→x6, X5→x2, Сладкая жизнь→x4, Лента→x3  |  M₽/mo: Магнолия -22.63, X5 -8.20, Сладкая жизнь +8.80, Лента +6.83
+      ... 4 more
+  [TM TM_RHO M same-point=exclude] equilibria 10, distinct payoff vectors 10; BR to current: Магнолия→x1 +0.42, X5→x4 +7.57, Сладкая жизнь→x4 +5.61, Лента→x4 +7.11
+      Магнолия→—, X5→x3, Сладкая жизнь→x1, Лента→x4  |  M₽/mo: Магнолия -4.00, X5 -2.63, Сладкая жизнь +3.32, Лента +7.11
+      Магнолия→—, X5→x3, Сладкая жизнь→x4, Лента→x1  |  M₽/mo: Магнолия -4.00, X5 -2.63, Сладкая жизнь +5.61, Лента +4.25
+      Магнолия→—, X5→x4, Сладкая жизнь→x1, Лента→x3  |  M₽/mo: Магнолия -4.00, X5 -0.23, Сладкая жизнь +3.32, Лента +4.96
+      Магнолия→—, X5→x4, Сладкая жизнь→x3, Лента→x1  |  M₽/mo: Магнолия -4.00, X5 -0.23, Сладкая жизнь +3.89, Лента +4.25
+      Магнолия→x1, X5→—, Сладкая жизнь→x3, Лента→x4  |  M₽/mo: Магнолия -3.36, X5 -7.80, Сладкая жизнь +3.89, Лента +7.11
+      Магнолия→x1, X5→—, Сладкая жизнь→x4, Лента→x3  |  M₽/mo: Магнолия -3.36, X5 -7.80, Сладкая жизнь +5.61, Лента +4.96
+      ... 4 more
+  [TM DIAG H] NO pure equilibrium
+  [TM C0 H] NO pure equilibrium
+  [TM M0 H] NO pure equilibrium
+  [TM FMT H] NO pure equilibrium
+  [TM TM_RHO H] NO pure equilibrium
+  [TM DIAG H same-point=exclude] equilibria 1, distinct payoff vectors 1; BR to current: ВкусВилл→x1 +3.40, Магнит→x4 +5.06
+      ВкусВилл→x1, Магнит→x4  |  M₽/mo: ВкусВилл -5.92, Магнит +0.47
+  [TM TM_RHO H same-point=exclude] equilibria 1, distinct payoff vectors 1; BR to current: ВкусВилл→— +0.00, Магнит→x4 +4.96
+      ВкусВилл→—, Магнит→x4  |  M₽/mo: ВкусВилл -2.40, Магнит +4.96
+-- B2. teammates' candidates moved to the nearest strict feasible point
+  [TM_NEAR DIAG L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→x1 +14.70, Магнит→x1 +5.87
+      X5→x1, Магнит→x1  |  M₽/mo: X5 +2.79, Магнит -6.04
+  [TM_NEAR TM_RHO L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→x1 +12.95, Магнит→x1 +3.32
+      X5→x1, Магнит→x1  |  M₽/mo: X5 +2.31, Магнит -4.48
+  [TM_NEAR DIAG M same-point=split] equilibria 6, distinct payoff vectors 6; BR to current: Магнолия→x6 +4.82, X5→x4 +12.63, Сладкая жизнь→x4 +14.85, Лента→x4 +14.09
+      Магнолия→x4, X5→x3, Сладкая жизнь→x4, Лента→x5  |  M₽/mo: Магнолия -24.71, X5 +2.39, Сладкая жизнь +5.67, Лента +3.67
+      Магнолия→x4, X5→x3, Сладкая жизнь→x5, Лента→x4  |  M₽/mo: Магнолия -24.71, X5 +2.39, Сладкая жизнь +4.34, Лента +4.92
+      Магнолия→x4, X5→x4, Сладкая жизнь→x3, Лента→x5  |  M₽/mo: Магнолия -24.71, X5 +1.76, Сладкая жизнь +6.08, Лента +3.67
+      Магнолия→x4, X5→x4, Сладкая жизнь→x5, Лента→x3  |  M₽/mo: Магнолия -24.71, X5 +1.76, Сладкая жизнь +4.34, Лента +5.40
+      Магнолия→x4, X5→x5, Сладкая жизнь→x3, Лента→x4  |  M₽/mo: Магнолия -24.71, X5 +0.65, Сладкая жизнь +6.08, Лента +4.92
+      Магнолия→x4, X5→x5, Сладкая жизнь→x4, Лента→x3  |  M₽/mo: Магнолия -24.71, X5 +0.65, Сладкая жизнь +5.67, Лента +5.40
+  [TM_NEAR TM_RHO M same-point=split] equilibria 9, distinct payoff vectors 9; BR to current: Магнолия→— +0.00, X5→x4 +11.64, Сладкая жизнь→x4 +8.66, Лента→x4 +10.84
+      Магнолия→—, X5→x3, Сладкая жизнь→x4, Лента→x4  |  M₽/mo: Магнолия -4.24, X5 +3.69, Сладкая жизнь +2.58, Лента +3.30
+      Магнолия→—, X5→x4, Сладкая жизнь→x3, Лента→x4  |  M₽/mo: Магнолия -4.24, X5 +2.97, Сладкая жизнь +3.05, Лента +3.30
+      Магнолия→—, X5→x4, Сладкая жизнь→x4, Лента→x3  |  M₽/mo: Магнолия -4.24, X5 +2.97, Сладкая жизнь +2.58, Лента +3.87
+      Магнолия→x4, X5→x3, Сладкая жизнь→x4, Лента→x5  |  M₽/mo: Магнолия -4.67, X5 +1.99, Сладкая жизнь +2.58, Лента +2.36
+      Магнолия→x4, X5→x3, Сладкая жизнь→x5, Лента→x4  |  M₽/mo: Магнолия -4.67, X5 +1.99, Сладкая жизнь +1.84, Лента +3.30
+      Магнолия→x4, X5→x4, Сладкая жизнь→x3, Лента→x5  |  M₽/mo: Магнолия -4.67, X5 +1.36, Сладкая жизнь +2.99, Лента +2.36
+      ... 3 more
+  [TM_NEAR DIAG H] NO pure equilibrium
+  [TM_NEAR TM_RHO H same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: ВкусВилл→x3 +0.08, Магнит→x4 +4.96
+      ВкусВилл→x3, Магнит→x4  |  M₽/mo: ВкусВилл -2.32, Магнит +1.43
+-- B3. our candidates y1..y6 (teammates' rule on strict L) + players' own best points b_*
+  L: 6 candidates: y1, y2, y3, y4, y5, y6
+  [OUR DIAG L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→y1 +15.36, Магнит→y2 +15.63
+      X5→y1, Магнит→y2  |  M₽/mo: X5 -2.42, Магнит -1.47
+  [OUR C0 L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→y1 +23.31, Магнит→y2 +23.90
+      X5→y1, Магнит→y2  |  M₽/mo: X5 -2.74, Магнит -1.15
+  [OUR M0 L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→y1 +53.23, Магнит→y2 +55.01
+      X5→y1, Магнит→y2  |  M₽/mo: X5 -3.94, Магнит +0.05
+  [OUR FMT L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→y1 +17.72, Магнит→y2 +12.29
+      X5→y1, Магнит→y2  |  M₽/mo: X5 -2.52, Магнит -1.60
+  [OUR TM_RHO L same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: X5→y1 +13.54, Магнит→y2 +9.50
+      X5→y1, Магнит→y2  |  M₽/mo: X5 -2.35, Магнит -1.71
+  M: 6 candidates: y1, y2, y3, y4, y5, y6
+  [OUR DIAG M same-point=split] equilibria 6, distinct payoff vectors 6; BR to current: Магнолия→y1 +36.96, X5→y1 +29.44, Сладкая жизнь→y2 +26.40, Лента→y1 +31.51
+      Магнолия→y1, X5→y2, Сладкая жизнь→y3, Лента→y4  |  M₽/mo: Магнолия -11.75, X5 +11.39, Сладкая жизнь -18.76, Лента +5.49
+      Магнолия→y1, X5→y2, Сладкая жизнь→y4, Лента→y3  |  M₽/mo: Магнолия -11.75, X5 +11.39, Сладкая жизнь -19.36, Лента +6.09
+      Магнолия→y1, X5→y3, Сладкая жизнь→y2, Лента→y4  |  M₽/mo: Магнолия -11.75, X5 +5.13, Сладкая жизнь -12.22, Лента +5.49
+      Магнолия→y1, X5→y3, Сладкая жизнь→y4, Лента→y2  |  M₽/mo: Магнолия -11.75, X5 +5.13, Сладкая жизнь -19.36, Лента +12.52
+      Магнолия→y1, X5→y4, Сладкая жизнь→y2, Лента→y3  |  M₽/mo: Магнолия -11.75, X5 +4.54, Сладкая жизнь -12.22, Лента +6.09
+      Магнолия→y1, X5→y4, Сладкая жизнь→y3, Лента→y2  |  M₽/mo: Магнолия -11.75, X5 +4.54, Сладкая жизнь -18.76, Лента +12.52
+  [OUR C0 M same-point=split] equilibria 6, distinct payoff vectors 6; BR to current: Магнолия→y1 +25.70, X5→y1 +18.17, Сладкая жизнь→y2 +17.68, Лента→y1 +20.25
+      Магнолия→y1, X5→y2, Сладкая жизнь→y3, Лента→y4  |  M₽/mo: Магнолия -8.81, X5 +6.48, Сладкая жизнь -14.16, Лента +2.85
+      Магнолия→y1, X5→y2, Сладкая жизнь→y4, Лента→y3  |  M₽/mo: Магнолия -8.81, X5 +6.48, Сладкая жизнь -14.58, Лента +3.27
+      Магнолия→y1, X5→y3, Сладкая жизнь→y2, Лента→y4  |  M₽/mo: Магнолия -8.81, X5 +2.29, Сладкая жизнь -9.68, Лента +2.85
+      Магнолия→y1, X5→y3, Сладкая жизнь→y4, Лента→y2  |  M₽/mo: Магнолия -8.81, X5 +2.29, Сладкая жизнь -14.58, Лента +7.65
+      Магнолия→y1, X5→y4, Сладкая жизнь→y2, Лента→y3  |  M₽/mo: Магнолия -8.81, X5 +1.87, Сладкая жизнь -9.68, Лента +3.27
+      Магнолия→y1, X5→y4, Сладкая жизнь→y3, Лента→y2  |  M₽/mo: Магнолия -8.81, X5 +1.87, Сладкая жизнь -14.16, Лента +7.65
+  [OUR M0 M same-point=split] equilibria 4, distinct payoff vectors 4; BR to current: Магнолия→y1 +58.37, X5→y1 +50.85, Сладкая жизнь→y2 +42.98, Лента→y1 +52.92
+      Магнолия→y1, X5→y1, Сладкая жизнь→y2, Лента→y3  |  M₽/mo: Магнолия -28.71, X5 +10.98, Сладкая жизнь -17.05, Лента +16.87
+      Магнолия→y1, X5→y2, Сладкая жизнь→y3, Лента→y4  |  M₽/mo: Магнолия -17.34, X5 +20.70, Сладкая жизнь -27.51, Лента +10.51
+      Магнолия→y1, X5→y2, Сладкая жизнь→y4, Лента→y3  |  M₽/mo: Магнолия -17.34, X5 +20.70, Сладкая жизнь -28.44, Лента +11.44
+      Магнолия→y1, X5→y3, Сладкая жизнь→y2, Лента→y4  |  M₽/mo: Магнолия -17.34, X5 +10.54, Сладкая жизнь -17.05, Лента +10.51
+  [OUR FMT M same-point=split] equilibria 8, distinct payoff vectors 8; BR to current: Магнолия→y1 +9.75, X5→y1 +47.33, Сладкая жизнь→y2 +76.07, Лента→y1 +24.00
+      Магнолия→y1, X5→y1, Сладкая жизнь→y2, Лента→y3  |  M₽/mo: Магнолия -6.80, X5 +9.80, Сладкая жизнь -26.70, Лента +7.02
+      Магнолия→y1, X5→y2, Сладкая жизнь→y3, Лента→y4  |  M₽/mo: Магнолия -4.64, X5 +19.17, Сладкая жизнь -44.97, Лента +3.73
+      Магнолия→y1, X5→y2, Сладкая жизнь→y4, Лента→y3  |  M₽/mo: Магнолия -4.64, X5 +19.17, Сладкая жизнь -46.56, Лента +4.21
+      Магнолия→y1, X5→y3, Сладкая жизнь→y2, Лента→y4  |  M₽/mo: Магнолия -4.64, X5 +9.65, Сладкая жизнь -26.70, Лента +3.73
+      Магнолия→y1, X5→y3, Сладкая жизнь→y4, Лента→y2  |  M₽/mo: Магнолия -4.64, X5 +9.65, Сладкая жизнь -46.56, Лента +9.27
+      Магнолия→y2, X5→y1, Сладкая жизнь→y3, Лента→y4  |  M₽/mo: Магнолия -6.53, X5 +28.17, Сладкая жизнь -44.97, Лента +3.73
+      ... 2 more
+  [OUR TM_RHO M same-point=split] equilibria 10, distinct payoff vectors 10; BR to current: Магнолия→y1 +4.35, X5→y1 +27.32, Сладкая жизнь→y2 +16.32, Лента→y1 +24.66
+      Магнолия→y1, X5→y2, Сладкая жизнь→y3, Лента→y4  |  M₽/mo: Магнолия -3.23, X5 +10.47, Сладкая жизнь -13.44, Лента +3.88
+      Магнолия→y1, X5→y2, Сладкая жизнь→y4, Лента→y3  |  M₽/mo: Магнолия -3.23, X5 +10.47, Сладкая жизнь -13.83, Лента +4.37
+      Магнолия→y1, X5→y3, Сладкая жизнь→y2, Лента→y4  |  M₽/mo: Магнолия -3.23, X5 +4.60, Сладкая жизнь -9.28, Лента +3.88
+      Магнолия→y1, X5→y3, Сладкая жизнь→y4, Лента→y2  |  M₽/mo: Магнолия -3.23, X5 +4.60, Сладкая жизнь -13.83, Лента +9.56
+      Магнолия→y1, X5→y4, Сладкая жизнь→y2, Лента→y3  |  M₽/mo: Магнолия -3.23, X5 +4.04, Сладкая жизнь -9.28, Лента +4.37
+      Магнолия→y1, X5→y4, Сладкая жизнь→y3, Лента→y2  |  M₽/mo: Магнолия -3.23, X5 +4.04, Сладкая жизнь -13.44, Лента +9.56
+      ... 4 more
+  H: 7 candidates: y1, y2, y3, y4, y5, y6, b_VV
+  [OUR DIAG H same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: ВкусВилл→b_VV +11.44, Магнит→y2 +12.76
+      ВкусВилл→b_VV, Магнит→y2  |  M₽/mo: ВкусВилл -4.77, Магнит +0.36
+  [OUR C0 H same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: ВкусВилл→b_VV +19.30, Магнит→y2 +23.04
+      ВкусВилл→b_VV, Магнит→y2  |  M₽/mo: ВкусВилл -7.18, Магнит +2.78
+  [OUR M0 H same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: ВкусВилл→b_VV +43.50, Магнит→y2 +54.67
+      ВкусВилл→b_VV, Магнит→y2  |  M₽/mo: ВкусВилл -14.62, Магнит +10.22
+  [OUR FMT H same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: ВкусВилл→b_VV +2.96, Магнит→y2 +38.96
+      ВкусВилл→b_VV, Магнит→y2  |  M₽/mo: ВкусВилл -2.16, Магнит +6.52
+  [OUR TM_RHO H same-point=split] equilibria 1, distinct payoff vectors 1; BR to current: ВкусВилл→b_VV +2.24, Магнит→y2 +12.59
+      ВкусВилл→b_VV, Магнит→y2  |  M₽/mo: ВкусВилл -1.94, Магнит +0.33
+max |sum of dQ over owners| in any profile: 0.000000 (0 = constant-sum demand)
+
+-- B4. teammates' points, one entrant (etap4 tables 7, 8, BR files): ours (DIAG, TM_RHO) vs etap4
+  L X5: rank by gain ours DIAG ['x1', 'x4', 'x5', 'x3', 'x6', 'x2'] | TM_RHO ['x1', 'x4', 'x5', 'x3', 'x6', 'x2'] | etap4 ['x3', 'x1', 'x4', 'x2', 'x5', 'x6']; new demand corr ours/etap4 0.32, sum 38,454 vs 45,894
+     x1: new 13,916 (10,276), cannib 4,233 (2,635), gain DIAG +14.52, TM_RHO +12.79, etap4 +9.72 M₽
+     x2: new 2,403 (9,401), cannib 1,380 (4,850), gain DIAG +0.08, TM_RHO -0.10, etap4 +5.19 M₽
+     x3: new 3,837 (8,817), cannib 0 (0), gain DIAG +4.16, TM_RHO +3.48, etap4 +10.95 M₽
+     x4: new 5,639 (8,272), cannib 384 (342), gain DIAG +5.57, TM_RHO +4.62, etap4 +8.64 M₽
+     x5: new 8,369 (6,997), cannib 4,084 (3,417), gain DIAG +4.92, TM_RHO +4.15, etap4 +3.09 M₽
+     x6: new 4,289 (2,131), cannib 987 (1,196), gain DIAG +3.62, TM_RHO +3.03, etap4 -0.52 M₽
+  L Магнит: rank by gain ours DIAG ['x1', 'x5', 'x2', 'x6', 'x3', 'x4'] | TM_RHO ['x1', 'x5', 'x2', 'x6', 'x3', 'x4'] | etap4 ['x2', 'x5', 'x1', 'x6', 'x3', 'x4']; new demand corr ours/etap4 0.32, sum 38,454 vs 45,894
+     x1: new 13,916 (10,276), cannib 9,683 (7,640), gain DIAG +5.59, TM_RHO +3.14, etap4 +1.38 M₽
+     x2: new 2,403 (9,401), cannib 1,023 (4,552), gain DIAG +0.89, TM_RHO +0.09, etap4 +3.91 M₽
+     x3: new 3,837 (8,817), cannib 3,837 (8,817), gain DIAG -1.99, TM_RHO -1.99, etap4 -1.99 M₽
+     x4: new 5,639 (8,272), cannib 5,256 (7,930), gain DIAG -2.20, TM_RHO -2.42, etap4 -2.47 M₽
+     x5: new 8,369 (6,997), cannib 4,286 (3,580), gain DIAG +4.87, TM_RHO +2.50, etap4 +1.77 M₽
+     x6: new 4,289 (2,131), cannib 3,303 (934), gain DIAG -0.02, TM_RHO -0.59, etap4 -0.36 M₽
+  M Магнолия: rank by gain ours DIAG ['x6', 'x1', 'x5', 'x3', 'x4', 'x2'] | TM_RHO ['x1', 'x6', 'x5', 'x3', 'x4', 'x2'] | etap4 ['x1', 'x6', 'x5', 'x3', 'x4', 'x2']; new demand corr ours/etap4 0.04, sum 15,063 vs 45,087
+     x1: new 2,639 (11,784), cannib 389 (8,228), gain DIAG +7.39, TM_RHO +0.42, etap4 +1.16 M₽
+     x2: new 1,763 (8,472), cannib 1,758 (8,420), gain DIAG -1.12, TM_RHO -1.14, etap4 -1.11 M₽
+     x3: new 2,874 (7,916), cannib 2,874 (7,489), gain DIAG -0.87, TM_RHO -0.87, etap4 -0.62 M₽
+     x4: new 3,750 (7,823), cannib 3,750 (7,771), gain DIAG -0.98, TM_RHO -0.98, etap4 -0.95 M₽
+     x5: new 1,374 (6,688), cannib 911 (5,988), gain DIAG +0.83, TM_RHO -0.60, etap4 -0.47 M₽
+     x6: new 2,662 (2,404), cannib 0 (0), gain DIAG +8.10, TM_RHO -0.14, etap4 -0.29 M₽
+  M X5: rank by gain ours DIAG ['x4', 'x3', 'x2', 'x5', 'x1', 'x6'] | TM_RHO ['x4', 'x3', 'x2', 'x5', 'x1', 'x6'] | etap4 ['x1', 'x2', 'x3', 'x4', 'x5', 'x6']; new demand corr ours/etap4 0.04, sum 15,063 vs 45,087
+     x1: new 2,639 (11,784), cannib 2,251 (3,556), gain DIAG -3.37, TM_RHO -3.45, etap4 +23.72 M₽
+     x2: new 1,763 (8,472), cannib 5 (52), gain DIAG +0.12, TM_RHO -0.24, etap4 +22.85 M₽
+     x3: new 2,874 (7,916), cannib 0 (0), gain DIAG +5.74, TM_RHO +5.17, etap4 +22.64 M₽
+     x4: new 3,750 (7,823), cannib 0 (52), gain DIAG +8.32, TM_RHO +7.57, etap4 +21.50 M₽
+     x5: new 1,374 (6,688), cannib 462 (459), gain DIAG -1.45, TM_RHO -1.63, etap4 +16.79 M₽
+     x6: new 2,662 (2,404), cannib 2,268 (2,359), gain DIAG -7.74, TM_RHO -7.82, etap4 -9.03 M₽
+  M Сладкая жизнь: rank by gain ours DIAG ['x4', 'x3', 'x1', 'x6', 'x2', 'x5'] | TM_RHO ['x4', 'x3', 'x1', 'x5', 'x2', 'x6'] | etap4 ['x1', 'x2', 'x4', 'x3', 'x5', 'x6']; new demand corr ours/etap4 0.04, sum 15,063 vs 45,087
+     x1: new 2,639 (11,784), cannib 0 (0), gain DIAG +6.58, TM_RHO +3.32, etap4 +25.54 M₽
+     x2: new 1,763 (8,472), cannib 0 (0), gain DIAG +2.38, TM_RHO +0.20, etap4 +16.50 M₽
+     x3: new 2,874 (7,916), cannib 0 (427), gain DIAG +7.44, TM_RHO +3.89, etap4 +15.11 M₽
+     x4: new 3,750 (7,823), cannib 0 (0), gain DIAG +10.25, TM_RHO +5.61, etap4 +15.51 M₽
+     x5: new 1,374 (6,688), cannib 0 (240), gain DIAG +1.94, TM_RHO +0.25, etap4 +12.58 M₽
+     x6: new 2,662 (2,404), cannib 394 (46), gain DIAG +2.39, TM_RHO -0.41, etap4 -0.19 M₽
+  M Лента: rank by gain ours DIAG ['x4', 'x3', 'x1', 'x6', 'x2', 'x5'] | TM_RHO ['x4', 'x3', 'x1', 'x6', 'x5', 'x2'] | etap4 ['x1', 'x2', 'x3', 'x4', 'x5', 'x6']; new demand corr ours/etap4 0.04, sum 15,063 vs 45,087
+     x1: new 2,639 (11,784), cannib 0 (0), gain DIAG +5.97, TM_RHO +4.25, etap4 +31.82 M₽
+     x2: new 1,763 (8,472), cannib 0 (0), gain DIAG +1.56, TM_RHO +0.42, etap4 +20.64 M₽
+     x3: new 2,874 (7,916), cannib 0 (0), gain DIAG +6.83, TM_RHO +4.96, etap4 +20.16 M₽
+     x4: new 3,750 (7,823), cannib 0 (0), gain DIAG +9.55, TM_RHO +7.11, etap4 +19.39 M₽
+     x5: new 1,374 (6,688), cannib 0 (0), gain DIAG +1.33, TM_RHO +0.43, etap4 +16.45 M₽
+     x6: new 2,662 (2,404), cannib 0 (0), gain DIAG +2.65, TM_RHO +0.92, etap4 +0.14 M₽
+  H ВкусВилл: rank by gain ours DIAG ['x1', 'x3', 'x6', 'x5', 'x2', 'x4'] | TM_RHO ['x1', 'x3', 'x6', 'x5', 'x2', 'x4'] | etap4 ['x3', 'x2', 'x6', 'x5', 'x4', 'x1']; new demand corr ours/etap4 0.67, sum 10,882 vs 37,439
+     x1: new 2,353 (7,660), cannib 281 (7,415), gain DIAG +3.40, TM_RHO -0.00, etap4 -1.05 M₽
+     x2: new 3,010 (7,498), cannib 3,010 (5,887), gain DIAG -0.84, TM_RHO -0.84, etap4 +0.08 M₽
+     x3: new 1,125 (6,484), cannib 424 (2,519), gain DIAG +0.71, TM_RHO -0.44, etap4 +1.42 M₽
+     x4: new 4,214 (6,380), cannib 4,214 (5,845), gain DIAG -1.19, TM_RHO -1.19, etap4 -0.88 M₽
+     x5: new 0 (3,841), cannib 0 (3,841), gain DIAG -0.82, TM_RHO -0.82, etap4 -0.82 M₽
+     x6: new 181 (5,576), cannib 181 (5,576), gain DIAG -0.59, TM_RHO -0.59, etap4 -0.59 M₽
+  H Магнит: rank by gain ours DIAG ['x4', 'x2', 'x6', 'x3', 'x5', 'x1'] | TM_RHO ['x4', 'x2', 'x6', 'x3', 'x5', 'x1'] | etap4 ['x1', 'x6', 'x2', 'x4', 'x5', 'x3']; new demand corr ours/etap4 0.67, sum 10,882 vs 37,439
+     x1: new 2,353 (7,660), cannib 2,072 (245), gain DIAG -3.65, TM_RHO -3.65, etap4 +11.97 M₽
+     x2: new 3,010 (7,498), cannib 0 (1,611), gain DIAG +3.64, TM_RHO +3.57, etap4 +9.87 M₽
+     x3: new 1,125 (6,484), cannib 701 (3,965), gain DIAG -2.09, TM_RHO -2.10, etap4 +2.49 M₽
+     x4: new 4,214 (6,380), cannib 0 (535), gain DIAG +5.06, TM_RHO +4.96, etap4 +8.53 M₽
+     x5: new 0 (3,841), cannib 0 (0), gain DIAG -2.94, TM_RHO -2.94, etap4 +5.47 M₽
+     x6: new 181 (5,576), cannib 0 (0), gain DIAG -1.74, TM_RHO -1.75, etap4 +10.07 M₽
+
+-- B5. new-store demand on etap4 points: etap4 file -> our shares (euclid x1.3) -> our graph (BASE)
+  L: totals 45,894 -> 45,178 -> 38,454; x1 10,276->14,626->13,916; x2 9,401->4,029->2,403; x3 8,817->7,262->3,837; x4 8,272->7,661->5,639; x5 6,997->9,320->8,369; x6 2,131->2,281->4,289
+  M: totals 45,087 -> 22,257 -> 15,063; x1 11,784->4,226->2,639; x2 8,472->2,425->1,763; x3 7,916->3,297->2,874; x4 7,823->5,312->3,750; x5 6,688->3,146->1,374; x6 2,404->3,851->2,662
+  H: totals 37,438 -> 22,221 -> 10,882; x1 7,660->6,026->2,353; x2 7,498->6,499->3,010; x3 6,484->4,755->1,125; x4 6,380->4,760->4,214; x5 3,841->0->0; x6 5,576->181->181
+  matrix L X5: etap4 vs ours TM_RHO corr 0.55, mean |diff| 3.95 M₽; vs DIAG corr 0.56
+  matrix L Магнит: etap4 vs ours TM_RHO corr 0.62, mean |diff| 2.90 M₽; vs DIAG corr 0.62
+  matrix H ВкусВилл: etap4 vs ours TM_RHO corr 0.38, mean |diff| 1.75 M₽; vs DIAG corr 0.35
+  matrix H Магнит: etap4 vs ours TM_RHO corr 0.11, mean |diff| 6.73 M₽; vs DIAG corr 0.12
+
+=== C. new entrants ===
+  (a) L Пятёрочка: franchisee best Красносельский район +22.69 M₽ (cannib 30%, chain gets +15.36); chain best Красносельский район +17.34; of franchisee-profitable points chain says no: 48%
+  (a) L Магнит: franchisee best Красносельский район +22.91 M₽ (cannib 70%, chain gets +5.81); chain best Нижегородский район +15.63; of franchisee-profitable points chain says no: 52%
+  (a) M Магнолия: franchisee best Пресненский район +36.96 M₽ (cannib 0%, chain gets +36.96); chain best Пресненский район +36.96; of franchisee-profitable points chain says no: 42%
+  (a) M Перекрёсток: franchisee best Пресненский район +29.44 M₽ (cannib 0%, chain gets +29.44); chain best Пресненский район +29.44; of franchisee-profitable points chain says no: 30%
+  (a) M Eurospar: franchisee best Пресненский район +32.70 M₽ (cannib 100%, chain gets -5.92); chain best Таганский район +26.40; of franchisee-profitable points chain says no: 12%
+  (a) M Супер Лента: franchisee best Пресненский район +31.51 M₽ (cannib 0%, chain gets +31.51); chain best Пресненский район +31.51; of franchisee-profitable points chain says no: 6%
+  (a) H ВкусВилл: franchisee best район Хамовники +16.61 M₽ (cannib 42%, chain gets +9.30); chain best район Хамовники +11.44; of franchisee-profitable points chain says no: 63%
+  (a) H Азбука вкуса: franchisee best район Хамовники +14.12 M₽ (cannib 58%, chain gets +3.86); chain best район Арбат +12.81; of franchisee-profitable points chain says no: 42%
+  (a) L Дикси: franchisee best Красносельский район +22.94 M₽ (cannib 70%, chain gets +5.84); chain best Нижегородский район +15.67; of franchisee-profitable points chain says no: 52%
+  (a) M Eurospar Express: franchisee best Пресненский район +36.96 M₽ (cannib 100%, chain gets -1.66); chain best Таганский район +28.92; of franchisee-profitable points chain says no: 6%
+  (a) H Азбука daily: franchisee best район Хамовники +16.61 M₽ (cannib 58%, chain gets +6.35); chain best район Хамовники +15.24; of franchisee-profitable points chain says no: 19%
+  (b) DIAG: L S 523 best Красносельский район +22.77 M₽, profitable 53%; M S 703 best Пресненский район +34.45 M₽, profitable 82%; H S 278 best район Хамовники +16.23 M₽, profitable 79%  => type M
+  (b) C0: L S 523 best Красносельский район +34.13 M₽, profitable 73%; M S 703 best Пресненский район +23.19 M₽, profitable 71%; H S 278 best район Хамовники +27.39 M₽, profitable 89%  => type L
+  (b) M0: L S 523 best Красносельский район +76.86 M₽, profitable 90%; M S 703 best Пресненский район +55.86 M₽, profitable 91%; H S 278 best район Хамовники +61.67 M₽, profitable 95%  => type L
+
+written: p7_br.csv, p7_br_top.csv, p7_br_S.csv, p7_br_tm.csv, p7_games.csv, p7_matrix_*.csv, p7_entrant_join.csv, p7_entrant_indep.csv

@@ -1,0 +1,63 @@
+base data/final/stores_final.csv: 2254 rows, in TTK 548
+drop non-stores: 4 rows (in TTK 0): Дикси, даркстор @ <адрес>; Магнолия, цветочная студия @ <адрес>; ЖСК Магнолия @ <адрес>; Перекрёсток дорог, автодром @ <адрес>
+after filter: 2250, in TTK 548
+district by polygon: matched 2250 / 2250
+rent table New Documents/retail_rent_23_districts.xlsx: 23 districts
+rent: by district 893, filled with TTK median 4492 rub/m2/mo: 1357 (in TTK 1: ['Нижегородский район'])
+OSM contours from teammates: 13; name matches chain 11; rejected: Пятёрочка got contour 'ВкусВилл'; Супер Лента got contour 'no name'
+OSM contours joined by ID: 12 (of 12 accepted)
+written model/data/stores.csv: 2250 rows, in TTK 548
+
+TTK stores by chain / format / segment:
+                                              n    area      F_med   rev_y
+segment chain           format                                            
+H       Азбука daily    Азбука daily         33   200.0  1000000.0   618.3
+        Азбука вкуса    Азбука вкуса         30   720.0  3282000.0   618.3
+        ВкусВилл        ВкусВилл            139   200.0   956667.0    79.7
+L       Дикси           Дикси                49   470.0  1974000.0   149.8
+        Магнит          Магнит               30   480.0  2102000.0   113.2
+        Пятёрочка       Пятёрочка           103   550.0  2310000.0   146.5
+M       Eurospar / Spar Eurospar             15  1000.0  4783333.0  1010.4
+                        Eurospar Express     14   280.0  1226166.5   533.8
+        Магнолия        Магнолия             78   280.0  1276333.0   169.5
+        Перекрёсток     Перекрёсток          31  1550.0  6975000.0   533.8
+                        Перекрёсток Select    7  1550.0  7750000.0   533.8
+        Супер Лента     Супер Лента           9  1200.0  4970000.0   336.2
+NaN     Фасоль          Фасоль               10   150.0   769375.0   113.2
+etap4 table 12: all match
+research table 6: all match
+
+teammates' 563 vs ours: {'matched': 548, 'duplicate_card': 10, 'not_in_ours': 4, 'not_a_store(dance club in 2GIS raw)': 1}
+by chain:
+status           duplicate_card  matched  not_a_store(dance club in 2GIS raw)  not_in_ours
+chain                                                                                     
+Eurospar / Spar               0       29                                    0            0
+Азбука daily                  0       33                                    0            0
+Азбука вкуса                  0       30                                    0            0
+ВкусВилл                      0      139                                    0            0
+Дикси                         1       49                                    0            0
+Магнит                        0       30                                    0            0
+Магнолия                      9       78                                    1            0
+Перекрёсток                   0       38                                    0            2
+Пятёрочка                     0      103                                    0            2
+Супер Лента                   0        9                                    0            0
+Фасоль                        0       10                                    0            0
+ours in TTK absent from 563: 0
+teammates' ID exactly equal to ours (float precision loss): 26 of 563
+F join to store_area_cost by ID: 548 / 548
+district differs from teammates': 1
+F ours / F teammates, by chain (median, min, max):
+                 median   min   max
+chain                              
+Eurospar / Spar     1.0  0.28  1.00
+Азбука daily        1.0  1.00  1.00
+Азбука вкуса        1.0  1.00  1.00
+ВкусВилл            1.0  1.00  1.00
+Дикси               1.0  1.00  1.00
+Магнит              1.0  1.00  1.00
+Магнолия            1.0  1.00  1.00
+Перекрёсток         1.0  1.00  1.22
+Пятёрочка           1.0  1.00  2.34
+Супер Лента         1.0  1.00  1.00
+Фасоль              1.0  1.00  1.00
+TTK totals: F 1172.1 mln rub/mo, revenue 11345.4 mln rub/mo

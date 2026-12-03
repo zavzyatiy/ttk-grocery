@@ -1,0 +1,15 @@
+stores 538; N_PERM 10000, SEED 20261203; holdings by segment: L: X5 103, Магнит 79; M: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9; H: ВкусВилл 139, Магнит 63
+
+segment L (182 stores)
+  X5 (n=103): own 587 m vs rival 527 m, D +60 | null: own 540, rival 596, D -64 [5-95%: -165..+27] | p(D_null >= D_obs) 0.009; p(own_null >= own_obs) 0.044
+  Магнит (n=79): own 562 m vs rival 492 m, D +70 | null: own 603, rival 528, D +71 [5-95%: -39..+184] | p(D_null >= D_obs) 0.505; p(own_null >= own_obs) 0.799
+
+segment M (154 stores)
+  Магнолия (n=78): own 678 m vs rival 694 m, D -16 | null: own 613, rival 615, D -5 [5-95%: -143..+128] | p(D_null >= D_obs) 0.555; p(own_null >= own_obs) 0.196
+  X5 (n=38): own 884 m vs rival 530 m, D +354 | null: own 906, rival 504, D +403 [5-95%: +181..+633] | p(D_null >= D_obs) 0.653; p(own_null >= own_obs) 0.596
+  Сладкая жизнь (n=29): own 734 m vs rival 432 m, D +302 | null: own 1050, rival 487, D +555 [5-95%: +280..+851] | p(D_null >= D_obs) 0.934; p(own_null >= own_obs) 0.976
+  Лента (n=9): own 1731 m vs rival 448 m, D +1283 | null: own 1960, rival 450, D +1489 [5-95%: +609..+2418] | p(D_null >= D_obs) 0.649; p(own_null >= own_obs) 0.667
+
+segment H (202 stores)
+  ВкусВилл (n=139): own 583 m vs rival 598 m, D -15 | null: own 506, rival 683, D -180 [5-95%: -264..-110] | p(D_null >= D_obs) 0.000; p(own_null >= own_obs) 0.000
+  Магнит (n=63): own 667 m vs rival 384 m, D +283 | null: own 690, rival 506, D +186 [5-95%: +72..+312] | p(D_null >= D_obs) 0.101; p(own_null >= own_obs) 0.693

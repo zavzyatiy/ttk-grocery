@@ -1,0 +1,5 @@
+markets & fairs, upper bound share of Moscow food turnover 2024: 0.0809
+narrow outside share with online 9M2024 (04_params.py) 0.048: 0.1289 (12.9 %)
+narrow outside share with online 2024 (INFOLine 2026, 5.5 - 0.6) 0.049: 0.1299 (13.0 %)
+narrow outside share with online 2025 (INFOLine 2026) 0.055: 0.1359 (13.6 %)
+online source: https://www.retail.ru/news/infoline-onlayn-prodazhi-produktov-pitaniya-zamedlilis-do-27-4-marta-2026-275194/

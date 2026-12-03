@@ -1,0 +1,43 @@
+food turnover per capita Moscow / RF: 2015 2.047, 2017 1.994, 2020 1.915, 2024 1.554 (Moscow 280,664 ₽/yr)
+
+Пятёрочка 2017 by federal district (s = sales per store / chain average, y = food turnover pc / RF):
+   fd      n  sales     s      x     y
+  CFD 4607.0   51.9 1.265  0.267 1.306
+  VFD 3038.0   20.1 0.743 -0.150 0.861
+ NWFD 1333.0   14.7 1.238 -0.042 0.958
+  UFD  951.0    6.8 0.803  0.022 1.022
+  SFD  841.0    4.9 0.654 -0.091 0.913
+SibFD  277.0    0.7 0.284 -0.294 0.745
+ NCFD  178.0    0.9 0.568 -0.228 0.796
+  WLS: ln s = -0.118 + 1.431 ln y   (se b 0.441); b=1: a = -0.098
+  Moscow k: b_fit_2017 2.38, b_fit_2024 1.67, b_1_2017 1.81, b_1_2024 1.41
+
+Перекрёсток 2017 by federal district (s = sales per store / chain average, y = food turnover pc / RF):
+  fd     n  sales     s      x     y
+ CFD 389.0   72.2 1.184  0.267 1.306
+ VFD 107.0    9.9 0.590 -0.150 0.861
+NWFD  65.0   10.5 1.031 -0.042 0.958
+ UFD  40.0    3.2 0.510  0.022 1.022
+ SFD  28.0    3.5 0.797 -0.091 0.913
+NCFD   9.0    0.7 0.496 -0.228 0.796
+  WLS: ln s = -0.236 + 1.501 ln y   (se b 0.455); b=1: a = -0.172
+  Moscow k: b_fit_2017 2.23, b_fit_2024 1.53, b_1_2017 1.68, b_1_2024 1.31
+
+Eurospar: food turnover pc Moscow / rest: VFD 2017 2.316, VFD 2024 1.757, NN 2017 1.957, NN 2024 1.429
+  Moscow k: b_fit/VFD/2017/base 1.822, b_fit/VFD/2017/alt 1.722, b_fit/VFD/2024/base 1.561, b_fit/VFD/2024/alt 1.502, b_fit/NN/2017/base 1.666, b_fit/NN/2017/alt 1.592, b_fit/NN/2024/base 1.353, b_fit/NN/2024/alt 1.320, b_1/VFD/2017/base 1.557, b_1/VFD/2017/alt 1.498, b_1/VFD/2024/base 1.372, b_1/VFD/2024/alt 1.337, b_1/NN/2017/base 1.445, b_1/NN/2017/alt 1.401, b_1/NN/2024/base 1.233, b_1/NN/2024/alt 1.213
+
+   param segment             format  value   low  high                                                                                                                                   source
+k_moscow       L          Пятёрочка  1.670 1.410 2.384                             X5 AR2017 (sales share & stores by FD) + Rosstat food turnover pc; 14_level_coef.py (Pyaterochka regression)
+k_moscow       L             Магнит  1.670 1.410 3.189                            ASSUMPTION: as Pyaterochka; high = Moscow vs South/Volga FD with Pyaterochka slope (no Magnit FD split found)
+k_moscow       L              Дикси  1.335 1.000 1.670            ASSUMPTION: chain concentrated in Moscow/SPb regions (80 % of stores, retail.ru 2025 interview) -> mid of 1 and Pyaterochka k
+k_moscow       M        Перекрёсток  1.531 1.309 2.225                             X5 AR2017 (sales share & stores by FD) + Rosstat food turnover pc; 14_level_coef.py (Perekrestok regression)
+k_moscow       M Перекрёсток Select  1.531 1.309 2.225                                                                                                    same revenue per store as Перекрёсток
+k_moscow       M   Eurospar Express  1.531 1.309 2.225                                                                                              revenue placeholder = Перекрёсток -> same k
+k_moscow       M        Супер Лента  1.266 1.000 1.531                                          ASSUMPTION: Lenta supermarkets concentrated in Moscow/SPb regions -> mid of 1 and Perekrestok k
+k_moscow       M           Eurospar  1.561 1.213 1.822 operator footprint: ~50 of 135 own stores in Moscow, rest Volga FD; Perekrestok slope; Rosstat food turnover pc (REC2, 14_level_coef.py)
+k_moscow       M           Магнолия  1.000 1.000 1.000                                                                              chain average is already a Moscow(-region) average -> k = 1
+k_moscow       H           ВкусВилл  1.000 1.000 1.000                                                                              chain average is already a Moscow(-region) average -> k = 1
+k_moscow       H       Азбука вкуса  1.000 1.000 1.000                                                                              chain average is already a Moscow(-region) average -> k = 1
+k_moscow       H       Азбука daily  1.000 1.000 1.000                                                                              chain average is already a Moscow(-region) average -> k = 1
+     vat     ALL                     1.100 1.100 1.100                                                                 food VAT 10 %: model spending incl. VAT, reports excl. VAT (Q9 accepted)
+   kappa     ALL                     0.300 0.100 0.300                                                          MODEL §1 (8 of 24 h); no external evidence found in P5b; 0.1 = sensitivity only

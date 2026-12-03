@@ -1,0 +1,8 @@
+formats in the fit: 10: Азбука вкуса, ВкусВилл, Дикси, Магнит, Пятёрочка, Eurospar, Магнолия, Перекрёсток, Перекрёсток Select, Супер Лента
+lambda_c (M3 base): L 0.342, M 0.708, H 0.307
+  M1                                       RMSE log 1.142  (lambda 1.000)
+  M2 fitted                                RMSE log 0.909  (lambda 0.501)
+  M2 external broad 1-0.508                RMSE log 0.910  (lambda 0.492)
+  M3 fitted (scalar per segment)           RMSE log 0.750
+  M3 base (lambda_c from overstatement)    RMSE log 0.762
+check vs calib_c0_corr_fit.csv VAT+MOSCOW: M0 1.126, C0_fit 0.853, C_type 0.712
