@@ -1,50 +1,49 @@
-cache 1,055,577 pairs in 7 s
-per-store lists: 3,452,910 pairs in 22 s
+cache 1,055,577 pairs in 10 s
+per-store lists: 3,452,910 pairs in 34 s
 
 === 1. exit with rivals passive vs exit followed by the best reply of a rival (preemption) ===
-  DIAG (12 s): exit pays with rivals passive 231 / 536; after the rival's best reply 225; median preemption value 0.00 M₽/mo (p90 0.00); by owner: X5 85->84, ВкусВилл 60->56, Лента 2->2, Магнит 53->53, Магнолия 20->20, Сладкая жизнь 11->10
-  DIAG_m12 (11 s): exit pays with rivals passive 351 / 536; after the rival's best reply 343; median preemption value 0.00 M₽/mo (p90 0.00); by owner: X5 118->116, ВкусВилл 86->82, Лента 5->5, Магнит 95->95, Магнолия 31->29, Сладкая жизнь 16->16
+  DIAG (17 s): exit pays with rivals passive 257 / 536; after the rival's best reply 252; median preemption value 0.00 M₽/mo (p90 0.00); by owner: X5 86->85, ВкусВилл 68->64, Лента 4->4, Магнит 63->63, Магнолия 21->21, Сладкая жизнь 15->15
+  DIAG_m12 (17 s): exit pays with rivals passive 378 / 536; after the rival's best reply 369; median preemption value 0.00 M₽/mo (p90 0.00); by owner: X5 114->112, ВкусВилл 96->92, Лента 6->6, Магнит 105->105, Магнолия 37->35, Сладкая жизнь 20->19
 
-=== L DIAG with exit (184 s): pure equilibria 1; best reply is a closure for 0 / 0 of rival choices ===
+=== L DIAG with exit (258 s): pure equilibria 1; best reply is a closure for 0 / 0 of rival choices ===
      X5: open Красносельский район; Магнит: open Нижегородский район | M₽/mo X5 -0.45, Магнит -3.44
 
-=== L C0 with exit (186 s): pure equilibria 1; best reply is a closure for 0 / 0 of rival choices ===
-     X5: open Красносельский район; Магнит: open Нижегородский район | M₽/mo X5 +0.15, Магнит -4.04
+=== L C0 with exit (262 s): pure equilibria 1; best reply is a closure for 0 / 0 of rival choices ===
+     X5: open Красносельский район; Магнит: open Нижегородский район | M₽/mo X5 -0.20, Магнит -3.70
 
-=== L DIAG_m12 with exit (185 s): pure equilibria 0; best reply is a closure for 5 / 0 of rival choices ===
+=== L DIAG_m12 with exit (262 s): pure equilibria 0; best reply is a closure for 5 / 0 of rival choices ===
 
-=== L DIAG_m08 with exit (184 s): pure equilibria 1; best reply is a closure for 6201 / 0 of rival choices ===
+=== L DIAG_m08 with exit (262 s): pure equilibria 1; best reply is a closure for 6201 / 0 of rival choices ===
      X5: close Пятёрочка (район Беговой); Магнит: open Нижегородский район | M₽/mo X5 -0.85, Магнит +3.63
 
-=== H DIAG with exit (164 s): pure equilibria 1; best reply is a closure for 0 / 0 of rival choices ===
-     ВкусВилл: open район Хамовники; Магнит: open район Арбат | M₽/mo ВкусВилл -4.61, Магнит +0.41
+=== H DIAG with exit (233 s): pure equilibria 1; best reply is a closure for 0 / 0 of rival choices ===
+     ВкусВилл: open район Хамовники; Магнит: open район Арбат | M₽/mo ВкусВилл -3.90, Магнит -0.30
 
-=== H C0 with exit (162 s): pure equilibria 1; best reply is a closure for 0 / 0 of rival choices ===
-     ВкусВилл: open район Хамовники; Магнит: open район Хамовники | M₽/mo ВкусВилл -7.18, Магнит +2.78
+=== H C0 with exit (232 s): pure equilibria 1; best reply is a closure for 0 / 0 of rival choices ===
+     ВкусВилл: open район Хамовники; Магнит: open район Хамовники | M₽/mo ВкусВилл -6.04, Магнит +1.64
 
-=== H DIAG_m12 with exit (164 s): pure equilibria 0; best reply is a closure for 0 / 0 of rival choices ===
+=== H DIAG_m12 with exit (229 s): pure equilibria 1; best reply is a closure for 0 / 6287 of rival choices ===
+     ВкусВилл: open район Хамовники; Магнит: close Азбука вкуса (Тверской район) | M₽/mo ВкусВилл +4.31, Магнит -1.54
 
-=== H DIAG_m08 with exit (162 s): pure equilibria 1; best reply is a closure for 0 / 6291 of rival choices ===
-     ВкусВилл: open район Хамовники; Магнит: close Азбука вкуса (Тверской район) | M₽/mo ВкусВилл +3.40, Магнит -0.63
+=== H DIAG_m08 with exit (230 s): pure equilibria 1; best reply is a closure for 0 / 6293 of rival choices ===
+     ВкусВилл: open район Хамовники; Магнит: close Азбука вкуса (Тверской район) | M₽/mo ВкусВилл +2.55, Магнит +0.22
 
-=== M DIAG with exit: 300 starts in 50 s -> 4 equilibria, 0 runs without convergence ===
-     [223] Магнолия: open Пресненский район; X5: open район Дорогомилово; Сладкая жизнь: open Таганский район; Лента: open район Дорогомилово | M₽/mo Магнолия -11.36; X5 +0.96; Сладкая жизнь -12.22; Лента +9.27
-     [55] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -12.21; X5 +7.34; Сладкая жизнь -15.58; Лента +6.82
-     [20] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -12.21; X5 +7.34; Сладкая жизнь -16.07; Лента +7.31
-     [2] Магнолия: open Пресненский район; X5: open район Дорогомилово; Сладкая жизнь: open Таганский район; Лента: open район Дорогомилово | M₽/mo Магнолия -22.94; X5 +13.19; Сладкая жизнь -12.22; Лента +8.63
+=== M DIAG with exit: 300 starts in 68 s -> 4 equilibria, 0 runs without convergence ===
+     [223] Магнолия: open Пресненский район; X5: open район Дорогомилово; Сладкая жизнь: open Таганский район; Лента: open район Дорогомилово | M₽/mo Магнолия -8.96; X5 -0.41; Сладкая жизнь -11.39; Лента +6.10
+     [54] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -9.60; X5 +4.19; Сладкая жизнь -13.59; Лента +4.25
+     [21] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -9.60; X5 +4.19; Сладкая жизнь -13.97; Лента +4.62
+     [2] Магнолия: open Пресненский район; X5: open район Дорогомилово; Сладкая жизнь: open Таганский район; Лента: open район Дорогомилово | M₽/mo Магнолия -17.68; X5 +8.79; Сладкая жизнь -11.39; Лента +5.62
 
-=== M C0 with exit: 300 starts in 50 s -> 4 equilibria, 0 runs without convergence ===
-     [223] Магнолия: open Пресненский район; X5: open район Дорогомилово; Сладкая жизнь: open Таганский район; Лента: open район Дорогомилово | M₽/mo Магнолия -8.53; X5 -0.66; Сладкая жизнь -9.68; Лента +5.53
-     [54] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -9.13; X5 +3.62; Сладкая жизнь -11.90; Лента +3.79
-     [21] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -9.13; X5 +3.62; Сладкая жизнь -12.25; Лента +4.14
-     [2] Магнолия: open Пресненский район; X5: open район Дорогомилово; Сладкая жизнь: open Таганский район; Лента: open район Дорогомилово | M₽/mo Магнолия -16.74; X5 +8.00; Сладкая жизнь -9.68; Лента +5.08
+=== M C0 with exit: 300 starts in 67 s -> 4 equilibria, 0 runs without convergence ===
+     [223] Магнолия: open Пресненский район; X5: open район Дорогомилово; Сладкая жизнь: open Таганский район; Лента: open район Дорогомилово | M₽/mo Магнолия -7.27; X5 -1.39; Сладкая жизнь -9.87; Лента +3.85
+     [54] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -7.76; X5 +1.96; Сладкая жизнь -11.39; Лента +2.43
+     [21] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -7.76; X5 +1.96; Сладкая жизнь -11.68; Лента +2.72
+     [2] Магнолия: open Пресненский район; X5: open район Дорогомилово; Сладкая жизнь: open Таганский район; Лента: open район Дорогомилово | M₽/mo Магнолия -13.96; X5 +5.68; Сладкая жизнь -9.87; Лента +3.49
 
-=== M DIAG_m12 with exit: 300 starts in 48 s -> 3 equilibria, 0 runs without convergence ===
-     [225] Магнолия: open Пресненский район; X5: close Перекрёсток (Пресненский район); Сладкая жизнь: open Таганский район; Лента: open район Дорогомилово | M₽/mo Магнолия -0.44; X5 +4.75; Сладкая жизнь -6.59; Лента +2.74
-     [54] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -6.72; X5 +0.70; Сладкая жизнь -9.02; Лента +1.42
-     [21] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -6.72; X5 +0.70; Сладкая жизнь -9.26; Лента +1.65
+=== M DIAG_m12 with exit: 300 starts in 58 s -> 1 equilibria, 0 runs without convergence ===
+     [300] Магнолия: open Пресненский район; X5: close Перекрёсток (Пресненский район); Сладкая жизнь: close Eurospar / Spar (Пресненский район); Лента: close Супер Лента (Пресненский район) | M₽/mo Магнолия +12.53; X5 +8.13; Сладкая жизнь -4.81; Лента +6.96
 
-=== M DIAG_m08 with exit: 300 starts in 35 s -> 1 equilibria, 0 runs without convergence ===
-     [300] Магнолия: open Пресненский район; X5: close Перекрёсток (Пресненский район); Сладкая жизнь: open Таганский район; Лента: close Супер Лента (Пресненский район) | M₽/mo Магнолия +7.08; X5 +6.72; Сладкая жизнь -5.43; Лента +2.76
+=== M DIAG_m08 with exit: 300 starts in 53 s -> 1 equilibria, 0 runs without convergence ===
+     [300] Магнолия: open Пресненский район; X5: close Перекрёсток (Пресненский район); Сладкая жизнь: close Eurospar / Spar (Пресненский район); Лента: close Супер Лента (Пресненский район) | M₽/mo Магнолия +7.80; X5 +8.48; Сладкая жизнь -0.48; Лента +7.01
 
 written: p7_exit_preempt.csv, p7_exit_eq.csv

@@ -22,6 +22,8 @@ import sys
 sys.path.insert(0, os.path.abspath("model"))             # also when started through a wrapper (20d_*.py, exec)
 import re
 import json
+import hashlib
+import shutil
 import time
 import numpy as np
 import pandas as pd
@@ -32,9 +34,13 @@ OUT = "model/data/"
 N_JOBS = globals().get("N_JOBS_SET", 9)          # 10 physical cores here; wrappers 20d_grid_*.py may override
 QDIR = globals().get("QUEUE_DIR_SET", OUT + "p7_dyn_queue")   # work queue (claims/results); a network share for 2 PCs
 SUMMARY_ONLY = globals().get("SUMMARY_ONLY", False) # 20d_summary.py: merge the queue results, write summary, no runs
-STALE_H = 3.0                     # a claim older than this without a result (dead machine) may be taken over
+STALE_H = 1.0                     # a claim older than this without a result (dead machine) may be taken over
+                                  # (REC3: 3 -> 1 h; the longest run is ~20 min)
+MANAGER = globals().get("MANAGER_SET", False)        # REC3: the laptop -- moves stale results away, writes the manifest
+PREPARE_ONLY = globals().get("PREPARE_ONLY_SET", False)  # REC3 20d_prepare.py: clean + manifest + jobs.csv, no runs
+FP_STAMP = globals().get("FP_STAMP_SET", False)      # REC3 20d_fp_stamp.py: stamp existing results with the current inputs
 import socket
-HOST = socket.gethostname()
+HOST = globals().get("HOST_SET", socket.gethostname())   # REC3: side worker on the laptop = own label
 PAIR_LIM = L_.DYN_CAP_M
 # WACC (CAPM) and capex
 BETA = 0.9                        # assumption (task: 0.8-1.0), equity beta of a Russian food retailer
@@ -193,7 +199,7 @@ pd.DataFrame(CHK).to_csv(OUT + "p7_dyn_check.csv", index=False)
 
 # ---------- 4. timing probe ----------
 t0 = time.time()
-probe = [] if SUMMARY_ONLY else Parallel(n_jobs=3)(delayed(L_.dyn_run)(c, "DIAG", 0.0, ANN["base"], "real", 0, burn=PROBE_R, win=PROBE_R)
+probe = [] if (SUMMARY_ONLY or PREPARE_ONLY or FP_STAMP) else Parallel(n_jobs=3)(delayed(L_.dyn_run)(c, "DIAG", 0.0, ANN["base"], "real", 0, burn=PROBE_R, win=PROBE_R)
                            for c in L_.SEGS)
 for row, _ in probe:
     say(f"  probe {row['seg']} m=0 base capex: {row['rounds']} rounds, {row['moves']} moves in {row['sec']:.0f} s "
@@ -228,6 +234,72 @@ def jkey(j): return "_".join([j[0], j[1], f"m{j[2]:g}", j[3], j[4], f"s{j[5]}"])
 for d in ["claims", "results", "maps", "traces", "errors"]:
     os.makedirs(os.path.join(QDIR, d), exist_ok=True)
 def qp(d, k, ext=""): return os.path.join(QDIR, d, k + ext)
+# REC3 (04.12): input fingerprint per job. A result counts as done only with results/<key>.fp equal to the fingerprint
+# of the CURRENT inputs (lambda / C0 level, margin, stores of the segment and their rent, player areas, capex annuity,
+# demand weights, engine constants). The manager (laptop) moves results computed on other inputs to stale_<time>/ and
+# writes fp_manifest.json; a worker whose own fingerprints differ from the manifest (PC with old inputs) refuses to run.
+def _h(a): return hashlib.sha1(np.ascontiguousarray(a).tobytes()).hexdigest()[:12]
+def _g9(x): return f"{float(x):.9g}"
+def fp_of(c, mdl, key):
+    cols = L_.SEGCOL[c]
+    d = dict(rho=_g9(L_.rho(mdl, c)), mu=_g9(L_.mu(mdl)), own=[str(x) for x in L_.S.owner_group.values[cols]],
+             F=[_g9(x) for x in L_.S.F_month.values[cols]], players=L_.PLAYERS[c],
+             area={f: _g9(L_.AREA[f]) for _, f in L_.PLAYERS[c]}, ann={f: _g9(ANN[key][f]) for _, f in L_.PLAYERS[c]},
+             w=_h(L_.W[L_.SEGS.index(c)]), wo=_h(L_.WO[c]), rd=_h(L_.RD), eps=L_.EPS, burn=BURN_R, win=WIN_R,
+             maxm=L_.MAX_MOVES)
+    return hashlib.sha1(json.dumps(d, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+FPS = {}
+for j in JOBS:
+    if (j[0], j[1], j[3]) not in FPS:
+        FPS[(j[0], j[1], j[3])] = fp_of(j[0], j[1], j[3])
+FP = {jkey(j): FPS[(j[0], j[1], j[3])] for j in JOBS}
+def fp_read(k):
+    try:
+        with open(qp("results", k, ".fp"), encoding="utf-8") as fh:
+            return fh.read().strip()
+    except OSError:
+        return None
+F_MAN = os.path.join(QDIR, "fp_manifest.json")
+if FP_STAMP:                                  # one-off: results on disk were computed on the current inputs (REC2 end)
+    n_st = 0
+    for j in JOBS:
+        k = jkey(j)
+        if os.path.exists(qp("results", k, ".csv")) and fp_read(k) is None:
+            with open(qp("results", k, ".fp"), "w", encoding="utf-8") as fh:
+                fh.write(FP[k])
+            n_st += 1
+    say(f"FP_STAMP: {n_st} existing results stamped with the current input fingerprints "
+        f"({len(set(FP.values()))} distinct fingerprints)")
+    raise SystemExit
+if MANAGER:
+    stale = [jkey(j) for j in JOBS if os.path.exists(qp("results", jkey(j), ".csv")) and fp_read(jkey(j)) != FP[jkey(j)]]
+    if stale:
+        sd_ = os.path.join(QDIR, "stale_" + time.strftime("%Y%m%d_%H%M%S"))
+        for d in ["results", "maps", "traces", "claims", "errors"]:
+            os.makedirs(os.path.join(sd_, d), exist_ok=True)
+        for k in stale:
+            for d, ext in [("results", ".csv"), ("results", ".fp"), ("maps", ".csv"), ("traces", ".csv"), ("claims", ""),
+                           ("errors", ".txt")]:
+                if os.path.exists(qp(d, k, ext)):
+                    shutil.move(qp(d, k, ext), os.path.join(sd_, d, k + ext))
+        say(f"MANAGER: {len(stale)} results computed on other inputs moved to {sd_}: " + ", ".join(
+            f"{a} {b}" for a, b in pd.Series(["_".join(k.split("_")[:2]) for k in stale]).value_counts().items()))
+    for k in os.listdir(os.path.join(QDIR, "claims")):              # claims of finished jobs: not needed any more
+        if os.path.exists(qp("results", k, ".csv")):
+            os.remove(qp("claims", k))
+    with open(F_MAN + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(FP, fh)
+    os.replace(F_MAN + ".tmp", F_MAN)
+elif not SUMMARY_ONLY:
+    if not os.path.exists(F_MAN):
+        say("no fp_manifest.json in the queue: start the laptop first (25_rec3_chain.py / 20d_prepare.py)"); raise SystemExit
+    man = json.load(open(F_MAN, encoding="utf-8"))
+    bad = [k for k in FP if man.get(k) != FP[k]]
+    if bad:
+        say(f"STOP: {len(bad)} job fingerprints differ from the laptop's manifest (e.g. {bad[0]}): this machine has old "
+            f"inputs or code -> rerun pc_run.bat (it pulls transfer_pc) after the laptop re-packed it")
+        raise SystemExit
+def done(k): return os.path.exists(qp("results", k, ".csv")) and fp_read(k) == FP[k]
 n_rel = 0
 if not SUMMARY_ONLY:                                                  # own claims without a result = killed earlier -> free
     for k in os.listdir(os.path.join(QDIR, "claims")):
@@ -238,7 +310,7 @@ if not SUMMARY_ONLY:                                                  # own clai
             continue
         if host == HOST and not os.path.exists(qp("results", k, ".csv")):
             os.remove(qp("claims", k)); n_rel += 1
-n_done = sum(os.path.exists(qp("results", jkey(j), ".csv")) for j in JOBS)
+n_done = sum(done(jkey(j)) for j in JOBS)
 say(f"\nscenario grid: {len(JOBS)} runs, done {n_done}, queue {QDIR}, host {HOST}, {N_JOBS} workers, own stale claims "
     f"released {n_rel}; burn-in {BURN_R} rounds, window {WIN_R} rounds")
 if not SUMMARY_ONLY:                                                  # job list for the progress monitor 20f_progress.py
@@ -250,11 +322,10 @@ def n_results(): return sum(f.endswith(".csv") for f in os.listdir(os.path.join(
 
 def task(i):
     """claim the first free job (longest first) and run it; returns (key, row or None, message)"""
-    import socket as so_
-    host = so_.gethostname()
+    host = HOST                                                     # REC3: label of this worker process
     for j in JOBS:
         k = jkey(j)
-        if os.path.exists(qp("results", k, ".csv")):
+        if done(k):
             continue
         try:
             fd = os.open(qp("claims", k), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
@@ -280,12 +351,17 @@ def task(i):
         if mp is not None:
             mp.insert(2, "ann_key", key)
             mp.to_csv(qp("maps", k, ".csv.tmp"), index=False); os.replace(qp("maps", k, ".csv.tmp"), qp("maps", k, ".csv"))
+        with open(qp("results", k, ".fp"), "w", encoding="utf-8") as fh:   # REC3: fingerprint first, then the commit
+            fh.write(FP[k])
         pd.DataFrame([row]).reindex(columns=RCOLS + ["host"]).to_csv(qp("results", k, ".csv.tmp"), index=False)
         os.replace(qp("results", k, ".csv.tmp"), qp("results", k, ".csv"))   # commit
         return k, row, "ok"
     return None, None, "queue empty"
 
 
+if PREPARE_ONLY:
+    say(f"PREPARE_ONLY: queue ready ({n_done} of {len(JOBS)} results valid for the current inputs), manifest written")
+    raise SystemExit
 t0 = time.time(); n = 0
 if not SUMMARY_ONLY:
     for k, row, msg in Parallel(n_jobs=N_JOBS, return_as="generator_unordered")(delayed(task)(i) for i in range(len(JOBS))):
@@ -299,7 +375,7 @@ if not SUMMARY_ONLY:
             say(f"  {time.strftime('%H:%M')} [{n_all}/{len(JOBS)} = {n_all/len(JOBS):.0%} all machines | {n} here, "
                 f"{(time.time()-t0)/60:.0f} min] {k}: {row['total_mean']:.1f} stores (sd {row['total_sd']:.1f}), "
                 f"{row['outcome']}, {row['sec']/60:.1f} min")
-    n_all = sum(os.path.exists(qp("results", jkey(j), ".csv")) for j in JOBS)
+    n_all = sum(done(jkey(j)) for j in JOBS)
     say(f"this machine: {n} runs in {(time.time()-t0)/60:.0f} min; all machines: {n_all} / {len(JOBS)} done")
     if n_all < len(JOBS):
         say("  other machines still running (or jobs failed: see errors/) -> run 20d_summary.py when all are done")
@@ -313,6 +389,10 @@ def cat(d):
     fs = sorted(glob.glob(os.path.join(QDIR, d, "*.csv")))
     return pd.concat([pd.read_csv(f) for f in fs], ignore_index=True) if fs else pd.DataFrame()
 R = cat("results")
+if SUMMARY_ONLY:                                                      # REC3: every merged result must match the inputs
+    nv = sum(done(jkey(j)) for j in JOBS)
+    if nv < len(JOBS) or len(R) != len(JOBS):
+        say(f"STOP summary: {nv} valid results of {len(JOBS)} jobs, {len(R)} files in results/"); raise SystemExit(1)
 say(f"\nresults: {len(R)} runs of {len(JOBS)} ({R.host.value_counts().to_dict() if len(R) else {}})")
 R.to_csv(OUT + "p7_dyn_runs.csv", index=False)
 cat("maps").to_csv(OUT + "p7_dyn_maps.csv", index=False)

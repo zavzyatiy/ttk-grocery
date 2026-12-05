@@ -160,13 +160,13 @@ Q_m = \sum_{i \in \mathrm{Area}_m} D_i \, p_{d(i),\,T_m}.
 <tr>
 <td style="text-align: left;"><span class="math inline">\(k\)</span></td>
 <td style="text-align: left;">превышение выручки магазина в Москве над средней по сети</td>
-<td style="text-align: left;">“Пятерочка” 1.67, “Перекресток” 1.53</td>
-<td style="text-align: left;">годовой отчет X5</td>
+<td style="text-align: left;">“Пятерочка” 1.67, “Перекресток” 1.42</td>
+<td style="text-align: left;">отчеты X5 за 2017 и 2024 гг., у других сетей – размещение магазинов (раздел 2.1)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="math inline">\(\lambda_c\)</span></td>
 <td style="text-align: left;">доля трат, достающаяся сетям сегмента, L / M / H</td>
-<td style="text-align: left;">0.342 / 0.708 / 0.307</td>
+<td style="text-align: left;">0.342 / 0.533 / 0.247</td>
 <td style="text-align: left;">расчеты авторов</td>
 </tr>
 <tr>
@@ -179,7 +179,7 @@ Q_m = \sum_{i \in \mathrm{Area}_m} D_i \, p_{d(i),\,T_m}.
 <td style="text-align: left;"><span class="math inline">\(\tau\)</span></td>
 <td style="text-align: left;">ценность времени, руб. за минуту</td>
 <td style="text-align: left;">8.2</td>
-<td style="text-align: left;">Росстат, доля 0.5 – U.S. DOT (2016)</td>
+<td style="text-align: left;">Росстат, доля 0.5 – <span class="citation" data-cites="usdot_2016">U.S. Department of Transportation (<a href="#ref-usdot_2016" role="doc-biblioref">2016 г.</a>)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="math inline">\(N\)</span></td>
@@ -264,7 +264,7 @@ Q_m = \sum_{i \in \mathrm{Area}_m} D_i \, p_{d(i),\,T_m}.
 </tr>
 <tr>
 <td style="text-align: left;">Покупатель</td>
-<td style="text-align: left;">Другой формат</td>
+<td style="text-align: left;">Другой сегмент</td>
 <td style="text-align: left;">50%</td>
 <td style="text-align: left;">90%</td>
 <td style="text-align: left;">95%</td>
@@ -329,7 +329,7 @@ Q_m = \sum_{i \in \mathrm{Area}_m} D_i \, p_{d(i),\,T_m}.
 </table>
 </div>
 <p><em>Источник: расчеты авторов по данным 2ГИС, OpenStreetMap, ГИС ЖКХ, Росстата и ЦИАН.</em></p>
-<p><em>Примечание</em>. Столбцы 50-100% – доля спроса сегмента <span class="math inline">\(t\)</span>, для которой правило должно выполняться, руб. за поход. Ценность времени 8.2 руб. в минуту, 16 походов в месяц, путь туда и обратно.</p>
+<p><em>Примечание</em>. Столбцы 50-100% – доля спроса сегмента <span class="math inline">\(t\)</span>, для которой правило должно выполняться. Значения – в руб. за поход. Ценность времени 8.2 руб. в минуту, 16 походов в месяц, путь туда и обратно.</p>
 <p>Из таблицы следуют четыре вывода. Во-первых, покупателям H нужна большая ценность своего формата: чтобы H-покупатель никогда не пошел в ближайший магазин у дома, формат H должен быть ценнее для него на 976 руб. за поход, почти половину месячной корзины H. Две трети этой суммы – ценовой разрыв, остальное покрывает лишний путь там, где магазин H дальше магазина L (так у трети спроса H). Во-вторых, вниз сегментация держится сама: покупателям M и L дорогие форматы невыгодны, ценовой разрыв перекрывает любой путь. В-третьих, слабое место – граница L и M. Разрыв цен между ними всего 75 руб. за поход, и при базовой стоимости времени покупателю L, у которого супермаркет ближе, нужна положительная ценность своего формата, до 224 руб. за поход. Значит, разделение L и M в модели держится почти только на предпочтении формата, а не на цене. В-четвертых, ценность формата не может быть одинаковой для всех типов. Если <span class="math inline">\(v_{t,c} = v_c\)</span>, то для пары H и L нужно одновременно <span class="math inline">\(v_H - v_L \ge 976\)</span> (покупатель H) и <span class="math inline">\(v_H - v_L \le 346\)</span> (покупатель L), и при любой положительной стоимости времени этот интервал пуст. Модель требует, чтобы богатые ценили дорогой формат больше бедных, – это и есть условие однократного пересечения из моделей вертикальной дифференциации <span class="citation" data-cites="gabszewicz_price_1979 shaked_relaxing_1982">(<a href="#ref-gabszewicz_price_1979" role="doc-biblioref">Gabszewicz и Thisse 1979 г.</a>; <a href="#ref-shaked_relaxing_1982" role="doc-biblioref">Shaked и Sutton 1982 г.</a>)</span>. Требование “для всех зданий” задают немногие окраинные здания с путем 30-40 минут: при охвате 95% нужная ценность меньше на 25-35%.</p>
 <h4 id="вход-и-выбор-формата-фирмами.">Вход и выбор формата фирмами.</h4>
 <p>Число магазинов каждого сегмента примерно пропорционально бюджету его покупателей: выручка на магазин в M1 близка у трех типов (60, 70 и 74 млн руб. в месяц у L, M и H). Это похоже на равновесие со свободным входом, в котором магазины открываются, пока выручка на точку не выровняется. Оговорка в том, что в M1 общий уровень выручки завышен, а фактическая выручка на магазин у сетей очень разная.</p>
@@ -380,7 +380,7 @@ Q_m = \sum_{i \in \mathrm{Area}_m} D_i \, p_{d(i),\,T_m}.
 <p><em>Примечание</em>. Случайное размещение – 20000 перестановок меток сегмента по тем же 538 адресам, расстояния по пешеходному графу. <span class="math inline">\(p\)</span> – доля перестановок, в которых медиана не меньше наблюдаемой.</p>
 <p>Отталкивание внутри типа заметно только у премиальных сетей, а магазины у дома и супермаркеты стоят относительно своего типа как случайные. Магазины M и H, наоборот, стоят ближе друг к другу, чем случайно (от M до ближайшего H 309 м против 394 м, <span class="math inline">\(p &lt; 0.001\)</span>): у них общие торговые улицы. Зато сети явно разводят собственные магазины. Если переставлять сети внутри типа, “ВкусВилл” держит свои точки дальше друг от друга, чем при случайном размещении (583 против 506 м, <span class="math inline">\(p &lt; 0.001\)</span>) , “Пятерочка” – тоже (587 против 540 м, <span class="math inline">\(p = 0.04\)</span>), “Азбука вкуса” на грани значимости. Такое размещение согласуется не с равновесием отдельных магазинов, а с решением владельца, который учитывает каннибализацию своих точек и не учитывает потери чужих. Именно так мы и ставим игру размещения в разделе 4. Там же проверка с поочередным исключением магазинов показывает, что реальный адрес магазина лучше случайной точки, но наилучший ответ модели совпадает с ним редко.</p>
 <h4 id="убыточные-по-модели-магазины.">Убыточные по модели магазины.</h4>
-<p>При валовой марже 25% по модели убыточны 26 магазинов из 538, почти все – магазины у дома (“Пятерочка” и “Магнит”), у которых аренда по ставке района близка к валовой прибыли. Это не обязательно ошибка сети. У точки есть выгоды, которых модель не видит: присутствие бренда и лояльность, упреждение входа соперника <span class="citation" data-cites="schmalensee_entry_1978 igami_unobserved_2016">(<a href="#ref-schmalensee_entry_1978" role="doc-biblioref">Schmalensee 1978 г.</a>; <a href="#ref-igami_unobserved_2016" role="doc-biblioref">Igami и Yang 2016 г.</a>)</span>, экономия плотности в логистике <span class="citation" data-cites="holmes_diffusion_2011">(<a href="#ref-holmes_diffusion_2011" role="doc-biblioref">Holmes 2011 г.</a>)</span>. Оценить их на наших данных нельзя, поэтому убыток по модели – повод назвать ограничение, а не довод о том, что сеть ошиблась.</p>
+<p>При валовой марже 25% в основной модели M3 убыточны 113 магазинов из 538, из них 59 – магазины у дома (“Пятерочка” и “Магнит”), у которых аренда по ставке района близка к валовой прибыли. Это не обязательно ошибка сети. У точки есть выгоды, которых модель не видит: присутствие бренда и лояльность, упреждение входа соперника <span class="citation" data-cites="schmalensee_entry_1978 igami_unobserved_2016">(<a href="#ref-schmalensee_entry_1978" role="doc-biblioref">Schmalensee 1978 г.</a>; <a href="#ref-igami_unobserved_2016" role="doc-biblioref">Igami и Yang 2016 г.</a>)</span>, экономия плотности в логистике <span class="citation" data-cites="holmes_diffusion_2011">(<a href="#ref-holmes_diffusion_2011" role="doc-biblioref">Holmes 2011 г.</a>)</span>. Оценить их на наших данных нельзя, поэтому убыток по модели – повод назвать ограничение, а не довод о том, что сеть ошиблась.</p>
 <figure id="a3-sorting">
 <img src="figures/appendix/a3_sorting.png" />
 <figcaption><b>Рисунок A3.1.</b> Сортировка Сейма: доля жителей типа против доли магазинов сегмента по районам, <span class="math inline">\(\rho\)</span> – ранговая корреляция Спирмена</figcaption>
@@ -395,46 +395,49 @@ Q_m = \sum_{i \in \mathrm{Area}_m} D_i \, p_{d(i),\,T_m}.
 Bohannon, Richard W., и A. Williams Andrews. 2011 г. <span>«Normal walking speed: a descriptive meta-analysis»</span>. <em>Physiotherapy</em> 97 (3): 182–89. <a href="https://doi.org/10.1016/j.physio.2010.12.004">https://doi.org/10.1016/j.physio.2010.12.004</a>.
 </div>
 <div id="ref-bresnahan_entry_1991" class="csl-entry" role="listitem">
-Bresnahan, Timothy F., и Peter C. Reiss. 1991 г. <span>«Entry and <span>Competition</span> in <span>Concentrated</span> <span>Markets</span>»</span>. <em>Journal of Political Economy</em> 99 (5): 977–1009. <a href="https://doi.org/10.1086/261786">https://doi.org/10.1086/261786</a>.
+Bresnahan, Timothy F., и Peter C. Reiss. 1991 г. <span>«Entry and Competition in Concentrated Markets»</span>. <em>Journal of Political Economy</em> 99 (5): 977–1009. <a href="https://doi.org/10.1086/261786">https://doi.org/10.1086/261786</a>.
 </div>
 <div id="ref-daspremont_hotelling_1979" class="csl-entry" role="listitem">
-<span class="nocase">d’Aspremont, Claude, Jean Jaskold Gabszewicz, и Jacques-François Thisse</span>. 1979 г. <span>«On <span>Hotelling</span>’s "<span>Stability</span> in <span>Competition</span>"»</span>. <em>Econometrica</em> 47 (5): 1145–50. <a href="https://doi.org/10.2307/1911955">https://doi.org/10.2307/1911955</a>.
+<span class="nocase">d’Aspremont, Claude, Jean Jaskold Gabszewicz, и Jacques-François Thisse</span>. 1979 г. <span>«On <span>Hotelling</span>’s <span>„<span>Stability in Competition</span>“</span>»</span>. <em>Econometrica</em> 47 (5): 1145–50. <a href="https://doi.org/10.2307/1911955">https://doi.org/10.2307/1911955</a>.
 </div>
 <div id="ref-davis_spatial_2006" class="csl-entry" role="listitem">
-Davis, Peter. 2006 г. <span>«Spatial <span>Competition</span> in <span>Retail</span> <span>Markets</span>: <span>Movie</span> <span>Theaters</span>»</span>. <em>The RAND Journal of Economics</em> 37 (4): 964–82. <a href="https://doi.org/10.1111/j.1756-2171.2006.tb00066.x">https://doi.org/10.1111/j.1756-2171.2006.tb00066.x</a>.
+Davis, Peter. 2006 г. <span>«Spatial Competition in Retail Markets: Movie Theaters»</span>. <em>The RAND Journal of Economics</em> 37 (4): 964–82. <a href="https://doi.org/10.1111/j.1756-2171.2006.tb00066.x">https://doi.org/10.1111/j.1756-2171.2006.tb00066.x</a>.
 </div>
 <div id="ref-gabszewicz_price_1979" class="csl-entry" role="listitem">
-Gabszewicz, Jean Jaskold, и Jacques-François Thisse. 1979 г. <span>«Price <span>Competition</span>, <span>Quality</span> and <span>Income</span> <span>Disparities</span>»</span>. <em>Journal of Economic Theory</em> 20 (3): 340–59. <a href="https://doi.org/10.1016/0022-0531(79)90041-3">https://doi.org/10.1016/0022-0531(79)90041-3</a>.
+Gabszewicz, Jean Jaskold, и Jacques-François Thisse. 1979 г. <span>«Price Competition, Quality and Income Disparities»</span>. <em>Journal of Economic Theory</em> 20 (3): 340–59. <a href="https://doi.org/10.1016/0022-0531(79)90041-3">https://doi.org/10.1016/0022-0531(79)90041-3</a>.
 </div>
 <div id="ref-holmes_diffusion_2011" class="csl-entry" role="listitem">
-Holmes, Thomas J. 2011 г. <span>«The <span>Diffusion</span> of <span>Wal</span>-<span>Mart</span> and <span>Economies</span> of <span>Density</span>»</span>. <em>Econometrica</em> 79 (1): 253–302. <a href="https://doi.org/10.3982/ECTA7699">https://doi.org/10.3982/ECTA7699</a>.
+Holmes, Thomas J. 2011 г. <span>«The Diffusion of <span>Wal</span>-<span>Mart</span> and Economies of Density»</span>. <em>Econometrica</em> 79 (1): 253–302. <a href="https://doi.org/10.3982/ECTA7699">https://doi.org/10.3982/ECTA7699</a>.
 </div>
 <div id="ref-hotelling_stability_1929" class="csl-entry" role="listitem">
-Hotelling, Harold. 1929 г. <span>«Stability in <span>Competition</span>»</span>. <em>The Economic Journal</em> 39 (153): 41–57. <a href="https://doi.org/10.2307/2224214">https://doi.org/10.2307/2224214</a>.
+Hotelling, Harold. 1929 г. <span>«Stability in Competition»</span>. <em>The Economic Journal</em> 39 (153): 41–57. <a href="https://doi.org/10.2307/2224214">https://doi.org/10.2307/2224214</a>.
 </div>
 <div id="ref-huff_defining_1964" class="csl-entry" role="listitem">
-Huff, David L. 1964 г. <span>«Defining and <span>Estimating</span> a <span>Trading</span> <span>Area</span>»</span>. <em>Journal of Marketing</em> 28 (3): 34–38. <a href="https://doi.org/10.1177/002224296402800307">https://doi.org/10.1177/002224296402800307</a>.
+Huff, David L. 1964 г. <span>«Defining and Estimating a Trading Area»</span>. <em>Journal of Marketing</em> 28 (3): 34–38. <a href="https://doi.org/10.1177/002224296402800307">https://doi.org/10.1177/002224296402800307</a>.
 </div>
 <div id="ref-igami_unobserved_2016" class="csl-entry" role="listitem">
-Igami, Mitsuru, и Nathan Yang. 2016 г. <span>«Unobserved <span>Heterogeneity</span> in <span>Dynamic</span> <span>Games</span>: <span>Cannibalization</span> and <span>Preemptive</span> <span>Entry</span> of <span>Hamburger</span> <span>Chains</span> in <span>Canada</span>»</span>. <em>Quantitative Economics</em> 7 (2): 483–521. <a href="https://doi.org/10.3982/QE478">https://doi.org/10.3982/QE478</a>.
+Igami, Mitsuru, и Nathan Yang. 2016 г. <span>«Unobserved Heterogeneity in Dynamic Games: Cannibalization and Preemptive Entry of Hamburger Chains in <span>Canada</span>»</span>. <em>Quantitative Economics</em> 7 (2): 483–521. <a href="https://doi.org/10.3982/QE478">https://doi.org/10.3982/QE478</a>.
 </div>
 <div id="ref-jia_what_2008" class="csl-entry" role="listitem">
-Jia, Panle. 2008 г. <span>«What <span>Happens</span> <span>When</span> <span>Wal</span>-<span>Mart</span> <span>Comes</span> to <span>Town</span>: <span>An</span> <span>Empirical</span> <span>Analysis</span> of the <span>Discount</span> <span>Retailing</span> <span>Industry</span>»</span>. <em>Econometrica</em> 76 (6): 1263–316. <a href="https://doi.org/10.3982/ECTA6649">https://doi.org/10.3982/ECTA6649</a>.
+Jia, Panle. 2008 г. <span>«What Happens When <span>Wal</span>-<span>Mart</span> Comes to Town: An Empirical Analysis of the Discount Retailing Industry»</span>. <em>Econometrica</em> 76 (6): 1263–316. <a href="https://doi.org/10.3982/ECTA6649">https://doi.org/10.3982/ECTA6649</a>.
 </div>
 <div id="ref-mankiw_free_1986" class="csl-entry" role="listitem">
-Mankiw, N. Gregory, и Michael D. Whinston. 1986 г. <span>«Free <span>Entry</span> and <span>Social</span> <span>Inefficiency</span>»</span>. <em>The RAND Journal of Economics</em> 17 (1): 48–58. <a href="https://doi.org/10.2307/2555627">https://doi.org/10.2307/2555627</a>.
+Mankiw, N. Gregory, и Michael D. Whinston. 1986 г. <span>«Free Entry and Social Inefficiency»</span>. <em>The RAND Journal of Economics</em> 17 (1): 48–58. <a href="https://doi.org/10.2307/2555627">https://doi.org/10.2307/2555627</a>.
 </div>
 <div id="ref-okabe_generalized_2008" class="csl-entry" role="listitem">
-Okabe, Atsuyuki, Toshiaki Satoh, Takehiro Furuta, Atsuo Suzuki, и Kazuki Okano. 2008 г. <span>«Generalized <span>Network</span> <span>Voronoi</span> <span>Diagrams</span>: <span>Concepts</span>, <span>Computational</span> <span>Methods</span>, and <span>Applications</span>»</span>. <em>International Journal of Geographical Information Science</em> 22 (9): 965–94. <a href="https://doi.org/10.1080/13658810701587891">https://doi.org/10.1080/13658810701587891</a>.
+Okabe, Atsuyuki, Toshiaki Satoh, Takehiro Furuta, Atsuo Suzuki, и Kazuki Okano. 2008 г. <span>«Generalized Network <span>Voronoi</span> Diagrams: Concepts, Computational Methods, and Applications»</span>. <em>International Journal of Geographical Information Science</em> 22 (9): 965–94. <a href="https://doi.org/10.1080/13658810701587891">https://doi.org/10.1080/13658810701587891</a>.
 </div>
 <div id="ref-schmalensee_entry_1978" class="csl-entry" role="listitem">
-Schmalensee, Richard. 1978 г. <span>«Entry <span>Deterrence</span> in the <span>Ready</span>-to-<span>Eat</span> <span>Breakfast</span> <span>Cereal</span> <span>Industry</span>»</span>. <em>The Bell Journal of Economics</em> 9 (2): 305–27. <a href="https://doi.org/10.2307/3003584">https://doi.org/10.2307/3003584</a>.
+Schmalensee, Richard. 1978 г. <span>«Entry Deterrence in the Ready-to-Eat Breakfast Cereal Industry»</span>. <em>The Bell Journal of Economics</em> 9 (2): 305–27. <a href="https://doi.org/10.2307/3003584">https://doi.org/10.2307/3003584</a>.
 </div>
 <div id="ref-seim_empirical_2006" class="csl-entry" role="listitem">
-Seim, Katja. 2006 г. <span>«An <span>Empirical</span> <span>Model</span> of <span>Firm</span> <span>Entry</span> with <span>Endogenous</span> <span>Product</span>-<span>Type</span> <span>Choices</span>»</span>. <em>The RAND Journal of Economics</em> 37 (3): 619–40. <a href="https://doi.org/10.1111/j.1756-2171.2006.tb00034.x">https://doi.org/10.1111/j.1756-2171.2006.tb00034.x</a>.
+Seim, Katja. 2006 г. <span>«An Empirical Model of Firm Entry with Endogenous Product-Type Choices»</span>. <em>The RAND Journal of Economics</em> 37 (3): 619–40. <a href="https://doi.org/10.1111/j.1756-2171.2006.tb00034.x">https://doi.org/10.1111/j.1756-2171.2006.tb00034.x</a>.
 </div>
 <div id="ref-shaked_relaxing_1982" class="csl-entry" role="listitem">
-Shaked, Avner, и John Sutton. 1982 г. <span>«Relaxing <span>Price</span> <span>Competition</span> <span>Through</span> <span>Product</span> <span>Differentiation</span>»</span>. <em>The Review of Economic Studies</em> 49 (1): 3–13. <a href="https://doi.org/10.2307/2297136">https://doi.org/10.2307/2297136</a>.
+Shaked, Avner, и John Sutton. 1982 г. <span>«Relaxing Price Competition Through Product Differentiation»</span>. <em>The Review of Economic Studies</em> 49 (1): 3–13. <a href="https://doi.org/10.2307/2297136">https://doi.org/10.2307/2297136</a>.
+</div>
+<div id="ref-usdot_2016" class="csl-entry" role="listitem">
+U.S. Department of Transportation. 2016 г. <em>Revised Departmental Guidance on Valuation of Travel Time in Economic Analysis</em>. <a href="https://www.transportation.gov/office-policy/transportation-policy/revised-departmental-guidance-valuation-travel-time-economic">https://www.transportation.gov/office-policy/transportation-policy/revised-departmental-guidance-valuation-travel-time-economic</a>.
 </div>
 </div>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">

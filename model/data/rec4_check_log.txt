@@ -1,0 +1,58 @@
+OK  k Пятёрочка: 1.67 (1.33-1.9) vs agreed 1.67 (1.33-1.9)
+OK  k Магнит: 1.67 (1.33-1.9) vs agreed 1.67 (1.33-1.9)
+OK  k Дикси: 1.335 (1.19-1.43) vs agreed 1.335 (1.19-1.43)
+OK  k Перекрёсток: 1.42 (1.17-1.73) vs agreed 1.42 (1.17-1.73)
+OK  k Перекрёсток Select: 1.42 (1.17-1.73) vs agreed 1.42 (1.17-1.73)
+OK  k Eurospar: 1.38 (1.21-1.38) vs agreed 1.38 (1.21-1.38)
+OK  k Eurospar Express: 1.38 (1.21-1.38) vs agreed 1.38 (1.21-1.38)
+OK  k Супер Лента: 1.5 (1.29-1.67) vs agreed 1.5 (1.29-1.67)
+OK  k Магнолия: 1.0 (1.0-1.02) vs agreed 1.0 (1.0-1.02)
+OK  k ВкусВилл: 1.19 (1.11-1.21) vs agreed 1.19 (1.11-1.21)
+OK  k Азбука вкуса: 1.09 (1.06-1.12) vs agreed 1.09 (1.06-1.12)
+OK  k Азбука daily: 1.0 (1.0-1.0) vs agreed 1.0 (1.0-1.0)
+OK  k formats in level_coef.csv: same set
+OK  VAT 1.1 vs 1.10
+OK  kappa 0.3 vs 0.30
+OK  model stores inside TTK 538 vs 538
+OK  area Пятёрочка: mode 550.0 vs 550 (103 stores, min 393.0, max 1602.0)
+OK  area Магнит: mode 480.0 vs 480 (30 stores, min 480.0, max 480.0)
+OK  area Дикси: mode 470.0 vs 470 (49 stores, min 470.0, max 489.0)
+OK  area Перекрёсток: mode 1550.0 vs 1550 (31 stores, min 572.0, max 1550.0)
+OK  area Перекрёсток Select: mode 300.0 vs 300 (7 stores, min 300.0, max 300.0)
+OK  area Eurospar: mode 1380.0 vs 1380 (15 stores, min 444.0, max 1380.0)
+OK  area Eurospar Express: mode 280.0 vs 280 (14 stores, min 280.0, max 280.0)
+OK  area Супер Лента: mode 1200.0 vs 1200 (9 stores, min 1053.0, max 1200.0)
+OK  area Магнолия: mode 280.0 vs 280 (78 stores, min 280.0, max 280.0)
+OK  area ВкусВилл: mode 200.0 vs 200 (139 stores, min 200.0, max 235.0)
+OK  area Азбука вкуса: mode 720.0 vs 720 (30 stores, min 614.0, max 858.0)
+OK  area Азбука daily: mode 280.0 vs 280 (33 stores, min 280.0, max 280.0)
+OK  no Eurospar / Азбука daily store left on the selling anchor 1000 / 200
+OK  F_month = area_m2 x r_d for all 538
+OK  revenue Eurospar incl. k: 1142.6-1142.6 vs 1142.6 (density x SELLING area)
+OK  revenue Eurospar Express incl. k: 228.5-228.5 vs 228.5 (density x SELLING area)
+OK  revenue Азбука daily incl. k: 208.1-208.1 vs 208.1 (density x SELLING area)
+OK  revenue Перекрёсток Select incl. k: 150.1-150.1 vs 150.1 (density x SELLING area)
+OK  ВкусВилл revenue x offline 0.47
+OK  C0_MULT model/17_game.py: ['0.409172'] vs calib_c0_fit 0.409172
+OK  C0_MULT model/17b_fullgame.py: ['0.409172'] vs calib_c0_fit 0.409172
+OK  C0_MULT model/18_phantom_exit.py: ['0.409172'] vs calib_c0_fit 0.409172
+OK  C0_MULT model/19_exit_game.py: ['0.409172'] vs calib_c0_fit 0.409172
+OK  C0_MULT model/p7_dynlib.py: ['0.409172'] vs calib_c0_fit 0.409172
+OK  C0_MULT model/p7_exitlib.py: ['0.409172'] vs calib_c0_fit 0.409172
+OK  margin 0.25 present in model/17_game.py
+OK  margin 0.25 present in model/p7_dynlib.py
+OK  margin 0.25 present in model/p7_exitlib.py
+OK  calib_Amt.csv area = stores.csv area for 538 stores (differ 0)
+OK  chain steps and outputs newer than REC4 start
+OK  rec_b12_log.txt rerun after REC4 start
+OK  rec_b12_peaks.csv rerun after REC4 start
+OK  rec_b14_log.txt rerun after REC4 start
+OK  calib_Amt.csv rerun after REC4 start
+OK  alt_log.txt rerun after REC4 start
+OK  calib_e3_log.txt rerun after REC4 start
+OK  paper/final/floats: files older than REC4 0 []
+OK  paper/tables: files older than REC4 0 []
+OK  dynamics queue: 660 of 660 results valid for the current inputs
+OK  fp_manifest.json written after REC4 start
+
+BAD 0

@@ -1,0 +1,31 @@
+food turnover pc 2024: Moscow / RF = 1.554
+
+Пятёрочка 2024 by FD (s = sales per store / chain avg, y = food turnover pc / RF):
+   fd      n  sales     s     y
+  CFD 7714.0   41.2 1.226 1.202
+  VFD 5682.0   20.1 0.812 0.884
+ NWFD 2303.0   12.5 1.246 1.006
+  UFD 2097.0    8.2 0.898 0.941
+  SFD 2834.0   10.1 0.818 1.020
+SibFD 1559.0    5.5 0.810 0.815
+ NCFD  524.0    1.6 0.701 0.771
+ FEFD  263.0    0.9 0.785 1.133
+  WLS(stores): ln s = -0.033 + 1.208 ln y (se b 0.325); b=1: a = -0.031; OLS: a -0.080 b 0.827
+  Moscow k (2024): WLS b_fit 1.65, b=1 1.51, OLS 1.33, WLS b±1se lo 1.43, WLS b±1se hi 1.90; CFD observed s = 1.23 (Moscow sits inside CFD)
+  old (AR2017): base 1.67 range 1.41-2.38
+
+Перекрёсток 2024 by FD (s = sales per store / chain avg, y = food turnover pc / RF):
+  fd     n  sales     s     y
+ CFD 554.0   60.7 1.079 1.202
+ VFD 125.0    9.0 0.709 0.884
+NWFD 158.0   17.8 1.110 1.006
+ UFD  67.0    6.4 0.941 0.941
+ SFD  72.0    5.5 0.752 1.020
+NCFD  10.0    0.7 0.690 0.771
+  WLS(stores): ln s = -0.098 + 1.020 ln y (se b 0.446); b=1: a = -0.096; OLS: a -0.106 b 1.052
+  Moscow k (2024): WLS b_fit 1.42, b=1 1.41, OLS 1.43, WLS b±1se lo 1.17, WLS b±1se hi 1.73; CFD observed s = 1.08 (Moscow sits inside CFD)
+  old (AR2017): base 1.53 range 1.31-2.23
+
+Eurospar (Perekrestok slope 2024 b 1.020): Moscow / rest food pc VFD 1.757, NN 1.429
+  k: b_fit/VFD/50/135 1.380, b_fit/VFD/56/135 1.344, b_fit/NN/50/135 1.238, b_fit/NN/56/135 1.217, b_1/VFD/50/135 1.372, b_1/VFD/56/135 1.337, b_1/NN/50/135 1.233, b_1/NN/56/135 1.213
+  base (b_fit, VFD, 50/135) 1.380, range 1.213-1.380; old (AR2017 slope 1.50): 1.561 (1.21-1.82)

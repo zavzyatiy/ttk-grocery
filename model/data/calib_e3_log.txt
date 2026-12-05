@@ -3,7 +3,30 @@ L: stores 182, nearest distance median 524 m, max 2246 m; stores within 1 km of 
 M: stores 154, nearest distance median 461 m, max 2579 m; stores within 1 km of a building (median) 3
 H: stores 202, nearest distance median 410 m, max 2728 m; stores within 1 km of a building (median) 5
 
-M0 check (alpha 0, beta large): rmse_log before level 1.356 (M0 1.356)
+M0 check (alpha 0, beta large): rmse_log before level 1.427 (M0 1.356)
 
-E3: rmse_log 0.491; alpha 0.939, beta 0.000 per km (exp decay: x1.00 per extra 500 m); level lam 0.275 (outside o = 0.725)
-  per format reported / model: Азбука daily 2.98, Азбука вкуса 1.00, ВкусВилл 0.46, Дикси 0.79, Магнит 0.63, Пятёрочка 0.71, Eurospar 2.91, Eurospar Express 6.17, Магнолия 1.69, Перекрёсток 1.11, Перекрёсток Select 1.11, Супер Лента 1.00
+E3: rmse_log 0.393; alpha 0.833, beta 0.000 per km (exp decay: x1.00 per extra 500 m); level lam 0.264 (outside o = 0.736)
+  per format reported / model: Азбука daily 0.79, Азбука вкуса 1.19, ВкусВилл 0.48, Дикси 0.81, Магнит 0.65, Пятёрочка 0.74, Eurospar 1.90, Eurospar Express 1.70, Магнолия 1.52, Перекрёсток 1.19, Перекрёсток Select 0.92, Супер Лента 1.04
+  leave-one-format-out rmse_log 0.490 (Азбука daily -0.26, Азбука вкуса +0.23, ВкусВилл -0.82, Дикси -0.23, Магнит -0.47, Пятёрочка -0.33, Eurospar +0.91, Eurospar Express +0.72, Магнолия +0.57, Перекрёсток +0.21, Перекрёсток Select -0.10, Супер Лента +0.05)
+  profile alpha: rmse at alpha 0 0.658, 1 0.409, 2 0.441; alpha in [0.75, 1.25] keeps rmse <= best x 1.10
+  profile beta (alpha refitted): beta 0.25/km -> alpha 0.84, rmse 0.394, beta 0.5/km -> alpha 0.84, rmse 0.396, beta 1/km -> alpha 0.85, rmse 0.402, beta 2/km -> alpha 0.92, rmse 0.412, beta 4/km -> alpha 1.14, rmse 0.428, beta 8/km -> alpha 1.78, rmse 0.440
+
+E3_type: rmse_log 0.255; alpha 0.958, beta 0.000 per km (exp decay: x1.00 per extra 500 m); level L lam 0.195, M lam 0.368, H lam 0.201
+  per format reported / model: Азбука daily 1.05, Азбука вкуса 1.42, ВкусВилл 0.67, Дикси 1.12, Магнит 0.90, Пятёрочка 1.00, Eurospar 1.29, Eurospar Express 1.41, Магнолия 1.25, Перекрёсток 0.80, Перекрёсток Select 0.76, Супер Лента 0.72
+  leave-one-format-out rmse_log 0.437 (Азбука daily +0.08, Азбука вкуса +0.64, ВкусВилл -0.66, Дикси +0.17, Магнит -0.17, Пятёрочка -0.00, Eurospar +0.55, Eurospar Express +0.50, Магнолия +0.33, Перекрёсток -0.34, Перекрёсток Select -0.39, Супер Лента -0.68)
+  profile alpha: rmse at alpha 0 0.589, 1 0.256, 2 0.290; alpha in [1.00, 1.25] keeps rmse <= best x 1.10
+  profile beta (alpha refitted): beta 0.25/km -> alpha 0.96, rmse 0.258, beta 0.5/km -> alpha 0.96, rmse 0.261, beta 1/km -> alpha 0.98, rmse 0.266, beta 2/km -> alpha 1.07, rmse 0.269, beta 4/km -> alpha 1.33, rmse 0.279, beta 8/km -> alpha 2.07, rmse 0.291
+
+summary (all calibrations):
+     variant  k_params  fit_rmse_log  loo_rmse_log  level   outside_share_by_type  alpha  beta_per_km
+          M0         0         1.124           NaN  0.359                     NaN    NaN          NaN
+   C0_narrow         0         1.018           NaN  0.413                     NaN    NaN          NaN
+    C0_broad         0         0.706           NaN  0.730                     NaN    NaN          NaN
+      C0_fit         1         0.682         0.744  0.878                     NaN    NaN          NaN
+      C_type         3         0.618         0.834  0.955                     NaN    NaN          NaN
+      E1_OUT         9         0.617         0.991  0.953 L=0.684;M=0.568;H=0.586    NaN          NaN
+    E1_NOOUT         6         1.085         1.691  0.335 L=0.000;M=0.000;H=0.000    NaN          NaN
+   E1_OUT_E6         9         0.611         0.982  0.961 L=0.680;M=0.540;H=0.605    NaN          NaN
+E1_OUT_ALL12         9         0.617         0.991  0.953 L=0.684;M=0.568;H=0.586    NaN          NaN
+          E3         3         0.393         0.490  0.952                     NaN  0.833          0.0
+     E3_type         5         0.255         0.437  1.012                     NaN  0.958          0.0

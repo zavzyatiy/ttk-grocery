@@ -50,6 +50,8 @@
 <li>Модель: <code>model/01_stores.py</code>-<code>model/23_eq_shares.py</code> по номерам, вариант с буквой идет сразу после основного номера (<code>03b</code> после <code>03</code>, <code>17b</code> после <code>17</code>, <code>19b</code>, <code>19c</code> после <code>19</code>, <code>20b</code>-<code>20e</code> после <code>20</code>). <code>model/p7_dynlib.py</code> и <code>model/p7_exitlib.py</code> -- общие функции, отдельно их не запускают.</li>
 <li>Проверки по замечаниям к работе (декабрь 2026): <code>model/24_rec_b*.py</code>, после <code>23_eq_shares.py</code>, друг от друга не зависят. Дольше других идут <code>24_rec_b2.py</code> (около 15 мин), <code>24_rec_b13.py</code> (около 10 мин) и <code>24_rec_b11.py</code> (около 9 мин). Журнал каждой проверки -- <code>model/data/rec_b*_log.txt</code>.</li>
 <li>Рисунки и таблицы: <code>model/fig/f01</code>-<code>f06</code> по номерам (<code>f00_common.py</code> -- общие функции), затем <code>f08_final.py</code> (рисунки и таблицы основного текста), последним -- <code>f07_tables.py</code>. Порядок важен: <code>f03</code> перерисовывает <code>a3_spacing_perm.png</code> (20 000 перестановок), <code>f06</code> читает его результаты для рисунков динамики, <code>f08</code> собирает подписи и таблицы из всех предыдущих.</li>
+<li>Пересчет после смены входов (декабрь 2026: московские коэффициенты <span class="math inline"><em>k</em></span> по всем сетям, выручка малых форматов по плотности продаж, общая площадь Eurospar 1380 м² и "Азбуки daily" 280 м², <span class="math inline"><em>k</em></span> "Супер Ленты" 1.50). Коэффициенты: <code>model/14b_km_x5_2024.py</code> (отчет X5 за 2024 г.), <code>14c_km_footprint.py</code> (размещение магазинов), <code>14d_km_candidate.py</code>, <code>14e_km_small_formats.py</code> (выручка малых форматов), <code>14f_km_effects.py</code>; входы -- <code>data/external/moscow_coef/km/</code> (<code>inputs_km.csv</code>, <code>README.md</code>), итог -- <code>model/data/level_coef.csv</code>, <code>km_small_formats.csv</code>. Весь пересчет делает один перезапускаемый скрипт <code>model/25_rec3_chain.py</code>: он сам решает, какие шаги изменились (по хэшам входов), продолжает прерванный шаг и ведет журнал <code>model/data/rec3_state/chain_log.txt</code>. В него входят <code>10_type_mix.py</code> (площади для <code>13_e3_huff.py</code> и <code>15_alternatives.py</code>), <code>25a_rec3_c0_sync.py</code> (общая доля трат M2 для динамики), <code>20d_prepare.py</code> и очередь из 660 прогонов динамики (<code>20d_worker_laptop.py</code>; в декабре ее считали два компьютера по сети, их служебные скрипты здесь не опубликованы, на одном компьютере очередь досчитывается так же, только дольше). Итоговая проверка входов и свежести всех выходов -- <code>model/26_rec4_check.py</code> (журнал <code>rec4_check_log.txt</code>).</li>
+<li>Видео динамики (<code>docs/video/</code>): <code>model/21_timelapse.py</code> перезапускает один прогон сегмента M (M3, старт с сегодняшней карты, <span class="math inline"><em>m</em> = 0.75</span> -- точка сетки рядом с <span class="math inline"><em>m</em><sup>*</sup> = 0.81</span>) с записью каждого хода и рисует кадры (нужен ffmpeg). После смены входов сегмента M удалите <code>model/data/p7_timelapse_moves.csv</code> и запустите скрипт снова.</li>
 </ol>
 <p>Расстояния считаются по пешеходному графу улиц <code>New Documents/lines.ttk.csv</code> (выгрузка OpenStreetMap). Граф и основные кэши расстояний лежат в репозитории, поэтому скрипты модели, которые их читают, можно запускать сразу.</p>
 <table>
@@ -62,6 +64,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>calib_Amt.csv</code></td>
+<td><code>10_type_mix.py</code></td>
+<td><code>13_e3_huff</code>, <code>15_alternatives</code> (площадь формата)</td>
+<td>да</td>
+</tr>
 <tr>
 <td><code>calib_dist.npz</code></td>
 <td><code>13_e3_huff.py</code></td>
@@ -97,15 +105,16 @@
 <p><code>16_candidates.py</code> кроме графа читает контуры зданий OSM и точки-кандидаты из материалов команды, которых здесь нет, поэтому его результат дан готовым (<code>p7_graph.npz</code>, <code>p7_cand_dist.npz</code>). Проверено на чистой копии репозитория 03.12.2026: все 11 проверок <code>24_rec_b*.py</code> запускаются и дают те же журналы и таблицы, что лежат в <code>model/data/</code>, байт в байт. Исключение -- строки журнала <code>rec_b2_log.txt</code> со временем счета (например, "(14 s)").</p>
 <h2 id="a9-что-не-запускается-повторно">Что не запускается повторно</h2>
 <ul>
-<li><code>model/20b_repeat_test.py</code> (проверка правила "три повтора состояния = цикл"): <code>p7_dynlib</code> после этой проверки отказался от правила остановки по повторам, и скрипт падает с <code>KeyError: 'cycle_len'</code>. Файл <code>model/data/p7_dyn_reptest.csv</code> -- результат прогона 30.11.2026, он оставлен как есть (в заголовке скрипта то же сказано).</li>
-<li><code>model/20c_burnin.py</code> (длина прогрева динамики): читает пары <code>p7_dyn_*.npy</code>, которые пишет <code>20_dynamics.py</code> (365 МБ, в репозитории их нет, см. таблицу кэшей). Результат пересчитан 03.12.2026 и лежит в <code>p7_dyn_burnin.csv</code>, <code>p7_dyn_burnin_log.txt</code>, <code>p7_dyn_traces_diag.csv</code>.</li>
-<li>Из них запускаются из репозитория <code>model/20e_dyn_diag_plots.py</code> (по этим таблицам строит рисунки и <code>p7_dyn_diag_numbers.csv</code>) и <code>model/24_rec_b12.py</code> (выигрыш новой точки при разных уровнях выручки: читает <code>p7_exit_cache.npz</code> и <code>p7_graph.npz</code>, пишет <code>rec_b12_log.txt</code>, <code>rec_b12_peaks.csv</code>).</li>
+<li><p><code>model/20_dynamics.py</code> (и через него очередь динамики в <code>25_rec3_chain.py</code>, <code>21_timelapse.py</code>) считает WACC по сохраненным страницам smart-lab.ru (<code>data/financials/raw/smartlab_&lt;тикер&gt;.html</code>), которых здесь нет (см. ниже). Результат этого шага -- <code>model/data/p7_dyn_wacc.csv</code>, итоги прогонов -- <code>p7_dyn_runs.csv</code>, <code>p7_dyn_implied.csv</code>.</p></li>
+<li><p><code>model/20b_repeat_test.py</code> (проверка правила "три повтора состояния = цикл"): <code>p7_dynlib</code> после этой проверки отказался от правила остановки по повторам, и скрипт падает с <code>KeyError: 'cycle_len'</code>. Файл <code>model/data/p7_dyn_reptest.csv</code> -- результат прогона 30.11.2026, он оставлен как есть (в заголовке скрипта то же сказано).</p></li>
+<li><p><code>model/20c_burnin.py</code> (длина прогрева динамики): читает пары <code>p7_dyn_*.npy</code>, которые пишет <code>20_dynamics.py</code> (365 МБ, в репозитории их нет, см. таблицу кэшей). Результат пересчитан 03.12.2026 и лежит в <code>p7_dyn_burnin.csv</code>, <code>p7_dyn_burnin_log.txt</code>, <code>p7_dyn_traces_diag.csv</code>.</p></li>
+<li><p>Из них запускаются из репозитория <code>model/20e_dyn_diag_plots.py</code> (по этим таблицам строит рисунки и <code>p7_dyn_diag_numbers.csv</code>) и <code>model/24_rec_b12.py</code> (выигрыш новой точки при разных уровнях выручки: читает <code>p7_exit_cache.npz</code> и <code>p7_graph.npz</code>, пишет <code>rec_b12_log.txt</code>, <code>rec_b12_peaks.csv</code>).</p></li>
 </ul>
 <h2 id="a9-чего-здесь-нет">Чего здесь нет</h2>
 <ul>
 <li>Выгрузок 2ГИС, объявлений ЦИАН и выгрузок ГИС ЖКХ по одному объекту, а также названий и адресов магазинов, номеров объявлений, координат помещений ЦИАН и цен жилья по зданиям. Вместо них -- производные таблицы и сводки по районам.</li>
 <li>Скриптов сбора объявлений ЦИАН и вспомогательных скриптов для расчета на двух компьютерах.</li>
-<li>PDF годовых отчетов X5 (числа из них -- в <code>data/external/moscow_coef/inputs.csv</code>) и архивов Росстата.</li>
+<li>PDF годовых отчетов X5 и "Магнита" (числа из них -- в <code>data/external/moscow_coef/inputs.csv</code> и <code>data/external/moscow_coef/km/inputs_km.csv</code>), сохраненных страниц retail.ru и "ВкусВилла" и архивов Росстата.</li>
 <li>Контуров зданий OpenStreetMap в рабочем виде (<code>building.ttk.csv</code>) и кэшей расстояний до помещений ЦИАН (см. выше).</li>
 <li>Сохраненных страниц smart-lab.ru с МСФО сетей (smart-lab.ru/q/&lt;тикер&gt;/f/y/MSFO/). Нужные из них строки выписаны в <code>data/financials/smartlab_ifrs_fields.csv</code>, <code>24_rec_b3.py</code> читает эту таблицу, если страниц нет.</li>
 </ul>

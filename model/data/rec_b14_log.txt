@@ -1,0 +1,15 @@
+X5 equilibrium point idx 2800 (Красносельский район), Magnit 5374 (Нижегородский район); Pyaterochka area 550 m2
+Magnit stays (status quo): X5 BR Красносельский район, gain M3 17.34, rent 1.74; with m = 0.6: 16.29, 1.3: 15.08; margin 12 %: 7.42, 8 %: 4.37 mln rub/month
+Magnit enters its equilibrium point: X5 BR Красносельский район, gain M3 17.34, rent 1.74; with m = 0.6: 16.29, 1.3: 15.08; margin 12 %: 7.42, 8 %: 4.37 mln rub/month
+Magnit BR to status quo: idx 5374 (Нижегородский район)
+over all 6153 Magnit entry points: X5 BR in Красносельский район 99.9 %, at the same point 98.1 %
+m = 0.6: X5 best opening gain min 10.84, median 16.29 mln/month, positive in 100.0 % of Magnit entries
+m = 1.3: X5 best opening gain min 9.49, median 15.08 mln/month, positive in 100.0 % of Magnit entries
+margin 12 %: X5 best opening gain min 4.76, positive in 100.0 %
+margin 8 %: X5 best opening gain min 2.53, positive in 100.0 %
+Magnit enters anywhere in Донской (105 points): X5 BR in Красносельский район 100 %, gain M3 17.34-17.34, with m 1.3 min 15.08
+Magnit enters anywhere in Южнопортовый (126 points): X5 BR in Красносельский район 100 %, gain M3 17.34-17.34, with m 1.3 min 15.08
+L X5: best opening gain over all rival choices min 12.00 mln/month, positive in 100.0 %
+L Магнит: best opening gain over all rival choices min 13.16 mln/month, positive in 100.0 %
+H ВкусВилл: best opening gain over all rival choices min 7.30 mln/month, positive in 100.0 %
+H Магнит: best opening gain over all rival choices min 9.54 mln/month, positive in 100.0 %

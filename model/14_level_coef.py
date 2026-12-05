@@ -16,6 +16,7 @@ import pandas as pd
 F_IN = "data/external/moscow_coef/inputs.csv"
 OUT = "model/data/level_coef.csv"
 LOG = "model/data/level_coef_log.txt"
+F_KM = "model/data/level_coef_KM.csv"   # REC3: owner-approved k from KM (model/14d_km_candidate.py), applied at the end
 W2015 = 0.6          # 2017 = exp(0.6 ln y2015 + 0.4 ln y2020)
 VAT = 1.10           # VAT correction (Q9, accepted) — written to level_coef.csv for 11_c0.py
 KAPPA_BASE = 0.3
@@ -82,8 +83,12 @@ add("Дикси", "L", (1 + P["base"]) / 2, 1.0, P["base"],
 add("Перекрёсток", "M", K["base"], K["low"], K["high"], SRC_X5 + " (Perekrestok regression)")
 add("Перекрёсток Select", "M", K["base"], K["low"], K["high"], "same revenue per store as Перекрёсток")
 add("Eurospar Express", "M", K["base"], K["low"], K["high"], "revenue placeholder = Перекрёсток -> same k")
-add("Супер Лента", "M", (1 + K["base"]) / 2, 1.0, K["base"],
-    "ASSUMPTION: Lenta supermarkets concentrated in Moscow/SPb regions -> mid of 1 and Perekrestok k")
+# REC4 (owner 04.12): Super Lenta k from its store footprint, method as Дикси / Магнолия (KM K2, 14c_km_footprint.py,
+# level_coef_KM_k2.csv rows 'Супер Лента': OSM raw / corrected x slopes b {Perekrestok 1.02, Pyaterochka 1.21, 1}
+# and the SPb alternative): 1.29-1.67, point 1.50 (raw / corrected 0.48 with the Perekrestok slope 1.49 / 1.50).
+# Was 1.266 = mid of 1 and the OLD Perekrestok k 1.531, below its own footprint estimate.
+add("Супер Лента", "M", 1.50, 1.29, 1.67,
+    "KM K2 store footprint (OSM Moscow/MO/SPb/LO/rest x Rosstat food turnover pc, level_coef_KM_k2.csv), REC4 owner 04.12")
 # Eurospar (REC2, owner 2026-12-03): revenue per store = RAS of ООО "Спар Миддл Волга" / 135 own stores, a MIXED
 # average: the operator runs the Moscow Eurospars itself (56th Moscow Eurospar opened by it, new-retail.ru 19.08.2021)
 # and ~50 of its stores are in Moscow (retail.ru 16.04.2026, search snippet), the rest mostly in the Volga FD (HQ Нижний
@@ -107,6 +112,28 @@ add("Eurospar", "M", k_es[("b_fit", ("VFD", "2024"), "base")], min(k_es.values()
     "(REC2, 14_level_coef.py)")
 for f, seg in [("Магнолия", "M"), ("ВкусВилл", "H"), ("Азбука вкуса", "H"), ("Азбука daily", "H")]:
     add(f, seg, 1.0, 1.0, 1.0, "chain average is already a Moscow(-region) average -> k = 1")
+# REC3 (owner 04.12, MODEL §7, KM): k from data for the chains where KM changed them -- Перекрёсток + Select 1.42
+# (X5 AR2024 re-fit, 14b), Eurospar 1.38 (footprint with the 2024 Perekrestok slope), ВкусВилл 1.19, Азбука вкуса 1.09
+# (store footprint, 14c); table model/data/level_coef_KM.csv (14d, km_note "CHANGED"). The other k stay (KM: new
+# estimates inside the old intervals). Eurospar Express: revenue now priced by Spar density with the Eurospar k
+# (km_small_formats.csv) -> its k row = Eurospar k (01_stores.py stores rev / k, 11_c0.py multiplies back).
+KMT = pd.read_csv(F_KM).set_index("format")
+R0 = {r["format"]: r for r in rows}
+for f, r in KMT[KMT.km_note.fillna("").str.startswith("CHANGED")].iterrows():
+    say(f"REC3 KM k {f}: {R0[f]['value']} ({R0[f]['low']}-{R0[f]['high']}) -> {r.value} ({r.low}-{r.high})")
+    R0[f].update(value=r.value, low=r.low, high=r.high, source=r.source)
+# REC3.1 (owner 04.12, MODEL §7): kept points get the KM bounds (low/high) -- Пятёрочка and Магнит 1.33-1.90 (K1 X5
+# AR2024: OLS 1.33, WLS b +-1 se up to 1.90, level_coef_KM_k1_log.txt), Дикси 1.19-1.43 (K2 footprint,
+# level_coef_KM_k2.csv), Магнолия 1.00-1.02 (K2 OSM). Супер Лента: REC4 footprint 1.50 (1.29-1.67), set above.
+KM_BOUNDS = {"Пятёрочка": (1.33, 1.90), "Магнит": (1.33, 1.90), "Дикси": (1.19, 1.43), "Магнолия": (1.0, 1.02)}
+for f, (lo, hi) in KM_BOUNDS.items():
+    say(f"REC3.1 KM bounds {f}: {R0[f]['value']} ({R0[f]['low']}-{R0[f]['high']}) -> ({lo}-{hi})")
+    assert lo <= R0[f]["value"] <= hi, f
+    R0[f].update(low=lo, high=hi, source=R0[f]["source"] + "; bounds = KM (REC3.1, owner 04.12)")
+e_ = R0["Eurospar"]
+say(f"REC3 KM k Eurospar Express: {R0['Eurospar Express']['value']} -> Eurospar k {e_['value']} ({e_['low']}-{e_['high']})")
+R0["Eurospar Express"].update(value=e_["value"], low=e_["low"], high=e_["high"],
+                              source="REC3: revenue = Spar density x 0.92 x k x 200 selling m2 (km_small_formats.csv) -> k = Eurospar k")
 rows.append(dict(param="vat", segment="ALL", format="", value=VAT, low=VAT, high=VAT,
                  source="food VAT 10 %: model spending incl. VAT, reports excl. VAT (Q9 accepted)"))
 rows.append(dict(param="kappa", segment="ALL", format="", value=KAPPA_BASE, low=0.1, high=0.3,

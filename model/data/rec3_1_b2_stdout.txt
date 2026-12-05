@@ -1,0 +1,38 @@
+lambda_c BASE {'H': 0.247, 'L': 0.342, 'M': 0.527, 'ALL': 0.358} | HIGH {'H': 0.252, 'L': 0.384, 'M': 0.581, 'ALL': 0.388}
+
+######## BASE ########
+closures DIAG (13 s): exit pays (rivals passive) 256 / 536, with reply 250; by owner: X5 87/140, ВкусВилл 68/138, Лента 4/9, Магнит 61/142, Магнолия 21/78, Сладкая жизнь 15/29
+    X5 by chain: Перекрёсток 19/38, Пятёрочка 68/102
+closures DIAG_m12 (12 s): exit pays (rivals passive) 371 / 536, with reply 362; by owner: X5 114/140, ВкусВилл 96/138, Лента 7/9, Магнит 100/142, Магнолия 37/78, Сладкая жизнь 17/29
+    X5 by chain: Перекрёсток 30/38, Пятёрочка 84/102
+closures DIAG_m08 (12 s): exit pays (rivals passive) 429 / 536, with reply 426; by owner: X5 128/140, ВкусВилл 109/138, Лента 8/9, Магнит 119/142, Магнолия 43/78, Сладкая жизнь 22/29
+    X5 by chain: Перекрёсток 35/38, Пятёрочка 93/102
+
+######## HIGH ########
+closures DIAG (11 s): exit pays (rivals passive) 243 / 536, with reply 235; by owner: X5 81/140, ВкусВилл 68/138, Лента 3/9, Магнит 58/142, Магнолия 20/78, Сладкая жизнь 13/29
+    X5 by chain: Перекрёсток 16/38, Пятёрочка 65/102
+closures DIAG_m12 (14 s): exit pays (rivals passive) 362 / 536, with reply 353; by owner: X5 112/140, ВкусВилл 95/138, Лента 5/9, Магнит 98/142, Магнолия 35/78, Сладкая жизнь 17/29
+    X5 by chain: Перекрёсток 29/38, Пятёрочка 83/102
+closures DIAG_m08 (12 s): exit pays (rivals passive) 424 / 536, with reply 421; by owner: X5 125/140, ВкусВилл 109/138, Лента 8/9, Магнит 118/142, Магнолия 42/78, Сладкая жизнь 22/29
+    X5 by chain: Перекрёсток 34/38, Пятёрочка 91/102
+
+=== L DIAG HIGH k with exit (195 s): pure equilibria 1; best reply is a closure for 0 / 0 of rival choices; X5 reply to Магнит status quo: open Красносельский район (+19.66) ===
+     X5: open Красносельский район; Магнит: open Нижегородский район | M₽/mo X5 -0.29, Магнит -3.60
+
+=== L DIAG_m12 HIGH k with exit (197 s): pure equilibria 0; best reply is a closure for 0 / 0 of rival choices; X5 reply to Магнит status quo: open Красносельский район (+8.53) ===
+
+=== L DIAG_m08 HIGH k with exit (200 s): pure equilibria 0; best reply is a closure for 118 / 0 of rival choices; X5 reply to Магнит status quo: open Красносельский район (+5.11) ===
+
+=== M DIAG HIGH k with exit: 300 starts in 51 s -> 4 equilibria, 0 runs without convergence ===
+     [223] Магнолия: open Пресненский район; X5: open район Дорогомилово; Сладкая жизнь: open Таганский район; Лента: open район Дорогомилово | M₽/mo Магнолия -9.63; X5 -0.03; Сладкая жизнь -10.66; Лента +6.98
+     [54] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -10.33; X5 +5.07; Сладкая жизнь -13.33; Лента +4.96
+     [21] Магнолия: open Пресненский район; X5: open Таганский район; Сладкая жизнь: open район Дорогомилово; Лента: open район Дорогомилово | M₽/mo Магнолия -10.33; X5 +5.07; Сладкая жизнь -13.74; Лента +5.37
+     [2] Магнолия: open Пресненский район; X5: open район Дорогомилово; Сладкая жизнь: open Таганский район; Лента: open район Дорогомилово | M₽/mo Магнолия -19.15; X5 +10.01; Сладкая жизнь -10.66; Лента +6.46
+
+=== M DIAG_m12 HIGH k with exit: 300 starts in 44 s -> 1 equilibria, 0 runs without convergence ===
+     [300] Магнолия: open Пресненский район; X5: close Перекрёсток (Пресненский район); Сладкая жизнь: open Таганский район; Лента: close Супер Лента (Пресненский район) | M₽/mo Магнолия +9.11; X5 +6.15; Сладкая жизнь -5.88; Лента +1.75
+
+=== M DIAG_m08 HIGH k with exit: 300 starts in 40 s -> 1 equilibria, 0 runs without convergence ===
+     [300] Магнолия: open Пресненский район; X5: close Перекрёсток (Пресненский район); Сладкая жизнь: close Eurospar / Spar (Пресненский район); Лента: close Супер Лента (Пресненский район) | M₽/mo Магнолия +8.66; X5 +8.42; Сладкая жизнь -3.52; Лента +7.00
+
+written: rec_b2_preempt.csv, rec_b2_eq.csv

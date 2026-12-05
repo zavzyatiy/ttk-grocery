@@ -23,15 +23,15 @@ range m (cash opex, both scalings, all formats): 0.31 - 1.29; L formats (Пят�
 
 p7_dyn_implied.csv (m* from dynamics) head:
 seg model ann_key start      who  real   m_star    n_at_m0  n_at_mmax
-  H    C0    base empty ВкусВилл   139 2.093864 347.369333  75.862000
-  H    C0    base empty   Магнит    63 0.387469  76.860667   7.222667
-  H    C0    base empty    total   202 1.387669 424.230000  83.084667
-  H    C0    base  real ВкусВилл   139 3.504601 353.162000 119.112667
-  H    C0    base  real   Магнит    63 0.235490  86.502667  33.698000
-  H    C0    base  real    total   202 2.381637 439.664667 152.810667
-  H  DIAG    base empty ВкусВилл   139 0.905694 217.280000  43.404667
-  H  DIAG    base empty   Магнит    63      NaN  56.074667   5.492000
-  H  DIAG    base empty    total   202 0.429603 273.354667  48.896667
-  H  DIAG    base  real ВкусВилл   139 1.737950 253.132000  91.439333
-  H  DIAG    base  real   Магнит    63      NaN  54.798000  14.365333
-  H  DIAG    base  real    total   202 0.994339 307.930000 105.804667
+  H    C0    base empty ВкусВилл   139 1.700205 269.214667  65.196000
+  H    C0    base empty   Магнит    63 0.147228  79.267333   4.511333
+  H    C0    base empty    total   202 0.949161 348.482000  69.707333
+  H    C0    base  real ВкусВилл   139 2.694149 309.930000 104.470667
+  H    C0    base  real   Магнит    63 0.137934  64.228000  14.006000
+  H    C0    base  real    total   202 1.590777 374.158000 118.476667
+  H  DIAG    base empty ВкусВилл   139 0.559953 186.159333  31.836667
+  H  DIAG    base empty   Магнит    63      NaN  35.664000   5.194000
+  H  DIAG    base empty    total   202 0.124908 221.823333  37.030667
+  H  DIAG    base  real ВкусВилл   139 1.133770 204.599333  84.299333
+  H  DIAG    base  real   Магнит    63      NaN  48.704000   5.333000
+  H  DIAG    base  real    total   202 0.488302 253.303333  89.632333

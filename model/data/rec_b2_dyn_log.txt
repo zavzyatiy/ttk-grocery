@@ -147,3 +147,344 @@ M HIGH k, window-mean stores by m: m=0: Магнолия 317, X5 4, Сладка
   m* M Лента: base 0.19 -> HIGH k 0.66 (real 9)
   m* M total: base 1.79 -> HIGH k 2.65 (real 154)
 written: rec_b2_dyn_runs_L.csv, rec_b2_dyn_runs_M.csv, rec_b2_dyn_implied.csv
+
+##### run 2026-12-04 15:35 #####
+WACC real 6.12 %, capex 202k/m2 -> annuity Пятёрочка 0.63 M/mo (p7_dyn_log: 6.1 %, 202k, 0.63); lambda BASE 0.342/0.708, HIGH 0.497/0.912 (L/M)
+FP_STAMP: model/data/rec_b2_dyn_runs_L.csv stamped d018770dfc2be42a
+FP_STAMP: model/data/rec_b2_dyn_runs_M.csv stamped 1caed88e6920fb20
+
+##### run 2026-12-04 18:57 #####
+WACC real 6.12 %, capex 202k/m2 -> annuity Пятёрочка 0.63 M/mo (p7_dyn_log: 6.1 %, 202k, 0.63); lambda BASE 0.342/0.527, HIGH 0.497/0.579 (L/M)
+REC3: model/data/rec_b2_dyn_runs_M.csv was computed on other inputs -> moved to model/data/rec_b2_dyn_runs_M_stale_20261204_185753.csv, segment M reruns
+CHECK base k L m=0.5 seed 0: total_mean 185.190 vs p7_dyn_runs 185.190, moves 4000 vs 4000 -> IDENTICAL
+grid HIGH: 72 runs left, 10 workers
+  19:03 [1/72, 5 min] H m=4 seed 0: 121.0 stores, 5.3 min
+  19:03 [2/72, 6 min] H m=6 seed 2: 93.5 stores, 6.0 min
+  19:04 [3/72, 6 min] H m=6 seed 1: 93.7 stores, 6.4 min
+  19:05 [4/72, 7 min] H m=6 seed 0: 94.8 stores, 7.4 min
+  19:07 [5/72, 9 min] M m=4 seed 1: 95.0 stores, 9.2 min
+  19:07 [6/72, 9 min] M m=4 seed 0: 87.2 stores, 9.4 min
+  19:08 [7/72, 11 min] M m=4 seed 2: 78.7 stores, 10.5 min
+  19:08 [8/72, 11 min] H m=4 seed 1: 119.0 stores, 5.3 min
+  19:09 [9/72, 11 min] H m=4 seed 2: 117.0 stores, 5.4 min
+  19:11 [10/72, 13 min] M m=6 seed 1: 69.4 stores, 13.2 min
+  19:11 [11/72, 13 min] M m=6 seed 0: 68.8 stores, 13.4 min
+  19:11 [12/72, 13 min] M m=6 seed 2: 67.3 stores, 13.4 min
+  19:11 [13/72, 14 min] H m=3 seed 0: 134.9 stores, 4.5 min
+  19:12 [14/72, 14 min] M m=3 seed 1: 101.4 stores, 6.8 min
+  19:12 [15/72, 15 min] M m=3 seed 0: 108.6 stores, 8.1 min
+  19:12 [16/72, 15 min] H m=3 seed 1: 134.9 stores, 4.4 min
+  19:12 [17/72, 15 min] H m=3 seed 2: 136.9 stores, 4.4 min
+  19:14 [18/72, 17 min] M m=3 seed 2: 110.1 stores, 7.6 min
+  19:15 [19/72, 17 min] H m=2.5 seed 0: 152.8 stores, 3.8 min
+  19:15 [20/72, 18 min] H m=2.5 seed 1: 152.8 stores, 3.8 min
+  19:15 [21/72, 18 min] H m=2.5 seed 2: 152.8 stores, 3.8 min
+  19:15 [22/72, 18 min] M m=2.5 seed 0: 120.7 stores, 6.6 min
+  19:17 [23/72, 20 min] M m=2.5 seed 2: 117.8 stores, 6.3 min
+  19:17 [24/72, 20 min] M m=2.5 seed 1: 117.7 stores, 6.7 min
+  19:18 [25/72, 21 min] H m=2 seed 0: 156.8 stores, 3.7 min
+  19:18 [26/72, 21 min] M m=2 seed 0: 128.1 stores, 6.1 min
+  19:18 [27/72, 21 min] M m=2 seed 2: 130.1 stores, 5.7 min
+  19:18 [28/72, 21 min] H m=2 seed 1: 157.2 stores, 3.5 min
+  19:18 [29/72, 21 min] M m=2 seed 1: 131.5 stores, 6.0 min
+  19:19 [30/72, 21 min] H m=2 seed 2: 156.8 stores, 3.7 min
+  19:21 [31/72, 24 min] H m=1.5 seed 0: 157.2 stores, 3.7 min
+  19:22 [32/72, 24 min] H m=1.5 seed 1: 157.2 stores, 3.8 min
+  19:22 [33/72, 24 min] M m=1.5 seed 1: 142.8 stores, 6.4 min
+  19:22 [34/72, 24 min] M m=1.5 seed 0: 142.8 stores, 6.4 min
+  19:22 [35/72, 25 min] H m=1.5 seed 2: 167.4 stores, 4.0 min
+  19:23 [36/72, 25 min] H m=1.25 seed 0: 171.4 stores, 3.9 min
+  19:24 [37/72, 27 min] M m=1.25 seed 1: 153.8 stores, 5.9 min
+  19:25 [38/72, 27 min] M m=1.25 seed 0: 157.0 stores, 6.4 min
+  19:25 [39/72, 27 min] M m=1.25 seed 2: 158.8 stores, 6.2 min
+  19:25 [40/72, 27 min] M m=1.5 seed 2: 144.3 stores, 7.6 min
+  19:25 [41/72, 28 min] H m=1.25 seed 1: 173.4 stores, 4.1 min
+  19:26 [42/72, 29 min] H m=1.25 seed 2: 165.1 stores, 4.5 min
+  19:27 [43/72, 29 min] H m=1 seed 0: 177.4 stores, 3.9 min
+  19:27 [44/72, 30 min] M m=1 seed 0: 170.0 stores, 5.3 min
+  19:28 [45/72, 30 min] M m=1 seed 1: 168.5 stores, 5.7 min
+  19:28 [46/72, 30 min] H m=1 seed 1: 182.8 stores, 3.6 min
+  19:28 [47/72, 31 min] M m=1 seed 2: 167.4 stores, 5.8 min
+  19:28 [48/72, 31 min] H m=1 seed 2: 176.9 stores, 3.5 min
+  19:28 [49/72, 31 min] H m=0.75 seed 0: 196.3 stores, 2.1 min
+  19:29 [50/72, 31 min] M m=0.75 seed 0: 192.8 stores, 4.3 min
+  19:29 [51/72, 32 min] H m=0.75 seed 1: 195.2 stores, 2.5 min
+  19:29 [52/72, 32 min] M m=0.75 seed 1: 190.3 stores, 4.5 min
+  19:30 [53/72, 32 min] H m=0.75 seed 2: 193.0 stores, 2.5 min
+  19:30 [54/72, 32 min] M m=0.75 seed 2: 190.4 stores, 4.6 min
+  19:30 [55/72, 33 min] H m=0.5 seed 0: 215.1 stores, 2.2 min
+  19:31 [56/72, 33 min] H m=0.5 seed 1: 215.1 stores, 2.2 min
+  19:31 [57/72, 34 min] M m=0.5 seed 1: 208.4 stores, 3.5 min
+  19:31 [58/72, 34 min] H m=0.5 seed 2: 211.7 stores, 2.3 min
+  19:31 [59/72, 34 min] M m=0.5 seed 0: 211.0 stores, 3.8 min
+  19:32 [60/72, 35 min] M m=0.25 seed 0: 242.0 stores, 3.0 min
+  19:32 [61/72, 35 min] H m=0.25 seed 0: 234.8 stores, 2.3 min
+  19:32 [62/72, 35 min] M m=0.5 seed 2: 206.0 stores, 4.2 min
+  19:32 [63/72, 35 min] M m=0.25 seed 1: 237.0 stores, 3.1 min
+  19:32 [64/72, 35 min] H m=0.25 seed 1: 237.1 stores, 2.2 min
+  19:33 [65/72, 35 min] M m=0.25 seed 2: 236.4 stores, 3.1 min
+  19:33 [66/72, 35 min] H m=0.25 seed 2: 232.8 stores, 2.2 min
+  19:34 [67/72, 36 min] M m=0 seed 2: 273.2 stores, 2.5 min
+  19:34 [68/72, 36 min] H m=0 seed 1: 259.1 stores, 1.8 min
+  19:34 [69/72, 37 min] H m=0 seed 2: 257.1 stores, 1.8 min
+  19:34 [70/72, 37 min] H m=0 seed 0: 259.1 stores, 1.9 min
+  19:34 [71/72, 37 min] M m=0 seed 1: 273.2 stores, 2.9 min
+  19:34 [72/72, 37 min] M m=0 seed 0: 269.2 stores, 2.9 min
+
+H HIGH k, window-mean stores by m: m=0: ВкусВилл 209, Магнит 49 | m=0.25: ВкусВилл 193, Магнит 42 | m=0.5: ВкусВилл 176, Магнит 38 | m=0.75: ВкусВилл 157, Магнит 37 | m=1: ВкусВилл 146, Магнит 33 | m=1.25: ВкусВилл 133, Магнит 37 | m=1.5: ВкусВилл 127, Магнит 34 | m=2: ВкусВилл 122, Магнит 34 | m=2.5: ВкусВилл 119, Магнит 34 | m=3: ВкусВилл 109, Магнит 26 | m=4: ВкусВилл 98, Магнит 21 | m=6: ВкусВилл 86, Магнит 8  [real: ВкусВилл 139, Магнит 63]
+  m* H ВкусВилл: base 1.74 -> HIGH k 1.14 (real 139)
+  m* H Магнит: base nan -> HIGH k nan (real 63)
+  m* H total: base 0.99 -> HIGH k 0.65 (real 202)
+
+L HIGH k, window-mean stores by m: m=0: X5 161, Магнит 162 | m=0.25: X5 132, Магнит 132 | m=0.5: X5 120, Магнит 122 | m=0.75: X5 104, Магнит 111 | m=1: X5 95, Магнит 99 | m=1.25: X5 90, Магнит 93 | m=1.5: X5 83, Магнит 84 | m=2: X5 68, Магнит 72 | m=2.5: X5 60, Магнит 68 | m=3: X5 54, Магнит 66 | m=4: X5 38, Магнит 45 | m=6: X5 33, Магнит 34  [real: X5 103, Магнит 79]
+  m* L X5: base 0.17 -> HIGH k 0.76 (real 103)
+  m* L Магнит: base 0.78 -> HIGH k 1.68 (real 79)
+  m* L total: base 0.52 -> HIGH k 1.27 (real 182)
+
+M HIGH k, window-mean stores by m: m=0: Магнолия 221, X5 7, Сладкая жизнь 34, Лента 10 | m=0.25: Магнолия 193, X5 6, Сладкая жизнь 33, Лента 6 | m=0.5: Магнолия 170, X5 4, Сладкая жизнь 29, Лента 5 | m=0.75: Магнолия 148, X5 5, Сладкая жизнь 32, Лента 6 | m=1: Магнолия 132, X5 4, Сладкая жизнь 28, Лента 5 | m=1.25: Магнолия 127, X5 4, Сладкая жизнь 21, Лента 5 | m=1.5: Магнолия 116, X5 4, Сладкая жизнь 20, Лента 3 | m=2: Магнолия 107, X5 4, Сладкая жизнь 16, Лента 3 | m=2.5: Магнолия 96, X5 5, Сладкая жизнь 15, Лента 2 | m=3: Магнолия 86, X5 5, Сладкая жизнь 15, Лента 1 | m=4: Магнолия 69, X5 3, Сладкая жизнь 14, Лента 1 | m=6: Магнолия 54, X5 4, Сладкая жизнь 10, Лента 0  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  m* M Магнолия: base 5.05 -> HIGH k 3.45 (real 78)
+  m* M X5: base nan -> HIGH k nan (real 38)
+  m* M Сладкая жизнь: base 1.37 -> HIGH k 0.95 (real 29)
+  m* M Лента: base 0.19 -> HIGH k 0.04 (real 9)
+  m* M total: base 1.79 -> HIGH k 1.30 (real 154)
+written: rec_b2_dyn_runs_L.csv, rec_b2_dyn_runs_M.csv, rec_b2_dyn_implied.csv
+
+##### run 2026-12-04 20:44 #####
+WACC real 6.12 %, capex 202k/m2 -> annuity Пятёрочка 0.63 M/mo (p7_dyn_log: 6.1 %, 202k, 0.63); lambda BASE 0.342/0.527, HIGH 0.497/0.579 (L/M)
+CHECK base k L m=0.5 seed 0: total_mean 185.190 vs p7_dyn_runs 185.190, moves 4000 vs 4000 -> IDENTICAL
+grid HIGH: 0 runs left, 10 workers
+
+H HIGH k, window-mean stores by m: m=0: ВкусВилл 209, Магнит 49 | m=0.25: ВкусВилл 193, Магнит 42 | m=0.5: ВкусВилл 176, Магнит 38 | m=0.75: ВкусВилл 157, Магнит 37 | m=1: ВкусВилл 146, Магнит 33 | m=1.25: ВкусВилл 133, Магнит 37 | m=1.5: ВкусВилл 127, Магнит 34 | m=2: ВкусВилл 122, Магнит 34 | m=2.5: ВкусВилл 119, Магнит 34 | m=3: ВкусВилл 109, Магнит 26 | m=4: ВкусВилл 98, Магнит 21 | m=6: ВкусВилл 86, Магнит 8  [real: ВкусВилл 139, Магнит 63]
+  m* H ВкусВилл: base 1.13 -> HIGH k 1.14 (real 139)
+  m* H Магнит: base nan -> HIGH k nan (real 63)
+  m* H total: base 0.61 -> HIGH k 0.65 (real 202)
+
+L HIGH k, window-mean stores by m: m=0: X5 161, Магнит 162 | m=0.25: X5 132, Магнит 132 | m=0.5: X5 120, Магнит 122 | m=0.75: X5 104, Магнит 111 | m=1: X5 95, Магнит 99 | m=1.25: X5 90, Магнит 93 | m=1.5: X5 83, Магнит 84 | m=2: X5 68, Магнит 72 | m=2.5: X5 60, Магнит 68 | m=3: X5 54, Магнит 66 | m=4: X5 38, Магнит 45 | m=6: X5 33, Магнит 34  [real: X5 103, Магнит 79]
+  m* L X5: base 0.17 -> HIGH k 0.76 (real 103)
+  m* L Магнит: base 0.78 -> HIGH k 1.68 (real 79)
+  m* L total: base 0.52 -> HIGH k 1.27 (real 182)
+
+M HIGH k, window-mean stores by m: m=0: Магнолия 221, X5 7, Сладкая жизнь 34, Лента 10 | m=0.25: Магнолия 193, X5 6, Сладкая жизнь 33, Лента 6 | m=0.5: Магнолия 170, X5 4, Сладкая жизнь 29, Лента 5 | m=0.75: Магнолия 148, X5 5, Сладкая жизнь 32, Лента 6 | m=1: Магнолия 132, X5 4, Сладкая жизнь 28, Лента 5 | m=1.25: Магнолия 127, X5 4, Сладкая жизнь 21, Лента 5 | m=1.5: Магнолия 116, X5 4, Сладкая жизнь 20, Лента 3 | m=2: Магнолия 107, X5 4, Сладкая жизнь 16, Лента 3 | m=2.5: Магнолия 96, X5 5, Сладкая жизнь 15, Лента 2 | m=3: Магнолия 86, X5 5, Сладкая жизнь 15, Лента 1 | m=4: Магнолия 69, X5 3, Сладкая жизнь 14, Лента 1 | m=6: Магнолия 54, X5 4, Сладкая жизнь 10, Лента 0  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  m* M Магнолия: base 3.29 -> HIGH k 3.45 (real 78)
+  m* M X5: base nan -> HIGH k nan (real 38)
+  m* M Сладкая жизнь: base 0.60 -> HIGH k 0.95 (real 29)
+  m* M Лента: base nan -> HIGH k 0.04 (real 9)
+  m* M total: base 1.06 -> HIGH k 1.30 (real 154)
+written: rec_b2_dyn_runs_L.csv, rec_b2_dyn_runs_M.csv, rec_b2_dyn_implied.csv
+
+##### run 2026-12-04 21:44 #####
+WACC real 6.12 %, capex 202k/m2 -> annuity Пятёрочка 0.63 M/mo (p7_dyn_log: 6.1 %, 202k, 0.63); lambda BASE 0.342/0.527, HIGH 0.384/0.581 (L/M)
+REC3: model/data/rec_b2_dyn_runs_L.csv was computed on other inputs -> moved to model/data/rec_b2_dyn_runs_L_stale_20261204_214428.csv, segment L reruns
+REC3: model/data/rec_b2_dyn_runs_M.csv was computed on other inputs -> moved to model/data/rec_b2_dyn_runs_M_stale_20261204_214428.csv, segment M reruns
+CHECK base k L m=0.5 seed 0: total_mean 185.190 vs p7_dyn_runs 185.190, moves 4000 vs 4000 -> IDENTICAL
+grid HIGH: 72 runs left, 10 workers
+  21:52 [1/72, 6 min] M m=4 seed 0: 87.2 stores, 5.9 min
+  21:54 [2/72, 7 min] L m=4 seed 1: 76.8 stores, 7.4 min
+  21:54 [3/72, 8 min] M m=6 seed 1: 66.5 stores, 7.9 min
+  21:54 [4/72, 8 min] L m=4 seed 2: 71.4 stores, 8.2 min
+  21:55 [5/72, 8 min] L m=4 seed 0: 66.7 stores, 8.4 min
+  21:55 [6/72, 8 min] M m=6 seed 2: 65.8 stores, 8.4 min
+  21:55 [7/72, 9 min] M m=6 seed 0: 67.0 stores, 8.8 min
+  21:56 [8/72, 10 min] L m=6 seed 1: 54.7 stores, 10.1 min
+  21:57 [9/72, 11 min] L m=6 seed 2: 55.1 stores, 10.5 min
+  21:57 [10/72, 11 min] L m=6 seed 0: 51.0 stores, 11.0 min
+  21:58 [11/72, 12 min] M m=4 seed 1: 94.7 stores, 5.6 min
+  21:59 [12/72, 13 min] M m=4 seed 2: 89.6 stores, 5.8 min
+  21:59 [13/72, 13 min] M m=3 seed 1: 102.4 stores, 4.5 min
+  22:00 [14/72, 14 min] M m=3 seed 0: 108.6 stores, 5.3 min
+  22:00 [15/72, 14 min] L m=3 seed 0: 78.3 stores, 6.4 min
+  22:01 [16/72, 15 min] L m=3 seed 1: 78.3 stores, 6.4 min
+  22:01 [17/72, 15 min] L m=3 seed 2: 80.3 stores, 6.4 min
+  22:01 [18/72, 15 min] M m=3 seed 2: 109.0 stores, 4.7 min
+  22:03 [19/72, 17 min] M m=2.5 seed 0: 120.8 stores, 3.9 min
+  22:04 [20/72, 17 min] M m=2.5 seed 1: 119.7 stores, 4.2 min
+  22:04 [21/72, 18 min] M m=2.5 seed 2: 119.8 stores, 3.9 min
+  22:05 [22/72, 19 min] M m=2 seed 0: 132.0 stores, 3.7 min
+  22:05 [23/72, 19 min] L m=2.5 seed 0: 100.1 stores, 8.5 min
+  22:06 [24/72, 20 min] L m=2.5 seed 1: 102.0 stores, 8.5 min
+  22:06 [25/72, 20 min] L m=2 seed 0: 114.0 stores, 5.8 min
+  22:06 [26/72, 20 min] L m=2 seed 2: 120.0 stores, 5.4 min
+  22:06 [27/72, 20 min] L m=2.5 seed 2: 104.0 stores, 8.7 min
+  22:07 [28/72, 21 min] M m=2 seed 1: 132.0 stores, 3.7 min
+  22:07 [29/72, 21 min] M m=2 seed 2: 130.0 stores, 3.6 min
+  22:09 [30/72, 23 min] L m=2 seed 1: 113.8 stores, 8.1 min
+  22:10 [31/72, 23 min] L m=1.5 seed 0: 136.9 stores, 5.7 min
+  22:10 [32/72, 23 min] L m=1.5 seed 1: 130.0 stores, 4.9 min
+  22:10 [33/72, 24 min] L m=1.5 seed 2: 134.2 stores, 4.5 min
+  22:10 [34/72, 24 min] M m=1.5 seed 0: 141.2 stores, 4.1 min
+  22:10 [35/72, 24 min] M m=1.5 seed 2: 144.8 stores, 3.5 min
+  22:10 [36/72, 24 min] M m=1.5 seed 1: 142.2 stores, 4.2 min
+  22:11 [37/72, 24 min] L m=1.25 seed 0: 139.7 stores, 4.2 min
+  22:11 [38/72, 25 min] L m=1.25 seed 1: 140.3 stores, 4.2 min
+  22:11 [39/72, 25 min] L m=1.25 seed 2: 139.7 stores, 4.2 min
+  22:12 [40/72, 26 min] M m=1.25 seed 0: 158.0 stores, 3.4 min
+  22:13 [41/72, 27 min] M m=1.25 seed 1: 154.8 stores, 3.3 min
+  22:13 [42/72, 27 min] M m=1.25 seed 2: 155.3 stores, 3.4 min
+  22:14 [43/72, 28 min] M m=1 seed 0: 166.4 stores, 3.4 min
+  22:14 [44/72, 28 min] M m=1 seed 2: 168.8 stores, 3.0 min
+  22:14 [45/72, 28 min] M m=1 seed 1: 166.8 stores, 3.4 min
+  22:15 [46/72, 29 min] L m=1 seed 2: 153.2 stores, 5.0 min
+  22:15 [47/72, 29 min] L m=1 seed 1: 152.4 stores, 5.5 min
+  22:15 [48/72, 29 min] L m=0.75 seed 0: 178.9 stores, 4.0 min
+  22:16 [49/72, 30 min] M m=0.75 seed 0: 194.5 stores, 2.9 min
+  22:16 [50/72, 30 min] L m=0.75 seed 1: 178.8 stores, 4.0 min
+  22:17 [51/72, 31 min] L m=0.75 seed 2: 178.8 stores, 3.9 min
+  22:17 [52/72, 31 min] M m=0.75 seed 1: 189.0 stores, 3.1 min
+  22:17 [53/72, 31 min] L m=0.5 seed 0: 195.7 stores, 2.9 min
+  22:17 [54/72, 31 min] M m=0.75 seed 2: 191.1 stores, 3.0 min
+  22:17 [55/72, 31 min] L m=1 seed 0: 148.7 stores, 7.6 min
+  22:18 [56/72, 32 min] L m=0.5 seed 1: 193.7 stores, 2.9 min
+  22:18 [57/72, 32 min] M m=0.5 seed 0: 209.8 stores, 2.6 min
+  22:18 [58/72, 32 min] L m=0.5 seed 2: 193.7 stores, 3.2 min
+  22:19 [59/72, 32 min] M m=0.5 seed 1: 203.7 stores, 2.8 min
+  22:19 [60/72, 33 min] M m=0.5 seed 2: 213.2 stores, 2.7 min
+  22:19 [61/72, 33 min] M m=0.25 seed 0: 243.0 stores, 2.1 min
+  22:20 [62/72, 33 min] M m=0.25 seed 1: 237.1 stores, 2.2 min
+  22:20 [63/72, 33 min] L m=0.25 seed 0: 224.0 stores, 2.8 min
+  22:20 [64/72, 34 min] L m=0.25 seed 2: 223.9 stores, 2.8 min
+  22:20 [65/72, 34 min] L m=0.25 seed 1: 222.0 stores, 2.9 min
+  22:20 [66/72, 34 min] M m=0.25 seed 2: 240.1 stores, 2.2 min
+  22:20 [67/72, 34 min] L m=0 seed 0: 252.4 stores, 2.3 min
+  22:21 [68/72, 34 min] L m=0 seed 1: 252.4 stores, 2.2 min
+  22:21 [69/72, 35 min] L m=0 seed 2: 252.4 stores, 2.1 min
+  22:21 [70/72, 35 min] M m=0 seed 1: 273.0 stores, 1.8 min
+  22:21 [71/72, 35 min] M m=0 seed 0: 272.2 stores, 1.9 min
+  22:21 [72/72, 35 min] M m=0 seed 2: 270.8 stores, 1.5 min
+
+H HIGH k, window-mean stores by m: m=0: ВкусВилл 209, Магнит 49 | m=0.25: ВкусВилл 193, Магнит 42 | m=0.5: ВкусВилл 176, Магнит 38 | m=0.75: ВкусВилл 157, Магнит 37 | m=1: ВкусВилл 146, Магнит 33 | m=1.25: ВкусВилл 133, Магнит 37 | m=1.5: ВкусВилл 127, Магнит 34 | m=2: ВкусВилл 122, Магнит 34 | m=2.5: ВкусВилл 119, Магнит 34 | m=3: ВкусВилл 109, Магнит 26 | m=4: ВкусВилл 98, Магнит 21 | m=6: ВкусВилл 86, Магнит 8  [real: ВкусВилл 139, Магнит 63]
+  m* H ВкусВилл: base 1.13 -> HIGH k 1.14 (real 139)
+  m* H Магнит: base nan -> HIGH k nan (real 63)
+  m* H total: base 0.61 -> HIGH k 0.65 (real 202)
+
+L HIGH k, window-mean stores by m: m=0: X5 126, Магнит 126 | m=0.25: X5 108, Магнит 116 | m=0.5: X5 93, Магнит 102 | m=0.75: X5 85, Магнит 94 | m=1: X5 71, Магнит 80 | m=1.25: X5 68, Магнит 72 | m=1.5: X5 65, Магнит 69 | m=2: X5 52, Магнит 64 | m=2.5: X5 46, Магнит 56 | m=3: X5 40, Магнит 39 | m=4: X5 35, Магнит 37 | m=6: X5 26, Магнит 28  [real: X5 103, Магнит 79]
+  m* L X5: base 0.17 -> HIGH k 0.32 (real 103)
+  m* L Магнит: base 0.78 -> HIGH k 1.03 (real 79)
+  m* L total: base 0.52 -> HIGH k 0.70 (real 182)
+
+M HIGH k, window-mean stores by m: m=0: Магнолия 220, X5 7, Сладкая жизнь 35, Лента 9 | m=0.25: Магнолия 194, X5 5, Сладкая жизнь 37, Лента 5 | m=0.5: Магнолия 172, X5 5, Сладкая жизнь 28, Лента 4 | m=0.75: Магнолия 149, X5 5, Сладкая жизнь 32, Лента 5 | m=1: Магнолия 132, X5 4, Сладкая жизнь 27, Лента 4 | m=1.25: Магнолия 126, X5 4, Сладкая жизнь 22, Лента 5 | m=1.5: Магнолия 115, X5 4, Сладкая жизнь 19, Лента 4 | m=2: Магнолия 109, X5 4, Сладкая жизнь 15, Лента 3 | m=2.5: Магнолия 97, X5 5, Сладкая жизнь 15, Лента 3 | m=3: Магнолия 86, X5 5, Сладкая жизнь 15, Лента 0 | m=4: Магнолия 73, X5 3, Сладкая жизнь 14, Лента 1 | m=6: Магнолия 52, X5 4, Сладкая жизнь 10, Лента 0  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  m* M Магнолия: base 3.29 -> HIGH k 3.57 (real 78)
+  m* M X5: base nan -> HIGH k nan (real 38)
+  m* M Сладкая жизнь: base 0.60 -> HIGH k 0.48 (real 29)
+  m* M Лента: base nan -> HIGH k 0.01 (real 9)
+  m* M total: base 1.06 -> HIGH k 1.29 (real 154)
+written: rec_b2_dyn_runs_L.csv, rec_b2_dyn_runs_M.csv, rec_b2_dyn_implied.csv
+
+##### run 2026-12-05 02:05 #####
+WACC real 6.12 %, capex 202k/m2 -> annuity Пятёрочка 0.63 M/mo (p7_dyn_log: 6.1 %, 202k, 0.63); lambda BASE 0.342/0.533, HIGH 0.384/0.585 (L/M)
+REC3: model/data/rec_b2_dyn_runs_M.csv was computed on other inputs -> moved to model/data/rec_b2_dyn_runs_M_stale_20261205_020534.csv, segment M reruns
+REC3: model/data/rec_b2_dyn_runs_H.csv was computed on other inputs -> moved to model/data/rec_b2_dyn_runs_H_stale_20261205_020534.csv, segment H reruns
+CHECK base k L m=0.5 seed 0: total_mean 185.190 vs p7_dyn_runs 185.190, moves 4000 vs 4000 -> IDENTICAL
+grid HIGH: 72 runs left, 10 workers
+  02:10 [1/72, 5 min] H m=4 seed 0: 117.1 stores, 4.5 min
+  02:11 [2/72, 6 min] H m=6 seed 1: 91.6 stores, 5.6 min
+  02:11 [3/72, 6 min] H m=6 seed 2: 92.6 stores, 5.7 min
+  02:11 [4/72, 6 min] H m=6 seed 0: 91.0 stores, 5.8 min
+  02:14 [5/72, 9 min] H m=4 seed 1: 109.3 stores, 4.4 min
+  02:14 [6/72, 9 min] M m=4 seed 2: 82.6 stores, 9.0 min
+  02:14 [7/72, 9 min] M m=4 seed 1: 82.2 stores, 9.1 min
+  02:15 [8/72, 10 min] M m=4 seed 0: 73.4 stores, 10.2 min
+  02:16 [9/72, 11 min] H m=4 seed 2: 103.7 stores, 4.9 min
+  02:16 [10/72, 11 min] M m=6 seed 1: 75.8 stores, 11.2 min
+  02:16 [11/72, 11 min] M m=6 seed 0: 74.7 stores, 11.2 min
+  02:17 [12/72, 11 min] M m=6 seed 2: 74.0 stores, 11.4 min
+  02:17 [13/72, 12 min] M m=3 seed 0: 106.6 stores, 6.2 min
+  02:17 [14/72, 12 min] M m=3 seed 1: 107.2 stores, 6.5 min
+  02:18 [15/72, 13 min] H m=3 seed 1: 119.5 stores, 3.5 min
+  02:18 [16/72, 13 min] H m=3 seed 0: 119.4 stores, 3.6 min
+  02:19 [17/72, 14 min] H m=3 seed 2: 118.1 stores, 3.6 min
+  02:20 [18/72, 15 min] H m=2.5 seed 0: 131.4 stores, 3.5 min
+  02:21 [19/72, 15 min] H m=2.5 seed 1: 131.4 stores, 3.4 min
+  02:21 [20/72, 16 min] M m=3 seed 2: 106.6 stores, 7.0 min
+  02:21 [21/72, 16 min] H m=2.5 seed 2: 131.8 stores, 3.8 min
+  02:21 [22/72, 16 min] M m=2.5 seed 0: 114.5 stores, 5.8 min
+  02:22 [23/72, 17 min] M m=2.5 seed 2: 114.5 stores, 5.7 min
+  02:22 [24/72, 17 min] M m=2.5 seed 1: 113.7 stores, 5.8 min
+  02:23 [25/72, 18 min] M m=2 seed 0: 124.0 stores, 5.1 min
+  02:23 [26/72, 18 min] H m=2 seed 0: 142.8 stores, 2.9 min
+  02:23 [27/72, 18 min] H m=2 seed 1: 145.8 stores, 2.9 min
+  02:23 [28/72, 18 min] M m=2 seed 1: 123.7 stores, 5.7 min
+  02:24 [29/72, 19 min] H m=2 seed 2: 144.8 stores, 2.9 min
+  02:24 [30/72, 19 min] M m=2 seed 2: 124.0 stores, 5.1 min
+  02:25 [31/72, 20 min] H m=1.5 seed 0: 161.1 stores, 3.1 min
+  02:26 [32/72, 21 min] H m=1.5 seed 1: 165.2 stores, 2.9 min
+  02:26 [33/72, 21 min] H m=1.5 seed 2: 165.4 stores, 3.0 min
+  02:26 [34/72, 21 min] M m=1.5 seed 1: 134.3 stores, 4.8 min
+  02:26 [35/72, 21 min] M m=1.5 seed 0: 134.2 stores, 5.1 min
+  02:27 [36/72, 22 min] M m=1.5 seed 2: 132.1 stores, 5.2 min
+  02:27 [37/72, 22 min] H m=1.25 seed 0: 167.1 stores, 3.3 min
+  02:28 [38/72, 23 min] H m=1.25 seed 1: 169.0 stores, 3.2 min
+  02:29 [39/72, 24 min] H m=1.25 seed 2: 169.1 stores, 3.0 min
+  02:29 [40/72, 24 min] M m=1.25 seed 0: 144.0 stores, 5.4 min
+  02:29 [41/72, 24 min] M m=1.25 seed 1: 142.5 stores, 5.4 min
+  02:29 [42/72, 24 min] M m=1.25 seed 2: 144.5 stores, 5.5 min
+  02:30 [43/72, 25 min] H m=1 seed 0: 171.2 stores, 3.0 min
+  02:30 [44/72, 25 min] H m=1 seed 1: 173.0 stores, 3.0 min
+  02:31 [45/72, 26 min] H m=1 seed 2: 173.3 stores, 2.7 min
+  02:31 [46/72, 26 min] M m=1 seed 2: 152.1 stores, 5.0 min
+  02:31 [47/72, 26 min] M m=1 seed 0: 153.1 stores, 5.4 min
+  02:32 [48/72, 27 min] M m=1 seed 1: 152.9 stores, 5.4 min
+  02:32 [49/72, 27 min] H m=0.75 seed 0: 189.7 stores, 2.5 min
+  02:33 [50/72, 28 min] H m=0.75 seed 2: 189.0 stores, 2.5 min
+  02:33 [51/72, 28 min] H m=0.75 seed 1: 191.1 stores, 2.6 min
+  02:33 [52/72, 28 min] M m=0.75 seed 2: 165.1 stores, 4.2 min
+  02:33 [53/72, 28 min] M m=0.75 seed 1: 170.1 stores, 4.3 min
+  02:33 [54/72, 28 min] M m=0.75 seed 0: 168.0 stores, 4.4 min
+  02:34 [55/72, 29 min] H m=0.5 seed 0: 205.8 stores, 2.3 min
+  02:34 [56/72, 29 min] H m=0.5 seed 1: 202.8 stores, 2.4 min
+  02:35 [57/72, 30 min] H m=0.5 seed 2: 202.9 stores, 2.4 min
+  02:35 [58/72, 30 min] M m=0.5 seed 2: 193.0 stores, 3.8 min
+  02:35 [59/72, 30 min] M m=0.5 seed 0: 191.4 stores, 4.1 min
+  02:35 [60/72, 30 min] H m=0.25 seed 0: 229.8 stores, 2.2 min
+  02:36 [61/72, 31 min] M m=0.5 seed 1: 184.5 stores, 4.4 min
+  02:36 [62/72, 31 min] H m=0.25 seed 1: 222.8 stores, 2.3 min
+  02:36 [63/72, 31 min] M m=0.25 seed 0: 212.8 stores, 3.4 min
+  02:37 [64/72, 31 min] M m=0.25 seed 1: 218.0 stores, 3.5 min
+  02:37 [65/72, 31 min] M m=0.25 seed 2: 218.1 stores, 3.4 min
+  02:37 [66/72, 31 min] H m=0.25 seed 2: 223.2 stores, 2.2 min
+  02:37 [67/72, 32 min] H m=0 seed 0: 254.8 stores, 2.0 min
+  02:38 [68/72, 33 min] H m=0 seed 1: 254.8 stores, 1.9 min
+  02:38 [69/72, 33 min] M m=0 seed 2: 243.2 stores, 2.6 min
+  02:38 [70/72, 33 min] M m=0 seed 1: 245.4 stores, 2.8 min
+  02:38 [71/72, 33 min] M m=0 seed 0: 241.9 stores, 2.8 min
+  02:38 [72/72, 33 min] H m=0 seed 2: 254.8 stores, 1.7 min
+
+H HIGH k, window-mean stores by m: m=0: ВкусВилл 209, Магнит 45 | m=0.25: ВкусВилл 191, Магнит 34 | m=0.5: ВкусВилл 173, Магнит 30 | m=0.75: ВкусВилл 157, Магнит 33 | m=1: ВкусВилл 143, Магнит 30 | m=1.25: ВкусВилл 133, Магнит 35 | m=1.5: ВкусВилл 128, Магнит 36 | m=2: ВкусВилл 126, Магнит 18 | m=2.5: ВкусВилл 116, Магнит 16 | m=3: ВкусВилл 107, Магнит 12 | m=4: ВкусВилл 96, Магнит 14 | m=6: ВкусВилл 87, Магнит 5  [real: ВкусВилл 139, Магнит 63]
+  m* H ВкусВилл: base 1.13 -> HIGH k 1.09 (real 139)
+  m* H Магнит: base nan -> HIGH k nan (real 63)
+  m* H total: base 0.61 -> HIGH k 0.53 (real 202)
+
+L HIGH k, window-mean stores by m: m=0: X5 126, Магнит 126 | m=0.25: X5 108, Магнит 116 | m=0.5: X5 93, Магнит 102 | m=0.75: X5 85, Магнит 94 | m=1: X5 71, Магнит 80 | m=1.25: X5 68, Магнит 72 | m=1.5: X5 65, Магнит 69 | m=2: X5 52, Магнит 64 | m=2.5: X5 46, Магнит 56 | m=3: X5 40, Магнит 39 | m=4: X5 35, Магнит 37 | m=6: X5 26, Магнит 28  [real: X5 103, Магнит 79]
+  m* L X5: base 0.17 -> HIGH k 0.32 (real 103)
+  m* L Магнит: base 0.78 -> HIGH k 1.03 (real 79)
+  m* L total: base 0.52 -> HIGH k 0.70 (real 182)
+
+M HIGH k, window-mean stores by m: m=0: Магнолия 204, X5 7, Сладкая жизнь 18, Лента 15 | m=0.25: Магнолия 184, X5 6, Сладкая жизнь 15, Лента 11 | m=0.5: Магнолия 158, X5 5, Сладкая жизнь 16, Лента 11 | m=0.75: Магнолия 139, X5 5, Сладкая жизнь 14, Лента 9 | m=1: Магнолия 128, X5 4, Сладкая жизнь 12, Лента 9 | m=1.25: Магнолия 120, X5 4, Сладкая жизнь 12, Лента 8 | m=1.5: Магнолия 113, X5 4, Сладкая жизнь 11, Лента 6 | m=2: Магнолия 101, X5 5, Сладкая жизнь 10, Лента 7 | m=2.5: Магнолия 95, X5 6, Сладкая жизнь 8, Лента 5 | m=3: Магнолия 89, X5 5, Сладкая жизнь 9, Лента 3 | m=4: Магнолия 65, X5 3, Сладкая жизнь 9, Лента 2 | m=6: Магнолия 62, X5 4, Сладкая жизнь 8, Лента 1  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  m* M Магнолия: base 3.29 -> HIGH k 3.43 (real 78)
+  m* M X5: base nan -> HIGH k nan (real 38)
+  m* M Сладкая жизнь: base 0.60 -> HIGH k nan (real 29)
+  m* M Лента: base nan -> HIGH k 1.02 (real 9)
+  m* M total: base 1.06 -> HIGH k 0.98 (real 154)
+written: rec_b2_dyn_runs_L.csv, rec_b2_dyn_runs_M.csv, rec_b2_dyn_implied.csv
+
+##### run 2026-12-05 03:42 #####
+WACC real 6.12 %, capex 202k/m2 -> annuity Пятёрочка 0.63 M/mo (p7_dyn_log: 6.1 %, 202k, 0.63); lambda BASE 0.342/0.533, HIGH 0.384/0.585 (L/M)
+CHECK base k L m=0.5 seed 0: total_mean 185.190 vs p7_dyn_runs 185.190, moves 4000 vs 4000 -> IDENTICAL
+grid HIGH: 0 runs left, 10 workers
+
+H HIGH k, window-mean stores by m: m=0: ВкусВилл 209, Магнит 45 | m=0.25: ВкусВилл 191, Магнит 34 | m=0.5: ВкусВилл 173, Магнит 30 | m=0.75: ВкусВилл 157, Магнит 33 | m=1: ВкусВилл 143, Магнит 30 | m=1.25: ВкусВилл 133, Магнит 35 | m=1.5: ВкусВилл 128, Магнит 36 | m=2: ВкусВилл 126, Магнит 18 | m=2.5: ВкусВилл 116, Магнит 16 | m=3: ВкусВилл 107, Магнит 12 | m=4: ВкусВилл 96, Магнит 14 | m=6: ВкусВилл 87, Магнит 5  [real: ВкусВилл 139, Магнит 63]
+  m* H ВкусВилл: base 1.13 -> HIGH k 1.09 (real 139)
+  m* H Магнит: base nan -> HIGH k nan (real 63)
+  m* H total: base 0.49 -> HIGH k 0.53 (real 202)
+
+L HIGH k, window-mean stores by m: m=0: X5 126, Магнит 126 | m=0.25: X5 108, Магнит 116 | m=0.5: X5 93, Магнит 102 | m=0.75: X5 85, Магнит 94 | m=1: X5 71, Магнит 80 | m=1.25: X5 68, Магнит 72 | m=1.5: X5 65, Магнит 69 | m=2: X5 52, Магнит 64 | m=2.5: X5 46, Магнит 56 | m=3: X5 40, Магнит 39 | m=4: X5 35, Магнит 37 | m=6: X5 26, Магнит 28  [real: X5 103, Магнит 79]
+  m* L X5: base 0.17 -> HIGH k 0.32 (real 103)
+  m* L Магнит: base 0.78 -> HIGH k 1.03 (real 79)
+  m* L total: base 0.52 -> HIGH k 0.70 (real 182)
+
+M HIGH k, window-mean stores by m: m=0: Магнолия 204, X5 7, Сладкая жизнь 18, Лента 15 | m=0.25: Магнолия 184, X5 6, Сладкая жизнь 15, Лента 11 | m=0.5: Магнолия 158, X5 5, Сладкая жизнь 16, Лента 11 | m=0.75: Магнолия 139, X5 5, Сладкая жизнь 14, Лента 9 | m=1: Магнолия 128, X5 4, Сладкая жизнь 12, Лента 9 | m=1.25: Магнолия 120, X5 4, Сладкая жизнь 12, Лента 8 | m=1.5: Магнолия 113, X5 4, Сладкая жизнь 11, Лента 6 | m=2: Магнолия 101, X5 5, Сладкая жизнь 10, Лента 7 | m=2.5: Магнолия 95, X5 6, Сладкая жизнь 8, Лента 5 | m=3: Магнолия 89, X5 5, Сладкая жизнь 9, Лента 3 | m=4: Магнолия 65, X5 3, Сладкая жизнь 9, Лента 2 | m=6: Магнолия 62, X5 4, Сладкая жизнь 8, Лента 1  [real: Магнолия 78, X5 38, Сладкая жизнь 29, Лента 9]
+  m* M Магнолия: base 3.22 -> HIGH k 3.43 (real 78)
+  m* M X5: base nan -> HIGH k nan (real 38)
+  m* M Сладкая жизнь: base nan -> HIGH k nan (real 29)
+  m* M Лента: base 1.05 -> HIGH k 1.02 (real 9)
+  m* M total: base 0.81 -> HIGH k 0.98 (real 154)
+written: rec_b2_dyn_runs_L.csv, rec_b2_dyn_runs_M.csv, rec_b2_dyn_implied.csv

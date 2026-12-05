@@ -1,0 +1,8 @@
+  fig paper/figures/s1_stores_map.png
+  table paper/tables/s1_players.tex
+  table paper/tables/s1_players_short.tex
+  fig paper/figures/s1_demand_map.png
+  table paper/tables/appendix/a1_demand_district.tex
+  fig paper/figures/appendix/a1_coverage.png
+  fig paper/figures/appendix/a1_stores_vs_osm.png
+  OSM without a 2GIS pair: 23

@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 OUT = "model/data/"
-MU, VAT, C0_MULT = 0.25, 1.10, 0.501322  # REC2 Eurospar k (was 0.479487)
+MU, VAT, C0_MULT = 0.25, 1.10, 0.409172  # REC3 KM k + density-priced formats (was 0.403430)
 MU_OF = {"DIAG_m12": 0.12, "DIAG_m08": 0.08}
 MODELS = ["DIAG", "C0", "DIAG_m12", "DIAG_m08"]
 SEGS = ["L", "M", "H"]

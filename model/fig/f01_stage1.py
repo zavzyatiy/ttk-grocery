@@ -40,34 +40,47 @@ pi = pi[pi.param == "PI_chain"].assign(chain=lambda d: d.variant.str.split("|").
 pi = pi.pivot(index="chain", columns="v", values="value")
 g = st.groupby(["owner_group", "chain", "format"], dropna=False).agg(
     seg=("segment", "first"), n=("id", "size"), area=("area_m2", "median"), rev=("rev_year_mln", "median"),
-    proxy=("rev_src", lambda f: f.fillna("").str.contains("приравнен|та же|подставлена").any())).reset_index()
-g.loc[g.format == "Перекрёсток Select", "proxy"] = True
+    proxy=("rev_src", lambda f: f.fillna("").str.contains("приравнен|та же|подставлена|плотность").any())).reset_index()
+# owner 04.12 (REC3, "в т.ч." variant): sub-formats differ 3-5x from the parent (revenue, area) -> NOT averaged. The
+# parent row counts the whole chain (incl. its small format), area / revenue are the main format's; the small format
+# follows as an indented row "в т.ч. ..." with its own numbers.
 g["seg"] = g.seg.fillna("--")
 g["pi"] = g.chain.map(pi["disc"])
 g["o"] = g.seg.map({"L": 0, "M": 1, "H": 2, "--": 3})
-g = g.sort_values(["o", "n"], ascending=[True, False])
-tab = pd.DataFrame({"Формат": np.where(g.chain == g.format, g.chain, g.format), "Группа": g.owner_group.str.replace(" (франчайзи)", ""),
-                    "Сегмент": g.seg, "Магазинов": g.n, "Площадь, м$^2$": g.area.map(num),
+g["grp"] = g.format.replace(PARENT)
+g["sub"] = g.format.isin(list(PARENT))
+g["n_grp"] = g.groupby("grp").n.transform("sum")
+g = g.sort_values(["o", "n_grp", "grp", "sub"], ascending=[True, False, True, True])
+INDENT = r"\quad в т.ч. "
+def nm_(f, sub):
+    return (INDENT if sub else "") + noyo(f).replace("Магнит", "Магнит у дома") if f == "Магнит" else (INDENT if sub else "") + noyo(f)
+g["n_show"] = np.where(g["sub"], g.n, g.n_grp)
+tab = pd.DataFrame({"Формат": [(INDENT if s else "") + (c if c == f else f) for c, f, s in zip(g.chain, g.format, g["sub"])],
+                    "Группа": np.where(g["sub"], "", g.owner_group.str.replace(" (франчайзи)", "")),
+                    "Сегмент": np.where(g["sub"], "", g.seg), "Магазинов": g.n_show, "Площадь, м$^2$": g.area.map(num),
                     "Выручка на магазин, млн руб. в год": [num(v) + ("$^{a}$" if p else "") for v, p in zip(g.rev, g.proxy)]})
-tab.loc[len(tab)] = [r"\textit{Итого}", "", "", int(g.n.sum()), "", ""]
+tab.loc[len(tab)] = [r"\textit{Итого}", "", "", int(g[~g["sub"]].n_grp.sum()), "", ""]
 table("s1_players.tex", tab, "Продуктовые сети внутри ТТК", "tab:s1:players", "llc" + XC * 3,
       "расчеты авторов по данным 2ГИС, OpenStreetMap и отчетности сетей за 2025 г. (РСБУ, МСФО, пресс-релизы)",
-      note="Площадь -- общая площадь магазина данного формата. Выручка на магазин -- выручка формата по стране, "
-           "деленная на число его магазинов. $^{a}$ Отдельной отчетности по формату нет, выручка взята по близкому формату "
-           "той же сети (см. раздел \\ref{sec:s1:data}).")
+      note="Число магазинов сети -- вместе с ее малым форматом (строка \"'в т.ч.''), площадь и выручка в строке сети -- "
+           "основного формата. Площадь -- общая площадь магазина формата. Выручка на магазин -- выручка формата по "
+           "стране, деленная на число его магазинов. $^{a}$ Отдельной отчетности по формату нет: выручка -- плотность "
+           "продаж сети с 1 м$^2$ торговой площади, умноженная на торговую площадь формата (см. раздел \\ref{sec:s1:data}).")
 
 # final paper (R3, 02.12): players without revenue (revenue -> s2_reports.tex), headers say statistic and scope (F2)
 g2 = g[g.seg != "--"]
-tab2 = pd.DataFrame({"Сеть, формат": g2.format.replace({"Магнит": "Магнит у дома"}).map(noyo).values,
-                     "Холдинг": g2.owner_group.values, "Сегмент": g2.seg.values,
-                     "Магазинов внутри ТТК": g2.n.values,
+tab2 = pd.DataFrame({"Сеть, формат": [nm_(f, s) for f, s in zip(g2.format, g2["sub"])],
+                     "Холдинг": np.where(g2["sub"], "", g2.owner_group), "Сегмент": np.where(g2["sub"], "", g2.seg),
+                     "Магазинов внутри ТТК": g2.n_show.values,
                      "Типовая общая площадь магазина, м$^2$": g2.area.map(num).values})
-tab2.loc[len(tab2)] = [r"\textit{Итого}", "", "", int(g2.n.sum()), ""]
+tab2.loc[len(tab2)] = [r"\textit{Итого}", "", "", int(g2[~g2["sub"]].n_grp.sum()), ""]
 table("s1_players_short.tex", tab2, "Продуктовые сети внутри ТТК", "tab:players", XL + XL + "c" + XC * 2,
       "2ГИС, сайты и отчетность сетей, расчеты авторов",
-      note="\"'Перекресток Select'' и \"'Eurospar Express'' -- малые форматы сетей \"'Перекресток'' и \"'Eurospar'' и в тексте "
-           "учитываются вместе с ними. Типовая площадь -- общая площадь магазина данного формата по данным сети. "
-           "Если сеть раскрывает только торговую площадь, она умножена на 1.38.")
+      note="Число магазинов сети -- вместе с ее малым форматом (строка \"'в т.ч.''), площадь в строке сети -- основного "
+           "формата. Типовая площадь -- общая площадь магазина формата по данным сети. "
+           "Если сеть раскрывает только торговую площадь, она умножена на 1.38 -- отношение общей площади к "
+           "торговой у \"'Магнита у дома'' (482 и 348~м$^2$ по отчетности \"'Магнита''), которое мы переносим на "
+           "другие сети.")
 
 # ---------- 3. demand map: residents R and workers 0.3 W ----------
 b = pd.read_parquet(D + "buildings_ttk.parquet")

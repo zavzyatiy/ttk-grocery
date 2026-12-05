@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 import optuna
 from scipy.optimize import minimize
+from ckpt import ck                     # REC3: phase checkpoints when run by 25_rec3_chain.py (CKPT_DIR)
 
 F_A = "model/data/calib_Amt.csv"
 F_ST = "model/data/stores.csv"
@@ -120,11 +121,11 @@ for name, av, cols, fs in VARIANTS:
     say(f"  M0 (identity) rmse_log {rmse(I, D, mask):.3f}")
     res = []
     for sd in SEEDS:
-        v, S, trials = optuna_fit(D, mask, cols, sd)
+        v, S, trials = ck(f"{name}_optuna{sd}", lambda: optuna_fit(D, mask, cols, sd))
         res.append((v, S, trials))
         S_rows.append(Sframe(S, variant=name, method=f"optuna_seed{sd}", rmse_log=v))
         say(f"  optuna seed {sd} ({N_TRIALS} trials): rmse_log {v:.4f}")
-    v_sp, S_sp = scipy_fit(D, mask, cols)
+    v_sp, S_sp = ck(f"{name}_scipy", lambda: scipy_fit(D, mask, cols))
     S_rows.append(Sframe(S_sp, variant=name, method="scipy_best", rmse_log=v_sp))
     say(f"  scipy multi-start ({N_STARTS}): rmse_log {v_sp:.4f}")
     best_v, best_S = min([(v, S) for v, S, _ in res] + [(v_sp, S_sp)], key=lambda r: r[0])
@@ -146,7 +147,7 @@ for name, av, cols, fs in VARIANTS:
     loo = []
     for j in idx:
         m2 = mask.copy(); m2[j] = False
-        _, Sj = scipy_fit(D, m2, cols, starts=15, seed=int(j))
+        _, Sj = ck(f"{name}_loo{j}", lambda: scipy_fit(D, m2, cols, starts=15, seed=int(j)))
         loo.append(D["logR"][j] - np.log(max(predict(Sj, D)[j], 1e-9)))
     loo_r = float(np.sqrt(np.mean(np.square(loo))))
     say(f"  leave-one-format-out rmse_log {loo_r:.3f}  (per format: " +
@@ -157,7 +158,7 @@ for name, av, cols, fs in VARIANTS:
         say("  profile: min rmse_log with one s_{t,c} pinned (range of s where rmse <= best x 1.10):")
         for i, t in enumerate(SEGS):
             for j in jc:
-                prof = [(gv, scipy_fit(D, mask, cols, starts=8, seed=int(gv * 100), fix=(i, j, gv))[0]) for gv in GRID]
+                prof = ck(f"{name}_prof{i}_{j}", lambda: [(gv, scipy_fit(D, mask, cols, starts=8, seed=int(gv * 100), fix=(i, j, gv))[0]) for gv in GRID])
                 prof_rows += [dict(variant=name, t=t, c=COLS[j], s=gv, rmse_log=r) for gv, r in prof]
                 ok = [gv for gv, r in prof if r <= best_v * NEAR]
                 say(f"    s_{t},{COLS[j]}: s in [{min(ok) if ok else np.nan:.2f}, {max(ok) if ok else np.nan:.2f}] keeps "

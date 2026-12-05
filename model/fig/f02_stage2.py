@@ -57,24 +57,33 @@ kk = pd.read_csv(D + "level_coef.csv").query("param == 'k_moscow'").set_index("f
 GR = "отчет группы"            # X5, Магнит, Лента: format revenue from the group's 2025 results (Lenta RAS is hidden)
 REP = {"Пятёрочка": GR, "Перекрёсток": GR, "Магнит": GR, "Дикси": GR, "Супер Лента": GR,
        "Азбука вкуса": "РСБУ", "ВкусВилл": "РСБУ", "Магнолия": "РСБУ", "Eurospar": "РСБУ"}
-kfmt = lambda k_: (num(k_.value, 2), f"{num(k_.low, 2)}-{num(k_.high, 2)}") if k_.value != 1 else ("1", "--")
-PROXY = {"Перекрёсток Select": "Перекрёсток", "Eurospar Express": "Перекрёсток", "Азбука daily": "Азбука вкуса"}
-ORDER_R = ["Пятёрочка", "Магнит", "Дикси", "Перекрёсток", "Перекрёсток Select", "Супер Лента", "Магнолия", "Eurospar",
-           "Eurospar Express", "Азбука вкуса", "Азбука daily", "ВкусВилл"]
+# REC3.1: a range is shown whenever low != high (Магнолия k 1 with KM range 1-1.02)
+# TXT3 CRIT2 05.12 (owner: one rounding rule, shown numbers multiply to shown results): k with 3 digits only when
+# 2 digits would hide a value (Дикси 1.335), store averages exact (346.5), revenue per store and in Moscow with 1 digit
+kfmt = lambda k_: ((num(k_.value, 2) if round(k_.value, 2) == round(k_.value, 3) else num(k_.value, 3)) if k_.value != 1 else "1.00",
+                   f"{num(k_.low, 2)}-{num(k_.high, 2)}" if k_.low != k_.high else "--")
+# REC3 / owner 04.12 ("в т.ч." variant): each chain row = its main format; the small format follows as an indented row
+# "в т.ч. ..." (no own report). Eurospar and the small formats are priced by sales density (KM K4, km_small_formats.csv),
+# so their revenue per store is NOT reported revenue / stores.
+ORDER_R = ["Пятёрочка", "Магнит", "Дикси", "Перекрёсток", "Супер Лента", "Магнолия", "Eurospar", "Азбука вкуса", "ВкусВилл"]
+DENS = set(pd.read_csv(D + "km_small_formats.csv").format.str.replace(" (ES option A)", "", regex=False))
 rows = []
 for f in ORDER_R:
-    s0 = st[st.format == f]
-    rps = s0.rev_year_mln.median(); k_ = kk.loc[f]
-    nm = noyo(f).replace("Магнит", "Магнит у дома") if f == "Магнит" else noyo(f)
-    if f in PROXY:
-        rows.append([nm, "--", "--", "--", num(rps) + "$^{a}$", *kfmt(k_), num(rps * k_.value)]); continue
     r = fin.loc[f]
     nav = (r.stores_2024 + r.stores_2025) / 2
-    chk = r.format_rev_bn * 1000 / nav * (0.47 if f == "ВкусВилл" else 1)
-    assert abs(chk - rps) < 0.6, (f, chk, rps)                      # same number as stores.csv (P2a)
-    rows.append([nm, REP[f], num(r.format_rev_bn, 1), num(nav) + ("$^{c}$" if f == "Магнолия" else ""),
-                 num(rps, 1 if rps < 100 else 0) + ("$^{b}$" if f == "ВкусВилл" else ""),
-                 *kfmt(k_), num(rps * k_.value, 1 if rps < 100 else 0)])
+    for x in [f] + SUBS.get(f, []):
+        rps = st[st.format == x].rev_year_mln.median(); k_ = kk.loc[x]
+        if x == f and x not in DENS:
+            chk = r.format_rev_bn * 1000 / nav * (0.47 if f == "ВкусВилл" else 1)
+            assert abs(chk - rps) < 0.6, (f, chk, rps)              # same number as stores.csv (P2a)
+        mark = "$^{a}$" if x in DENS else ("$^{b}$" if x == "ВкусВилл" else "")
+        nd = 1
+        if x == f:
+            nm = noyo(f).replace("Магнит", "Магнит у дома") if f == "Магнит" else noyo(f)
+            rows.append([nm, REP[f], num(r.format_rev_bn, 1), (num(nav, 1) if nav % 1 else num(nav)) + ("$^{c}$" if f == "Магнолия" else ""),
+                         num(rps, nd) + mark, *kfmt(k_), num(rps * k_.value, nd)])
+        else:
+            rows.append([r"\quad в т.ч. " + noyo(x), "--", "--", "--", num(rps, nd) + mark, *kfmt(k_), num(rps * k_.value, nd)])
 t = pd.DataFrame(rows, columns=["Сеть, формат", "Источник", H("Выручка формата,", "млрд руб."),
                                 H("Магазинов в России,", "в среднем за год"), H("На магазин,", "млн руб. в год"),
                                 "$k$", H("Диапазон", "$k$"), H("В Москве,", "млн руб. в год")])
@@ -85,8 +94,10 @@ table("s2_reports.tex", t, "Выручка сетей по отчетности 
       note="Выручка без НДС. Отчет группы -- итоги года X5, \"'Магнита'' или \"'Ленты'' с выручкой и числом магазинов "
            "формата. Выручка на магазин -- выручка формата, деленная на среднее число его магазинов на начало и конец "
            "года. $k$ -- московский коэффициент, выручка в Москве -- выручка на магазин, умноженная на $k$. "
-           "$^{a}$ Отдельной отчетности нет: \"'Перекресток Select'' и \"'Eurospar Express'' приравнены к \"'Перекрестку'', "
-           "\"'Азбука daily'' -- к \"'Азбуке вкуса''. $^{b}$ Только продажи в магазинах, 47\\% выручки сети. "
+           "Строки \"'в т.ч.'' -- малые форматы сети, отдельной отчетности у них нет. $^{a}$ Малые форматы и \"'Eurospar'' "
+           "-- плотность продаж сети с 1 м$^2$ торговой площади без НДС (у \"'Eurospar'' -- только офлайн), умноженная на "
+           "торговую площадь формата. "
+           "$^{b}$ Только продажи в магазинах, 47\\% выручки сети. "
            "$^{c}$ Оценка числа магазинов.")
 txt = open(TAB + "s2_reports.tex", encoding="utf-8").read().replace(r"\toprule", r"\toprule" + "\n" + hdr, 1)
 open(TAB + "s2_reports.tex", "w", encoding="utf-8").write(txt)

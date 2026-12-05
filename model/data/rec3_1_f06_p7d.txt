@@ -1,0 +1,16 @@
+<project>/model\fig\f06_p7d.py:60: UserWarning: You passed an edgecolor/edgecolors ('#257de0') for an unfilled marker ('x').  Matplotlib is ignoring the edgecolor in favor of the facecolor.  This behavior may change in the future.
+  ax.scatter(q.gain_open / 1e6, yy + {"lst_all": 0, "lst_street": -0.22}[tag] + (0.22 if rate == "novat" else 0), marker=mk,
+<project>/model\fig\f06_p7d.py:60: UserWarning: You passed an edgecolor/edgecolors ('#00b894') for an unfilled marker ('x').  Matplotlib is ignoring the edgecolor in favor of the facecolor.  This behavior may change in the future.
+  ax.scatter(q.gain_open / 1e6, yy + {"lst_all": 0, "lst_street": -0.22}[tag] + (0.22 if rate == "novat" else 0), marker=mk,
+<project>/model\fig\f06_p7d.py:60: UserWarning: You passed an edgecolor/edgecolors ('#f47230') for an unfilled marker ('x').  Matplotlib is ignoring the edgecolor in favor of the facecolor.  This behavior may change in the future.
+  ax.scatter(q.gain_open / 1e6, yy + {"lst_all": 0, "lst_street": -0.22}[tag] + (0.22 if rate == "novat" else 0), marker=mk,
+  fig paper/figures/p7d_listings_map.png
+  fig paper/figures/p7d_listings_gain.png
+  table paper/tables/appendix/a7d_lst_eq.tex
+  table paper/tables/appendix/a7d_lst_eqM.tex
+  table paper/tables/appendix/a7d_lst_near.tex
+  fig paper/figures/p7d_dyn_curve.png
+  fig paper/figures/appendix/a7d_dyn_chains.png
+  fig paper/figures/appendix/a7d_dyn_map.png
+  table paper/tables/p7d_dyn_mstar.tex
+  table paper/tables/appendix/a7d_dyn_chains.tex

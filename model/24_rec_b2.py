@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 import p7_exitlib as L_
+from ckpt import ck                     # REC3: phase checkpoints when run by 25_rec3_chain.py (CKPT_DIR)
 
 OUT = "model/data/"
 N_JOBS = 8
@@ -45,8 +46,8 @@ for var in ["BASE", "HIGH"]:
     say(f"\n######## {var} ########")
     for mdl in PRE_MODELS:
         t0 = time.time()
-        rows = sum(Parallel(n_jobs=N_JOBS)(delayed(task)(lam, "preempt_chunk", js, mdl)
-                                           for js in np.array_split(np.arange(len(S)), N_JOBS * 3)), [])
+        rows = ck(f"pre_{var}_{mdl}", lambda: sum(Parallel(n_jobs=N_JOBS)(delayed(task)(lam, "preempt_chunk", js, mdl)
+                                           for js in np.array_split(np.arange(len(S)), N_JOBS * 3)), []))
         P_ = pd.DataFrame(rows); P_["variant"] = var
         PRE.append(P_)
         say(f"closures {mdl} ({time.time()-t0:.0f} s): exit pays (rivals passive) {int((P_.exit_passive > 0).sum())} / "
@@ -62,10 +63,10 @@ for var in ["BASE", "HIGH"]:
     chB = [-1] + list(range(K)) + list(K + L_.OWNCOL[(c, B_[0])])
     for mdl in EQ_L_MODELS:
         t0 = time.time()
-        RA = sum(Parallel(n_jobs=N_JOBS)(delayed(task)(lam, "react_chunk", ci, c, 0, 1, b, mdl)
-                                         for b in np.array_split(chB, N_JOBS * 4)), [])
-        RB = sum(Parallel(n_jobs=N_JOBS)(delayed(task)(lam, "react_chunk", ci, c, 1, 0, b, mdl)
-                                         for b in np.array_split(chA, N_JOBS * 4)), [])
+        RA = ck(f"ra_{var}_{mdl}", lambda: sum(Parallel(n_jobs=N_JOBS)(delayed(task)(lam, "react_chunk", ci, c, 0, 1, b, mdl)
+                                         for b in np.array_split(chB, N_JOBS * 4)), []))
+        RB = ck(f"rb_{var}_{mdl}", lambda: sum(Parallel(n_jobs=N_JOBS)(delayed(task)(lam, "react_chunk", ci, c, 1, 0, b, mdl)
+                                         for b in np.array_split(chA, N_JOBS * 4)), []))
         bra = {int(y): (int(s), v + cm) for y, s, v, cm in RA}
         brb = {int(y): (int(s), v + cm) for y, s, v, cm in RB}
         eqs = [(bra[y][0], y) for y in chB if bra[y][0] in brb and brb[bra[y][0]][0] == y]
@@ -84,7 +85,7 @@ for var in ["BASE", "HIGH"]:
     c = "M"; ci = L_.SEGS.index(c)
     for mdl in EQ_M_MODELS:
         t0 = time.time()
-        out = Parallel(n_jobs=N_JOBS)(delayed(task)(lam, "dynamics", ci, c, mdl, SEED + s) for s in range(M_STARTS))
+        out = ck(f"m_{var}_{mdl}", lambda: Parallel(n_jobs=N_JOBS)(delayed(task)(lam, "dynamics", ci, c, mdl, SEED + s) for s in range(M_STARTS)))
         found = {}
         for prof, pays in out:
             if prof is not None:

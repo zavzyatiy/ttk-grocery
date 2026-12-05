@@ -1,0 +1,22 @@
+  float paper/final/floats/fig_stores.tex
+  float paper/final/floats/fig_demand.tex
+  float paper/final/floats/fig_access.tex
+  float paper/final/floats/fig_price.tex
+  float paper/final/floats/fig_groups.tex
+  float paper/final/floats/fig_livcost.tex
+  float paper/final/floats/fig_calib.tex
+  float paper/final/floats/fig_gain.tex
+  float paper/final/floats/fig_eq.tex
+  float paper/final/floats/fig_cian.tex
+  float paper/final/floats/fig_dyn.tex
+  float paper/final/floats/tab_players.tex
+  float paper/final/floats/tab_reports.tex
+  float paper/final/floats/tab_conc.tex
+  float paper/final/floats/tab_local.tex
+  float paper/final/floats/tab_params.tex
+  float paper/final/floats/tab_v.tex
+  float paper/final/floats/tab_alt.tex
+  float paper/final/floats/tab_eq.tex
+  float paper/final/floats/tab_mstar.tex
+  float paper/final/floats/tab_recoall.tex
+11 figures, 10 tables

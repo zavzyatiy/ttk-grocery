@@ -1,15 +1,15 @@
 param,segment,format,value,low,high,source
-k_moscow,L,Пятёрочка,1.67,1.41,2.384,X5 AR2017 (sales share & stores by FD) + Rosstat food turnover pc; 14_level_coef.py (Pyaterochka regression)
-k_moscow,L,Магнит,1.67,1.41,3.189,ASSUMPTION: as Pyaterochka; high = Moscow vs South/Volga FD with Pyaterochka slope (no Magnit FD split found)
-k_moscow,L,Дикси,1.335,1.0,1.67,"ASSUMPTION: chain concentrated in Moscow/SPb regions (80 % of stores, retail.ru 2025 interview) -> mid of 1 and Pyaterochka k"
-k_moscow,M,Перекрёсток,1.531,1.309,2.225,X5 AR2017 (sales share & stores by FD) + Rosstat food turnover pc; 14_level_coef.py (Perekrestok regression)
-k_moscow,M,Перекрёсток Select,1.531,1.309,2.225,same revenue per store as Перекрёсток
-k_moscow,M,Eurospar Express,1.531,1.309,2.225,revenue placeholder = Перекрёсток -> same k
-k_moscow,M,Супер Лента,1.266,1.0,1.531,ASSUMPTION: Lenta supermarkets concentrated in Moscow/SPb regions -> mid of 1 and Perekrestok k
-k_moscow,M,Eurospar,1.561,1.213,1.822,"operator footprint: ~50 of 135 own stores in Moscow, rest Volga FD; Perekrestok slope; Rosstat food turnover pc (REC2, 14_level_coef.py)"
-k_moscow,M,Магнолия,1.0,1.0,1.0,chain average is already a Moscow(-region) average -> k = 1
-k_moscow,H,ВкусВилл,1.0,1.0,1.0,chain average is already a Moscow(-region) average -> k = 1
-k_moscow,H,Азбука вкуса,1.0,1.0,1.0,chain average is already a Moscow(-region) average -> k = 1
+k_moscow,L,Пятёрочка,1.67,1.33,1.9,"X5 AR2017 (sales share & stores by FD) + Rosstat food turnover pc; 14_level_coef.py (Pyaterochka regression); bounds = KM (REC3.1, owner 04.12)"
+k_moscow,L,Магнит,1.67,1.33,1.9,"ASSUMPTION: as Pyaterochka; high = Moscow vs South/Volga FD with Pyaterochka slope (no Magnit FD split found); bounds = KM (REC3.1, owner 04.12)"
+k_moscow,L,Дикси,1.335,1.19,1.43,"ASSUMPTION: chain concentrated in Moscow/SPb regions (80 % of stores, retail.ru 2025 interview) -> mid of 1 and Pyaterochka k; bounds = KM (REC3.1, owner 04.12)"
+k_moscow,M,Перекрёсток,1.42,1.17,1.73,"KM K1: X5 AR2024 sales % + stores by 8 FD, Rosstat food turnover pc 2024 (model/14b_km_x5_2024.py); Perekrestok WLS b 1.02 (se .45); range b +-1 se"
+k_moscow,M,Перекрёсток Select,1.42,1.17,1.73,"k as Перекрёсток (KM K1); revenue = Perekrestok density x k x 220 selling m2, area 1 550 -> 300 total (km_small_formats.csv, owner 04.12)"
+k_moscow,M,Eurospar Express,1.38,1.21,1.38,REC3: revenue = Spar density x 0.92 x k x 200 selling m2 (km_small_formats.csv) -> k = Eurospar k
+k_moscow,M,Супер Лента,1.5,1.29,1.67,"KM K2 store footprint (OSM Moscow/MO/SPb/LO/rest x Rosstat food turnover pc, level_coef_KM_k2.csv), REC4 owner 04.12"
+k_moscow,M,Eurospar,1.38,1.21,1.38,"operator footprint ~50 of 135 own stores in Moscow (ES), rest Volga FD; Perekrestok 2024 slope 1.02 (KM K1); range: rest = Нижегородская обл., w_M 56/135, b = 1 (model/14b_km_x5_2024.py)"
+k_moscow,M,Магнолия,1.0,1.0,1.02,"chain average is already a Moscow(-region) average -> k = 1; bounds = KM (REC3.1, owner 04.12)"
+k_moscow,H,ВкусВилл,1.19,1.11,1.21,"KM K2: store footprint Moscow/MO/SPb/LO/rest x Rosstat food turnover pc 2024, k = 1/sum w_r (y_r/y_Msk)^b (model/14c_km_footprint.py); vkusvill.ru shop list: Moscow 1098, MO 583, SPb 271, LO 41, rest 180-372; convenience -> Pyaterochka slope 1.21; range over rest count, b, SPb turnover variant"
+k_moscow,H,Азбука вкуса,1.09,1.06,1.12,"KM K2: store footprint Moscow/MO/SPb/LO/rest x Rosstat food turnover pc 2024, k = 1/sum w_r (y_r/y_Msk)^b (model/14c_km_footprint.py); OSM shares corrected for OSM completeness, rest = reported 176 stores (Magnit AR2025); supermarket -> Perekrestok slope 1.02; range over variants"
 k_moscow,H,Азбука daily,1.0,1.0,1.0,chain average is already a Moscow(-region) average -> k = 1
 vat,ALL,,1.1,1.1,1.1,"food VAT 10 %: model spending incl. VAT, reports excl. VAT (Q9 accepted)"
 kappa,ALL,,0.3,0.1,0.3,MODEL §1 (8 of 24 h); no external evidence found in P5b; 0.1 = sensitivity only

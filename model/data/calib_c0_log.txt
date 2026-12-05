@@ -1,122 +1,122 @@
 LEVEL_CORR True: model spending / 1.1, reported revenue x k_moscow
-stores 538; placeholder revenue: {'Азбука daily': 33, 'Eurospar Express': 14}
-formats 12, fit set 10; reported revenue fit set 11.84 bn ₽/month, M0 model 30.53
+stores 538; placeholder revenue: {}
+formats 12, fit set 12; reported revenue fit set 11.96 bn ₽/month, M0 model 33.30
 
 fit table (log gap = log(reported / model); rmse_log 0.69 = typical factor 2):
   variant  k_params  fit10_rmse_log  fit10_max_abs_log  fit10_within25  fit10_level  all12_rmse_log                                                                               note                     lam  loo_rmse_log
-       M0         0           1.142              2.333               2        0.388           1.052                                       all food budget of TTK goes to the 10 chains                     1.0           NaN
-C0_narrow         0           1.064              2.195               2        0.445           0.986                                              o = 0.129 (P2d, outside share narrow)                   0.871           NaN
- C0_broad         0           0.910              1.624               1        0.788           0.905                                               o = 0.508 (P2d, outside share broad)                   0.492           NaN
-   C0_fit         1           0.909              1.643               1        0.773           0.902                                             o fitted: exp(mean log gap) on fit set                0.501322         1.010
- C0_total         1           0.945              1.580               1        1.000           0.973                                                    o so that total revenue matches                0.387754           NaN
-   C_type         3           0.750              1.387               4        0.845           0.769 one scalar per store type (= E1 with a diagonal S: s_tt = lam_t, s_t0 = 1 - lam_t) L=0.316;M=0.837;H=0.279         1.195
-implied outside share: C0_fit o = 0.499, C0_total o = 0.612; per type L 0.684, M 0.163, H 0.721
+       M0         0           1.124              2.159               2        0.359           1.124                                       all food budget of TTK goes to the 10 chains                     1.0           NaN
+C0_narrow         0           1.018              2.021               2        0.413           1.018                                              o = 0.129 (P2d, outside share narrow)                   0.871           NaN
+ C0_broad         0           0.706              1.450               1        0.730           0.706                                               o = 0.508 (P2d, outside share broad)                   0.492           NaN
+   C0_fit         1           0.682              1.266               2        0.878           0.682                                             o fitted: exp(mean log gap) on fit set                0.409172         0.744
+ C0_total         1           0.694              1.334               4        1.000           0.694                                                    o so that total revenue matches                0.359341           NaN
+   C_type         3           0.618              1.073               6        0.955           0.618 one scalar per store type (= E1 with a diagonal S: s_tt = lam_t, s_t0 = 1 - lam_t) L=0.316;M=0.545;H=0.299         0.834
+implied outside share: C0_fit o = 0.591, C0_total o = 0.641; per type L 0.684, M 0.455, H 0.701
 
 per format, reported / model revenue ratio:
 segment             format   n  placeholder  rev_rep  ratio_M0  ratio_C0_narrow  ratio_C0_broad  ratio_C0_fit  ratio_C0_total  ratio_C_type
-      H       Азбука daily  33         True 1700.325     0.789            0.906           1.603         1.573           2.034         2.827
-      H       Азбука вкуса  30        False 1545.750     0.803            0.921           1.631         1.601           2.070         2.877
-      H           ВкусВилл 139        False  922.786     0.097            0.111           0.197         0.193           0.250         0.348
-      L              Дикси  49        False  816.597     0.290            0.333           0.590         0.579           0.749         0.920
-      L             Магнит  30        False  472.610     0.278            0.319           0.565         0.554           0.717         0.881
-      L          Пятёрочка 103        False 2099.955     0.389            0.447           0.792         0.777           1.004         1.234
-      M           Eurospar  15        False 1971.543     1.883            2.162           3.828         3.757           4.857         2.251
-      M   Eurospar Express  14         True  953.456     1.560            1.791           3.171         3.112           4.024         1.865
-      M           Магнолия  78        False 1101.750     0.209            0.240           0.425         0.417           0.539         0.250
-      M        Перекрёсток  31        False 2111.223     1.036            1.189           2.105         2.066           2.671         1.238
-      M Перекрёсток Select   7        False  476.728     1.763            2.024           3.583         3.516           4.546         2.107
-      M        Супер Лента   9        False  319.222     0.570            0.655           1.159         1.137           1.470         0.682
-store profit sign M0: model<0 32, reported<0 0, both<0 0, agree 94.1%
-store profit sign C0_narrow: model<0 35, reported<0 0, both<0 0, agree 93.5%
-store profit sign C0_fit: model<0 80, reported<0 0, both<0 0, agree 85.1%
+      H       Азбука daily  33        False  572.275     0.265            0.305           0.540         0.649           0.739         0.887
+      H       Азбука вкуса  30        False 1684.868     0.875            1.004           1.778         2.138           2.434         2.923
+      H           ВкусВилл 139        False 1098.116     0.115            0.133           0.235         0.282           0.321         0.386
+      L              Дикси  49        False  816.597     0.290            0.333           0.590         0.710           0.808         0.920
+      L             Магнит  30        False  472.610     0.278            0.319           0.565         0.679           0.773         0.881
+      L          Пятёрочка 103        False 2099.955     0.389            0.447           0.792         0.952           1.084         1.234
+      M           Eurospar  15        False 1428.250     1.364            1.566           2.773         3.334           3.797         2.504
+      M   Eurospar Express  14        False  266.583     0.436            0.501           0.887         1.066           1.214         0.801
+      M           Магнолия  78        False 1101.750     0.209            0.240           0.425         0.511           0.582         0.384
+      M        Перекрёсток  31        False 1958.156     0.960            1.103           1.952         2.347           2.673         1.763
+      M Перекрёсток Select   7        False   87.558     0.324            0.372           0.658         0.791           0.901         0.594
+      M        Супер Лента   9        False  378.225     0.676            0.776           1.373         1.651           1.880         1.240
+store profit sign M0: model<0 29, reported<0 0, both<0 0, agree 94.6%
+store profit sign C0_narrow: model<0 33, reported<0 0, both<0 0, agree 93.9%
+store profit sign C0_fit: model<0 94, reported<0 0, both<0 0, agree 82.5%
 
 category level: model / reported revenue (overstatement); implied outside share = 1 - 1/overstatement
   scope all538, overstatement:
 segment                L     M     H   ALL
 variant                                   
-M0                  5.06  2.19  3.59  3.26
-VAT                 4.60  1.99  3.26  2.96
-MOSCOW              3.21  1.55  3.59  2.53
-KAPPA01             4.00  1.71  2.79  2.55
-VAT+MOSCOW          2.92  1.41  3.26  2.30
-VAT+KAPPA01         3.64  1.56  2.54  2.32
-MOSCOW+KAPPA01      2.54  1.22  2.79  1.98
-VAT+MOSCOW+KAPPA01  2.31  1.11  2.54  1.80
-VAT+MOSCOW_low      3.56  1.66  3.26  2.59
-VAT+MOSCOW_high     2.01  1.10  3.26  1.85
+M0                  5.06  2.68  4.92  3.97
+VAT                 4.60  2.44  4.47  3.61
+MOSCOW              3.21  2.06  4.46  3.06
+KAPPA01             4.00  2.10  3.83  3.11
+VAT+MOSCOW          2.92  1.88  4.05  2.78
+VAT+KAPPA01         3.64  1.91  3.48  2.83
+MOSCOW+KAPPA01      2.54  1.62  3.47  2.40
+VAT+MOSCOW+KAPPA01  2.31  1.47  3.15  2.18
+VAT+MOSCOW_low      3.57  2.13  4.20  3.14
+VAT+MOSCOW_high     2.61  1.71  3.98  2.57
   scope all538, implied_outside:
 segment                L     M     H   ALL
 variant                                   
-M0                  0.80  0.54  0.72  0.69
-VAT                 0.78  0.50  0.69  0.66
-MOSCOW              0.69  0.36  0.72  0.60
-KAPPA01             0.75  0.42  0.64  0.61
-VAT+MOSCOW          0.66  0.29  0.69  0.56
-VAT+KAPPA01         0.72  0.36  0.61  0.57
-MOSCOW+KAPPA01      0.61  0.18  0.64  0.49
-VAT+MOSCOW+KAPPA01  0.57  0.10  0.61  0.44
-VAT+MOSCOW_low      0.72  0.40  0.69  0.61
-VAT+MOSCOW_high     0.50  0.09  0.69  0.46
+M0                  0.80  0.63  0.80  0.75
+VAT                 0.78  0.59  0.78  0.72
+MOSCOW              0.69  0.52  0.78  0.67
+KAPPA01             0.75  0.52  0.74  0.68
+VAT+MOSCOW          0.66  0.47  0.75  0.64
+VAT+KAPPA01         0.72  0.48  0.71  0.65
+MOSCOW+KAPPA01      0.61  0.38  0.71  0.58
+VAT+MOSCOW+KAPPA01  0.57  0.32  0.68  0.54
+VAT+MOSCOW_low      0.72  0.53  0.76  0.68
+VAT+MOSCOW_high     0.62  0.41  0.75  0.61
   scope real10, overstatement:
 segment                L     M     H   ALL
 variant                                   
-M0                  5.06  2.35  5.10  3.76
-VAT                 4.60  2.13  4.63  3.42
-MOSCOW              3.21  1.69  5.10  2.84
-KAPPA01             4.00  1.85  4.00  2.96
-VAT+MOSCOW          2.92  1.54  4.63  2.58
-VAT+KAPPA01         3.64  1.68  3.64  2.69
-MOSCOW+KAPPA01      2.54  1.33  4.00  2.24
-VAT+MOSCOW+KAPPA01  2.31  1.21  3.64  2.03
-VAT+MOSCOW_low      3.56  1.80  4.63  2.95
-VAT+MOSCOW_high     2.01  1.22  4.63  2.04
+M0                  5.06  2.68  4.92  3.97
+VAT                 4.60  2.44  4.47  3.61
+MOSCOW              3.21  2.06  4.46  3.06
+KAPPA01             4.00  2.10  3.83  3.11
+VAT+MOSCOW          2.92  1.88  4.05  2.78
+VAT+KAPPA01         3.64  1.91  3.48  2.83
+MOSCOW+KAPPA01      2.54  1.62  3.47  2.40
+VAT+MOSCOW+KAPPA01  2.31  1.47  3.15  2.18
+VAT+MOSCOW_low      3.57  2.13  4.20  3.14
+VAT+MOSCOW_high     2.61  1.71  3.98  2.57
   scope real10, implied_outside:
 segment                L     M     H   ALL
 variant                                   
-M0                  0.80  0.57  0.80  0.73
-VAT                 0.78  0.53  0.78  0.71
-MOSCOW              0.69  0.41  0.80  0.65
-KAPPA01             0.75  0.46  0.75  0.66
-VAT+MOSCOW          0.66  0.35  0.78  0.61
-VAT+KAPPA01         0.72  0.41  0.72  0.63
-MOSCOW+KAPPA01      0.61  0.25  0.75  0.55
-VAT+MOSCOW+KAPPA01  0.57  0.18  0.72  0.51
-VAT+MOSCOW_low      0.72  0.44  0.78  0.66
-VAT+MOSCOW_high     0.50  0.18  0.78  0.51
+M0                  0.80  0.63  0.80  0.75
+VAT                 0.78  0.59  0.78  0.72
+MOSCOW              0.69  0.52  0.78  0.67
+KAPPA01             0.75  0.52  0.74  0.68
+VAT+MOSCOW          0.66  0.47  0.75  0.64
+VAT+KAPPA01         0.72  0.48  0.71  0.65
+MOSCOW+KAPPA01      0.61  0.38  0.71  0.58
+VAT+MOSCOW+KAPPA01  0.57  0.32  0.68  0.54
+VAT+MOSCOW_low      0.72  0.53  0.76  0.68
+VAT+MOSCOW_high     0.62  0.41  0.75  0.61
 
 format-level fit per correction variant (10 formats with real revenue; rmse_log of log(reported / model)):
            variant  C0_fit_lambda  C0_fit_rmse_log  C_type_rmse_log  M0_rmse_log  C_type_lambda_L  C_type_lambda_M  C_type_lambda_H
-                M0          0.343            0.833            0.664        1.356            0.185            0.560            0.254
-               VAT          0.377            0.833            0.664        1.282            0.204            0.616            0.279
-            MOSCOW          0.456            0.909            0.750        1.202            0.287            0.761            0.254
-           KAPPA01          0.447            0.884            0.708        1.196            0.234            0.749            0.323
-        VAT+MOSCOW          0.501            0.909            0.750        1.142            0.316            0.837            0.279
-       VAT+KAPPA01          0.491            0.884            0.708        1.134            0.258            0.824            0.355
-    MOSCOW+KAPPA01          0.594            0.962            0.795        1.094            0.363            1.018            0.323
-VAT+MOSCOW+KAPPA01          0.653            0.962            0.795        1.052            0.399            1.120            0.355
-    VAT+MOSCOW_low          0.435            0.873            0.719        1.207            0.256            0.713            0.279
-   VAT+MOSCOW_high          0.632            0.971            0.812        1.073            0.475            1.041            0.279
+                M0          0.282            0.659            0.591        1.427            0.185            0.370            0.249
+               VAT          0.310            0.659            0.591        1.344            0.204            0.407            0.274
+            MOSCOW          0.372            0.682            0.618        1.201            0.287            0.495            0.272
+           KAPPA01          0.372            0.691            0.612        1.207            0.234            0.502            0.323
+        VAT+MOSCOW          0.409            0.682            0.618        1.124            0.316            0.545            0.299
+       VAT+KAPPA01          0.409            0.691            0.612        1.130            0.258            0.552            0.355
+    MOSCOW+KAPPA01          0.490            0.713            0.640        1.009            0.363            0.672            0.352
+VAT+MOSCOW+KAPPA01          0.539            0.713            0.640        0.944            0.399            0.739            0.388
+    VAT+MOSCOW_low          0.362            0.667            0.606        1.215            0.261            0.477            0.290
+   VAT+MOSCOW_high          0.441            0.695            0.626        1.075            0.352            0.594            0.304
 
 kappa profile (VAT + MOSCOW base): fit of the per-category multiplier and of one scalar
  kappa  C_type_rmse_log  C0_rmse_log
-  0.00            0.840        1.013
-  0.05            0.815        0.984
-  0.10            0.795        0.962
-  0.15            0.780        0.944
-  0.20            0.768        0.930
-  0.25            0.759        0.919
-  0.30            0.750        0.909
-  0.35            0.743        0.901
-  0.40            0.737        0.894
-  0.45            0.732        0.888
-  0.50            0.728        0.883
-  0.55            0.724        0.878
-  0.60            0.720        0.874
-  0.65            0.717        0.871
-  0.70            0.714        0.867
-  0.75            0.712        0.865
-  0.80            0.710        0.862
-  0.85            0.708        0.859
-  0.90            0.706        0.857
-  0.95            0.704        0.855
-  1.00            0.702        0.853
+  0.00            0.669        0.751
+  0.05            0.652        0.729
+  0.10            0.640        0.713
+  0.15            0.632        0.702
+  0.20            0.626        0.693
+  0.25            0.622        0.687
+  0.30            0.618        0.682
+  0.35            0.616        0.678
+  0.40            0.614        0.674
+  0.45            0.613        0.672
+  0.50            0.612        0.670
+  0.55            0.611        0.668
+  0.60            0.611        0.667
+  0.65            0.610        0.665
+  0.70            0.610        0.664
+  0.75            0.610        0.664
+  0.80            0.610        0.663
+  0.85            0.610        0.662
+  0.90            0.610        0.662
+  0.95            0.610        0.662
+  1.00            0.610        0.661

@@ -4,26 +4,32 @@ after filter: 2250, in TTK 548
 district by polygon: matched 2250 / 2250
 rent table New Documents/retail_rent_23_districts.xlsx: 23 districts
 rent: by district 893, filled with TTK median 4492 rub/m2/mo: 1357 (in TTK 1: ['Нижегородский район'])
+REC4 total area Eurospar: anchor 1000 selling -> 1380 total, 24 stores
+REC4 total area Азбука daily: anchor 200 selling -> 280 total, 50 stores
 OSM contours from teammates: 13; name matches chain 11; rejected: Пятёрочка got contour 'ВкусВилл'; Супер Лента got contour 'no name'
 OSM contours joined by ID: 12 (of 12 accepted)
+REC3 density pricing Перекрёсток Select: 10 stores, rev/store 150.1 mln incl. k 1.42 -> rev_year_mln 105.7 (was 533.8)
+REC3 density pricing Азбука daily: 50 stores, rev/store 208.1 mln incl. k 1 -> rev_year_mln 208.1 (was 618.3)
+REC3 density pricing Eurospar Express: 14 stores, rev/store 228.5 mln incl. k 1.38 -> rev_year_mln 165.6 (was 533.8)
+REC3 density pricing Eurospar: 24 stores, rev/store 1142.6 mln incl. k 1.38 -> rev_year_mln 828.0 (was 1010.4)
 written model/data/stores.csv: 2250 rows, in TTK 548
 
 TTK stores by chain / format / segment:
-                                              n    area      F_med   rev_y
-segment chain           format                                            
-H       Азбука daily    Азбука daily         33   200.0  1000000.0   618.3
-        Азбука вкуса    Азбука вкуса         30   720.0  3282000.0   618.3
-        ВкусВилл        ВкусВилл            139   200.0   956667.0    79.7
-L       Дикси           Дикси                49   470.0  1974000.0   149.8
-        Магнит          Магнит               30   480.0  2102000.0   113.2
-        Пятёрочка       Пятёрочка           103   550.0  2310000.0   146.5
-M       Eurospar / Spar Eurospar             15  1000.0  4783333.0  1010.4
-                        Eurospar Express     14   280.0  1226166.5   533.8
-        Магнолия        Магнолия             78   280.0  1276333.0   169.5
-        Перекрёсток     Перекрёсток          31  1550.0  6975000.0   533.8
-                        Перекрёсток Select    7  1550.0  7750000.0   533.8
-        Супер Лента     Супер Лента           9  1200.0  4970000.0   336.2
-NaN     Фасоль          Фасоль               10   150.0   769375.0   113.2
+                                              n    area      F_med  rev_y
+segment chain           format                                           
+H       Азбука daily    Азбука daily         33   280.0  1400000.0  208.1
+        Азбука вкуса    Азбука вкуса         30   720.0  3282000.0  618.3
+        ВкусВилл        ВкусВилл            139   200.0   956667.0   79.7
+L       Дикси           Дикси                49   470.0  1974000.0  149.8
+        Магнит          Магнит               30   480.0  2102000.0  113.2
+        Пятёрочка       Пятёрочка           103   550.0  2310000.0  146.5
+M       Eurospar / Spar Eurospar             15  1380.0  6601000.0  828.0
+                        Eurospar Express     14   280.0  1226166.5  165.6
+        Магнолия        Магнолия             78   280.0  1276333.0  169.5
+        Перекрёсток     Перекрёсток          31  1550.0  6975000.0  533.8
+                        Перекрёсток Select    7   300.0  1500000.0  105.7
+        Супер Лента     Супер Лента           9  1200.0  4970000.0  336.2
+NaN     Фасоль          Фасоль               10   150.0   769375.0  113.2
 etap4 table 12: all match
 research table 6: all match
 
@@ -49,15 +55,15 @@ district differs from teammates': 1
 F ours / F teammates, by chain (median, min, max):
                  median   min   max
 chain                              
-Eurospar / Spar     1.0  0.28  1.00
-Азбука daily        1.0  1.00  1.00
+Eurospar / Spar     1.0  0.28  1.38
+Азбука daily        1.4  1.40  1.40
 Азбука вкуса        1.0  1.00  1.00
 ВкусВилл            1.0  1.00  1.00
 Дикси               1.0  1.00  1.00
 Магнит              1.0  1.00  1.00
 Магнолия            1.0  1.00  1.00
-Перекрёсток         1.0  1.00  1.22
+Перекрёсток         1.0  0.19  1.22
 Пятёрочка           1.0  1.00  2.34
 Супер Лента         1.0  1.00  1.00
 Фасоль              1.0  1.00  1.00
-TTK totals: F 1172.1 mln rub/mo, revenue 11345.4 mln rub/mo
+TTK totals: F 1169.9 mln rub/mo, revenue 9310.0 mln rub/mo

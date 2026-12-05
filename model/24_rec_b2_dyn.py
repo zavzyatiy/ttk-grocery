@@ -12,6 +12,7 @@ os.environ["PYTHONPATH"] = os.path.abspath("model")
 import sys
 sys.path.insert(0, os.path.abspath("model"))
 import json
+import hashlib
 import time
 import numpy as np
 import pandas as pd
@@ -20,11 +21,13 @@ import p7_dynlib as L_
 
 OUT = "model/data/"
 N_JOBS = 10
-SEGS_RUN = ["L", "M"]
+SEGS_RUN = ["L", "M", "H"]           # REC3: + H (KM changed k of ВкусВилл / Азбука вкуса -> H upper k differs)
+FP_STAMP = globals().get("FP_STAMP_SET", False)   # REC3: stamp the existing run files with the current inputs, exit
 M_GRID = [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 6.0]   # = 20_dynamics.M_GRID
 SEEDS = 3
 CAPEX_NEW_SHARE, LIFE_Y = 0.5, 10                                          # = 20_dynamics.py
 F_RUNS = OUT + "rec_b2_dyn_runs_{}.csv"           # one file per segment (L and M rows have different columns)
+F_FP = OUT + "rec_b2_dyn_fp.json"                 # REC3: input fingerprint per segment of the rows in F_RUNS
 def load_runs():
     fs = [F_RUNS.format(c) for c in SEGS_RUN if os.path.exists(F_RUNS.format(c))]
     if not fs:
@@ -61,6 +64,34 @@ say(f"\n##### run {time.strftime('%Y-%m-%d %H:%M')} #####")
 say(f"WACC real {WACC_REAL*100:.2f} %, capex {CPM2_UP/1e3:.0f}k/m2 -> annuity Пятёрочка {ANN['Пятёрочка']/1e6:.2f} M/mo "
     f"(p7_dyn_log: 6.1 %, 202k, 0.63); lambda BASE {LAMS['BASE']['L']:.3f}/{LAMS['BASE']['M']:.3f}, HIGH "
     f"{LAMS['HIGH']['L']:.3f}/{LAMS['HIGH']['M']:.3f} (L/M)")
+
+# REC3 (04.12): input fingerprint per segment (upper-k lambda, stores of the segment and their rent, player areas,
+# capex annuity, demand weights, engine constants). A segment file computed on other inputs is moved aside and rerun.
+def _h(a): return hashlib.sha1(np.ascontiguousarray(a).tobytes()).hexdigest()[:12]
+def _g9(x): return f"{float(x):.9g}"
+def fp_seg(c):
+    cols = L_.SEGCOL[c]
+    d = dict(rho={v: _g9(LAMS[v][c] * L_.PB[c] / L_.VAT) for v in LAMS}, mu=_g9(L_.mu("DIAG")),
+             own=[str(x) for x in L_.S.owner_group.values[cols]], F=[_g9(x) for x in L_.S.F_month.values[cols]],
+             players=L_.PLAYERS[c], area={f: _g9(L_.AREA[f]) for _, f in L_.PLAYERS[c]},
+             ann={f: _g9(ANN[f]) for _, f in L_.PLAYERS[c]}, w=_h(L_.W[L_.SEGS.index(c)]), wo=_h(L_.WO[c]), rd=_h(L_.RD),
+             eps=L_.EPS, burn=L_.BURN_R, win=L_.WIN_R, maxm=L_.MAX_MOVES)
+    return hashlib.sha1(json.dumps(d, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+FPC = {c: fp_seg(c) for c in SEGS_RUN}
+FPD = json.load(open(F_FP, encoding="utf-8")) if os.path.exists(F_FP) else {}
+if FP_STAMP:
+    for c in SEGS_RUN:
+        if os.path.exists(F_RUNS.format(c)) and c not in FPD:
+            FPD[c] = FPC[c]; say(f"FP_STAMP: {F_RUNS.format(c)} stamped {FPC[c]}")
+    json.dump(FPD, open(F_FP, "w", encoding="utf-8"), indent=1)
+    raise SystemExit
+for c in SEGS_RUN:
+    f = F_RUNS.format(c)
+    if os.path.exists(f) and FPD.get(c) != FPC[c]:
+        dst = f.replace(".csv", f"_stale_{time.strftime('%Y%m%d_%H%M%S')}.csv")
+        os.replace(f, dst); say(f"REC3: {f} was computed on other inputs -> moved to {dst}, segment {c} reruns")
+    FPD[c] = FPC[c]
+json.dump(FPD, open(F_FP, "w", encoding="utf-8"), indent=1)
 
 def task(var, c, m_, seed):
     import p7_dynlib as M_

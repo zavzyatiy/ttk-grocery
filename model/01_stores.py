@@ -5,6 +5,7 @@
 #      ARCH/данные/store_area_cost.csv, area_sources_check.csv — area anchors, OSM contours
 #      New Documents/retail_rent_23_districts.xlsx — r_d;  data/districts.gpkg — district polygons
 #      data/financials/rev_per_store_params.csv — revenue per store by format
+#      model/data/km_small_formats.csv — REC3: density-priced Eurospar / Express / Select / Азбука daily
 # Out: model/data/stores.csv, model/data/stores_reconcile_563.csv, model/data/stores_log.txt
 import os
 import numpy as np
@@ -26,7 +27,9 @@ OUT_DIR = "model/data"
 NON_STORE_NAMES = ["цветочная студия", "ЖСК Магнолия", "автодром", "даркстор"]
 TOTAL_TO_TRADE = 1.38          # total / trade area, teammates' factor (X5 IR)
 EXPRESS_TRADE_M2 = 200.0       # SPAR International: SPAR Express sales area 100-300 m2 -> midpoint
-VV_OFFLINE_SHARE = 0.47        # owner 2026-11-29: ~53 % of VkusVill revenue is online
+SELECT_TOTAL_M2 = 300.0        # REC3 (owner 04.12, KM K4): Перекрёсток Select total area, was the chain anchor 1 550
+F_KM_SMALL = "model/data/km_small_formats.csv"   # REC3: density-priced formats (14e_km_small_formats.py, owner 04.12)
+VV_OFFLINE_SHARE = 0.47       # owner 2026-11-29: ~53 % of VkusVill revenue is online
 MATCH_M = 40.0                 # teammates' 563 -> ours: same chain, nearest within 40 m
 
 SEGMENT = {"Пятёрочка": "L", "Магнит": "L", "Дикси": "L",
@@ -102,6 +105,16 @@ s["area_src"] = "якорь сети: " + s.chain.map(anchor_src)
 ex = s.format.eq("Eurospar Express")
 s.loc[ex, "area_m2"] = round(EXPRESS_TRADE_M2 * TOTAL_TO_TRADE, -1)
 s.loc[ex, "area_src"] = f"якорь формата: SPAR Express торг. 100-300 м² (SPAR Int.), {EXPRESS_TRADE_M2:.0f} x {TOTAL_TO_TRADE}"
+# REC4 (owner 04.12, CRIT_p30 s.2): area_m2 (rent F, CIAN filter, tab:players) is TOTAL area for every format. The
+# anchors of Eurospar (торг. 1 000) and Азбука daily (200) are SELLING -> x 1.38, rounded to 10 as Express. Only
+# anchor rows: OSM shop contours (applied below) are polygon footprints = total area, kept as they are.
+# Revenue of these formats stays density x SELLING area (km_small_formats.csv), it does not use area_m2.
+for f_ in ["Eurospar", "Азбука daily"]:
+    m_ = s.format.eq(f_)
+    a_ = float(s.loc[m_, "area_m2"].iloc[0])
+    s.loc[m_, "area_m2"] = round(a_ * TOTAL_TO_TRADE, -1)
+    s.loc[m_, "area_src"] = s.loc[m_, "area_src"] + f" (торг.) x {TOTAL_TO_TRADE} = общая (REC4)"
+    say(f"REC4 total area {f_}: anchor {a_:.0f} selling -> {round(a_ * TOTAL_TO_TRADE, -1):.0f} total, {m_.sum()} stores")
 # OSM shop contours collected by teammates (in TTK only); keep only if the contour's name is this chain
 t = pd.read_csv(F_AREA_TEAM, dtype=str)
 t = t[t.gold_area.notna()][["ID", "Сеть", "gold_area", "gold_name"]]
@@ -117,6 +130,11 @@ s.loc[use, "area_m2"] = s.loc[use, "gold_area"].astype(float).round(0)
 s.loc[use, "area_src"] = "OSM-контур магазина"
 flag(use & s.gold_name.isna(), "osm_contour_no_name")
 s = s.drop(columns=["gold_area", "gold_name"])
+# REC3 (owner 04.12, KM K4): Перекрёсток Select is a small format ("до 400 кв. м", retail.ru / X5), not a 1 112 m2
+# Перекрёсток -> total area 300 m2 (selling ~220) for all its stores (none has an OSM contour)
+sel = s.format.eq("Перекрёсток Select")
+s.loc[sel, "area_m2"] = SELECT_TOTAL_M2
+s.loc[sel, "area_src"] = f"якорь формата: Select общ. ~{SELECT_TOTAL_M2:.0f} м² (торг. ~220; retail.ru, X5; KM K4)"
 s["F_month"] = (s.area_m2 * s.r_d).round(0)
 
 # ---------------------------------------------------------------- revenue per store by format
@@ -131,7 +149,18 @@ vv = s.chain.eq("ВкусВилл")
 s.loc[vv, "rev_year_mln"] = rev["ВкусВилл"] * VV_OFFLINE_SHARE
 s.loc[vv, "rev_src"] = f"РСБУ АО ВкусВилл 2025 / магазины x {VV_OFFLINE_SHARE} (только офлайн, решение владельца)"
 flag(s.chain.eq("Фасоль"), "rev_placeholder_magnit")
-flag(s.chain.eq("Азбука daily"), "rev_same_as_azbuka")
+# REC3 (owner 04.12, KM K4/K5, ES option A): Eurospar and the small formats are priced by sales density, not by the
+# chain average per store: Moscow revenue = density (rub/selling m2/yr excl. VAT) x offline share x k x selling m2
+# (model/14e_km_small_formats.py -> model/data/km_small_formats.csv, rev_mln). stores.csv keeps the chain-average level
+# (Moscow coefficient k is applied later, 11_c0.py) -> rev_year_mln = rev_mln / k, so k is applied exactly once.
+km = pd.read_csv(F_KM_SMALL).assign(format=lambda d: d.format.str.replace(" (ES option A)", "", regex=False))
+for _, r_ in km.iterrows():
+    m_ = s.format.eq(r_.format)
+    s.loc[m_, "rev_year_mln"] = r_.rev_mln / r_.k
+    s.loc[m_, "rev_src"] = (f"плотность продаж x доля офлайн {r_.offline:g} x торг. {r_.selling_m2:.0f} м² "
+                            f"(= {r_.rev_mln:.1f} млн с k {r_.k:g}; KM K4, km_small_formats.csv)")
+    say(f"REC3 density pricing {r_.format}: {m_.sum()} stores, rev/store {r_.rev_mln:.1f} mln incl. k {r_.k:g} "
+        f"-> rev_year_mln {r_.rev_mln / r_.k:.1f} (was {r_.old_rev_mln:.1f})")
 s["rev_month"] = (s.rev_year_mln * 1e6 / 12).round(0)
 s["rev_year_mln"] = s.rev_year_mln.round(1)
 

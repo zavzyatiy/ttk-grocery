@@ -48,6 +48,8 @@ m0 = pd.read_csv(F_M0, dtype={"id": str}).set_index("id")
 S = A[["id", "chain", "format", "segment", "area_m2"]].merge(
     st[["id", "lat", "lon", "owner_group", "district", "rev_month"]], on="id", validate="1:1")
 S["Q"] = S.id.map(m0.Q)
+# REC3.1 (owner 04.12, KM K4): Перекрёсток Select total area 300 m2 (km_small_formats.csv, stores.csv), not the P2a 1 550
+S.loc[S.format == "Перекрёсток Select", "area_m2"] = 300.0
 b = pd.read_parquet(F_BLD)
 x, y = Transformer.from_crs(4326, CRS_M, always_xy=True).transform(S.lon.values, S.lat.values)
 dnb, inb = cKDTree(np.c_[b.x.values, b.y.values]).query(np.c_[x, y])
@@ -130,7 +132,9 @@ par = pd.read_csv(F_PAR)
 PB = par[par.param == "P_bar_BASE"].set_index("variant").value.to_dict()
 km = pd.read_csv(F_LC).query("param == 'k_moscow'").set_index("format").value
 S["rev_model"] = S.segment.map(PB) * S.Q
-S["placeholder"] = S.format.isin(["Азбука daily", "Eurospar Express"])
+# REC3.1 (owner 04.12): Select is priced by sales density x area (km_small_formats.csv) -> excluded like the other
+# density-priced small formats, otherwise its revenue fits the area by construction
+S["placeholder"] = S.format.isin(["Азбука daily", "Eurospar Express", "Перекрёсток Select"])
 rows = []
 for name, k_on, vat in [("raw (P4)", False, 1.0), ("VAT+MOSCOW (P5b)", True, VAT)]:
     S["rev_tgt"] = S.rev_month * (S.format.map(km).astype(float) if k_on else 1.0)

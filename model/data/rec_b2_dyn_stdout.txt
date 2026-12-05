@@ -76,19 +76,19 @@ grid HIGH: 72 runs left, 9 workers
   11:24 [71/72, 31 min] L m=0 seed 2: 322.5 stores, 2.1 min
   11:24 [72/72, 31 min] M m=0 seed 2: 367.0 stores, 1.1 min
 Traceback (most recent call last):
-  File "c:\Users\Roman\Desktop\micro_project\model\24_rec_b2_dyn.py", line 96, in <module>
+  File "<project>/model\24_rec_b2_dyn.py", line 96, in <module>
     R = pd.read_csv(F_RUNS)
         ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Roman\Desktop\micro_project\.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 1866, in read_csv
+  File "<project>/.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 1866, in read_csv
     return _read(filepath_or_buffer, kwds)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Roman\Desktop\micro_project\.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 429, in _read
+  File "<project>/.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 429, in _read
     return parser.read(nrows)
            ^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Roman\Desktop\micro_project\.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 3061, in read
+  File "<project>/.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 3061, in read
     ) = self._engine.read(  # type: ignore[attr-defined]
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Roman\Desktop\micro_project\.venv\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 297, in read
+  File "<project>/.venv\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 297, in read
     chunks = self._reader.read_low_memory(nrows)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "pandas/_libs/parsers.pyx", line 1041, in pandas._libs.parsers.TextReader.read_low_memory

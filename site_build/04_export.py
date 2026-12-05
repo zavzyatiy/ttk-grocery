@@ -14,8 +14,10 @@ LOG = []
 
 # ---------------------------------------------------------------- code
 ROOT_SKIP = {"08_cian_scrape.py", "17_cian_commercial.py"}          # Cian scrapers with proxy rotation: not published
-MODEL_SKIP = {"20d_pack_for_pc.py", "20d_worker_pc.py", "20d_worker_laptop.py", "20d_test_net.py",
-              "20d_test_compare.py", "20f_progress.py"}             # LAN tooling of the two-machine run (P7e)
+# REP3: 20d_pack_for_pc.py and 20d_worker_laptop.py are published (model/25_rec3_chain.py runs them)
+MODEL_SKIP = {"20d_worker_pc.py", "20d_test_net.py",
+              "20d_test_compare.py", "20f_progress.py",
+              "20d_worker_laptop_side.py"}                          # LAN tooling of the two-machine run (P7e; REP3: + side worker)
 code = [f for f in glob.glob("[0-9][0-9]*_*.py") if f not in ROOT_SKIP] + ["config.py"]
 code += [f.replace("\\", "/") for f in glob.glob("model/*.py") if os.path.basename(f) not in MODEL_SKIP]
 code += [f.replace("\\", "/") for f in glob.glob("model/fig/*.py")]
@@ -28,7 +30,7 @@ LOG.append(f"code: {len(code)} files; skipped {sorted(ROOT_SKIP | MODEL_SKIP)} +
 # ---------------------------------------------------------------- derived data
 DROP_COLS = {"address", "name", "Адрес", "listing_id", "street_listing_id", "dgis_orgs", "dgis_purpose",
              "cian_n_sale", "cian_n_rent", "cian_sale_m2_med"}
-# REP 03.12: "flags" kept (only codes rev_same_as_azbuka, rev_placeholder_magnit, segment_NA_fasol, kiosk_format,
+# REP 03.12: "flags" kept (codes rev_placeholder_magnit, segment_NA_fasol, kiosk_format; REP3: rev_same_as_azbuka gone since REC3,
 # osm_contour_no_name; read by 07, 11, 12, 13, 24_rec_b8, f03 -> dropping it broke the replication of 24_rec_b8)
 DATA_SKIP = {
     "p7_listings.csv": "ЦИАН: объявления по одному",
@@ -40,6 +42,7 @@ DATA_SKIP = {
     "p7_dyn_maps_rep3.csv": "повтор карт прогонов", "p7_full_react_L.csv": "матрица реакций, 2 МБ",
     "p7_full_react_H.csv": "матрица реакций, 2 МБ", "building_cost.parquet": "ЦИАН: цена жилья по зданиям",
     "building_cost_full.parquet": "ЦИАН: цена жилья по зданиям", "p7_dyn_log_Roman.txt": "служебный журнал",
+    "p7_dyn_log_Roman-side.txt": "служебный журнал",                  # REP3: log of the side worker
 }
 os.makedirs(f"{OUT}/model/data", exist_ok=True)
 ADDR = sorted({a for a in pd.read_csv("model/data/stores.csv").address.dropna().astype(str) if len(a) > 5}, key=len,
@@ -58,6 +61,9 @@ for f in sorted(glob.glob("model/data/*.*")):
         for a in ADDR:
             t = t.replace(a, "<адрес>")
         t = re.sub(r"@ [^;\n]+", "@ <адрес>", t)                        # dropped non-stores: "name @ address"
+        t, kp = re.subn(r"(?i)[a-z]:[\\/]+Users[\\/]+[^\\/\s]+[\\/]+Desktop[\\/]+micro_project[\\/]+", "<project>/", t)
+        if kp:                                                         # REP3: local paths in stack traces / warnings
+            LOG.append(f"  model/data/{b}: {kp} local paths masked")
         open(f"{OUT}/model/data/{b}", "w", encoding="utf-8").write(t); n_out += 1
         if k:
             LOG.append(f"  model/data/{b}: {k} store addresses masked")
@@ -85,6 +91,8 @@ extra = {"data/financials": ["concentration_shares.csv", "concentration_summary.
                              "table_all.csv", "table_ttk.csv", "README.md",
                              "smartlab_ifrs_fields.csv"],             # REP: parsed smart-lab rows for 24_rec_b3
          "data/external/moscow_coef": ["inputs.csv", "NOTES.md"],
+         # REP3: inputs of the KM k estimates (14b..14f_km_*.py); report PDFs and saved retail.ru / vkusvill pages not published
+         "data/external/moscow_coef/km": ["README.md", "inputs_km.csv", "osm_brand_counts.json"],
          "data/external/wacc": ["moex_tqob_2026-11-27.json", "moex_zcyc_2026-11-27.json"],
          "data": ["district_calibration.csv", "district_census_vs_2025.csv"],
          "data/final": ["district_summary.csv"]}

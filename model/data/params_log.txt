@@ -43,17 +43,17 @@ nodisc simple: PI_avg 121.80 | E0 base 21,611 (TTK mean 26,324) | P̄ base: L 21
 
 markets & fairs: 4.0% of all turnover, ≤ 8.1% of food turnover
 outside share: narrow 12.9% (markets + online), broad 50.8% (non-chain, Russia)
-captured share (base): rev 11.25 bn ₽/month / budget 36.63 bn ₽/month = 30.7%
-captured share (alt_moscow_avg): rev 11.25 bn ₽/month / budget 31.31 bn ₽/month = 35.9%
+captured share (base): rev 9.22 bn ₽/month / budget 36.63 bn ₽/month = 25.2%
+captured share (alt_moscow_avg): rev 9.22 bn ₽/month / budget 31.31 bn ₽/month = 29.4%
 revenue by chain in TTK, mln ₽/month:
 chain
 Супер Лента         252.2
 Магнит              283.0
+Азбука daily        572.3
 Дикси               611.7
 ВкусВилл            922.8
 Магнолия           1101.8
+Eurospar / Spar    1228.1
 Пятёрочка          1257.5
+Перекрёсток        1440.6
 Азбука вкуса       1545.8
-Перекрёсток        1690.4
-Азбука daily       1700.3
-Eurospar / Spar    1885.8

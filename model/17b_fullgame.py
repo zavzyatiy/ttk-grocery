@@ -19,11 +19,12 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix, coo_matrix
 from joblib import Parallel, delayed
+from ckpt import ck                     # REC3: phase checkpoints when run by 25_rec3_chain.py (CKPT_DIR)
 
 OUT = "model/data/"
 MU = 0.25
 VAT = 1.10
-C0_MULT = 0.501322              # calib_c0_log.txt C0_fit (P5b-corrected level)
+C0_MULT = 0.409172  # REC3 KM k + density-priced formats (was 0.403430)
 SEGS = ["L", "M", "H"]
 MODELS = ["DIAG", "C0", "M0", "FMT", "DIAG_m12", "DIAG_m08"]
 # alternative model (owner 2026-11-29): margin net of store opex from IFRS 2024 (smart-lab, KNOWLEDGE): gross 24-25 %
@@ -87,8 +88,8 @@ t0 = time.time()
 rad = DCUR.max(0)
 order = np.argsort(rad)
 chunks = [order[k::N_JOBS * 4] for k in range(N_JOBS * 4)]
-parts = Parallel(n_jobs=N_JOBS)(delayed(pairs_chunk)(g["data"], g["indices"], g["indptr"], N, ch, bn, bsd, rad,
-                                                     C.node.values, C.snap_m.values, SBATCH) for ch in chunks)
+parts = ck("pairs", lambda: Parallel(n_jobs=N_JOBS)(delayed(pairs_chunk)(g["data"], g["indices"], g["indptr"], N, ch, bn, bsd, rad,
+                                                     C.node.values, C.snap_m.values, SBATCH) for ch in chunks))
 PR = np.concatenate([p[0] for p in parts]); PC = np.concatenate([p[1] for p in parts])
 PD = np.concatenate([p[2] for p in parts])
 o_ = np.lexsort((PR, PC))                                   # sorted by point -> column slices
@@ -189,8 +190,8 @@ for c in ["L", "H"]:
     t0 = time.time()
     ys = np.arange(-1, K)
     blocks = np.array_split(ys, N_JOBS * 4)
-    RA = sum(Parallel(n_jobs=N_JOBS)(delayed(react_chunk)(ci, c, A, B, b) for b in blocks), [])
-    RB = sum(Parallel(n_jobs=N_JOBS)(delayed(react_chunk)(ci, c, B, A, b) for b in blocks), [])
+    RA = ck(f"ra_{c}", lambda: sum(Parallel(n_jobs=N_JOBS)(delayed(react_chunk)(ci, c, A, B, b) for b in blocks), []))
+    RB = ck(f"rb_{c}", lambda: sum(Parallel(n_jobs=N_JOBS)(delayed(react_chunk)(ci, c, B, A, b) for b in blocks), []))
     cols = ["rival", "loss"] + sum([[f"br_{m}", f"gain_{m}"] for m in MODELS], [])
     RA, RB = pd.DataFrame(RA, columns=cols), pd.DataFrame(RB, columns=cols)
     say(f"\n=== {c}: reaction functions {A[0]} and {B[0]} on {K + 1} choices each: {time.time()-t0:.0f} s ===")
@@ -248,7 +249,7 @@ def dynamics(ci, c, mdl, seed):
 c = "M"; ci = SEGS.index(c)
 for mdl in MODELS:
     t0 = time.time()
-    res = Parallel(n_jobs=N_JOBS)(delayed(dynamics)(ci, c, mdl, SEED + s) for s in range(M_STARTS))
+    res = ck(f"m_{mdl}", lambda: Parallel(n_jobs=N_JOBS)(delayed(dynamics)(ci, c, mdl, SEED + s) for s in range(M_STARTS)))
     found = {}
     for prof, pays, rnd in res:
         if prof is not None:

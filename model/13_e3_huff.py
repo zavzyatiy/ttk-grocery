@@ -11,6 +11,8 @@
 # Out: model/data/calib_dist.npz (bld x store distances, float32), calib_e3.csv (format fit), calib_e3_profile.csv,
 #      calib_summary.csv (rows E3 appended), calib_e3_log.txt
 import os
+for _v in ["OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"]:   # REC3: one BLAS thread per worker thread
+    os.environ.setdefault(_v, "1")
 import numpy as np
 import pandas as pd
 import shapely
@@ -19,6 +21,8 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra, connected_components
 from scipy.spatial import cKDTree
 from scipy.optimize import minimize
+from concurrent.futures import ThreadPoolExecutor
+from ckpt import ck                     # REC3: phase checkpoints when run by 25_rec3_chain.py (CKPT_DIR)
 
 F_LINES = "New Documents/lines.ttk.csv"
 F_A = "model/data/calib_Amt.csv"
@@ -36,6 +40,8 @@ LIMIT_M = 5000.0
 BATCH = 40
 SEGS = ["L", "M", "H"]
 N_STARTS = 8
+N_THREADS = 10      # REC3 (owner 04.12): independent Nelder-Mead fits in threads (numpy releases the GIL; no copies of
+                    # the distance matrices); start points drawn in the original order -> results identical to serial
 ALPHAS = np.round(np.arange(0.0, 2.51, 0.25), 2)
 BETAS = [0.25, 0.5, 1.0, 2.0, 4.0, 8.0]   # per km, fixed decay: x exp(-beta*0.5) per extra 500 m
 
@@ -143,25 +149,31 @@ def loss(theta, by_type, mask):
     l = best_lam(g, by_type, mask)[mask]
     return float(np.sqrt(np.mean((g - l) ** 2)))
 
-def fit_e3(by_type, mask, starts=N_STARTS, seed=0, alpha_fix=None):
-    rng = np.random.default_rng(seed)
+def fit_one(by_type, mask, x0, alpha_fix):
+    if alpha_fix is None:
+        r = minimize(lambda th: loss(th, by_type, mask), x0, method="Nelder-Mead", options=dict(xatol=1e-3, fatol=1e-5))
+        return r.fun, r.x
+    r = minimize(lambda lb: loss([alpha_fix, lb[0]], by_type, mask), x0, method="Nelder-Mead")
+    return r.fun, np.r_[alpha_fix, r.x]
+
+def fit_e3(by_type, mask, starts=N_STARTS, seed=0, alpha_fix=None, pool=None):
+    rng = np.random.default_rng(seed)                 # same draws, same order as the serial version
+    x0s = [[rng.uniform(0, 2.5), rng.uniform(-1, 3)] if alpha_fix is None else [rng.uniform(-1, 3)] for _ in range(starts)]
+    res = list(pool.map(lambda x0: fit_one(by_type, mask, x0, alpha_fix), x0s)) if pool else         [fit_one(by_type, mask, x0, alpha_fix) for x0 in x0s]
     best = (np.inf, None)
-    for _ in range(starts):
-        if alpha_fix is None:
-            r = minimize(lambda th: loss(th, by_type, mask), [rng.uniform(0, 2.5), rng.uniform(-1, 3)],
-                         method="Nelder-Mead", options=dict(xatol=1e-3, fatol=1e-5))
-            th = r.x
-        else:
-            r = minimize(lambda lb: loss([alpha_fix, lb[0]], by_type, mask), [rng.uniform(-1, 3)], method="Nelder-Mead")
-            th = np.r_[alpha_fix, r.x]
-        if r.fun < best[0]:
-            best = (r.fun, th)
+    for f_, th in res:                                # first strict minimum, as in the serial loop
+        if f_ < best[0]:
+            best = (f_, th)
     return best
+
+POOL = ThreadPoolExecutor(N_THREADS)
+def pmap(fn, items):
+    return list(POOL.map(fn, items))
 
 say(f"\nM0 check (alpha 0, beta large): rmse_log before level {np.sqrt(np.mean(gaps(0.0, 1e3, fit)**2)):.3f} (M0 1.356)")
 rows, prof = [], []
 for name, by_type, k in [("E3", False, 3), ("E3_type", True, 5)]:
-    v, th = fit_e3(by_type, fit)
+    v, th = ck(f"{name}_fit", lambda: fit_e3(by_type, fit, pool=POOL))
     alpha, beta = th[0], np.exp(th[1])
     g = gaps(alpha, beta, fit)
     lam = best_lam(g, by_type, fit)
@@ -171,25 +183,32 @@ for name, by_type, k in [("E3", False, 3), ("E3_type", True, 5)]:
         ", ".join(f"{c} lam {np.exp(lam[fmts.segment.values == c][0]):.3f}" for c in SEGS)))
     say("  per format reported / model: " + ", ".join(f"{f} {r:.2f}" for f, r in zip(fmts.format, fmts.rev_rep / R)))
     idx = np.flatnonzero(fit); loo = []
-    for j in idx:
+    def loo_fit(j):
         m2 = fit.copy(); m2[j] = False
-        vj, thj = fit_e3(by_type, m2, starts=6, seed=int(j))
+        return fit_e3(by_type, m2, starts=6, seed=int(j))
+    LOO = ck(f"{name}_loo", lambda: pmap(loo_fit, idx))
+    for j, (vj, thj) in zip(idx, LOO):
+        m2 = fit.copy(); m2[j] = False
         gj = gaps(thj[0], np.exp(thj[1]), np.ones(len(fmts), bool))
         same = m2 & (fmts.segment.values == fmts.segment.values[j])
         lj = gj[same].mean() if (by_type and same.any()) else gj[m2].mean()
         loo.append(gj[j] - lj)
     loo_r = float(np.sqrt(np.mean(np.square(loo))))
     say(f"  leave-one-format-out rmse_log {loo_r:.3f} (" + ", ".join(f"{fmts.format[j]} {l:+.2f}" for j, l in zip(idx, loo)) + ")")
-    for af in ALPHAS:
-        va, tha = fit_e3(by_type, fit, starts=4, seed=int(af * 100), alpha_fix=af)
+    PA = ck(f"{name}_palpha", lambda: pmap(lambda af: fit_e3(by_type, fit, starts=4, seed=int(af * 100), alpha_fix=af), ALPHAS))
+    for af, (va, tha) in zip(ALPHAS, PA):
         prof.append(dict(variant=name, alpha=af, beta=np.exp(tha[1]), rmse_log=va, profile="alpha"))
     pa = pd.DataFrame([p for p in prof if p["variant"] == name and p["profile"] == "alpha"])
     ok = pa[pa.rmse_log <= v * 1.10].alpha
     say(f"  profile alpha: rmse at alpha 0 {pa.rmse_log.iloc[0]:.3f}, 1 {pa[pa.alpha==1].rmse_log.iloc[0]:.3f}, "
         f"2 {pa[pa.alpha==2].rmse_log.iloc[0]:.3f}; alpha in [{ok.min():.2f}, {ok.max():.2f}] keeps rmse <= best x 1.10")
     pb = []
-    for bf in BETAS:
+    def pbeta(bf):
         r = minimize(lambda a: loss([a[0], np.log(bf)], by_type, fit), [1.0], method="Nelder-Mead")
+        return float(r.x[0]), float(r.fun)
+    PB_ = ck(f"{name}_pbeta", lambda: pmap(pbeta, BETAS))
+    for bf, (ra, rf) in zip(BETAS, PB_):
+        r = pd.Series(dict(x=[ra], fun=rf))
         pb.append((bf, float(r.x[0]), r.fun))
         prof.append(dict(variant=name, alpha=float(r.x[0]), beta=bf, rmse_log=r.fun, profile="beta"))
     say("  profile beta (alpha refitted): " + ", ".join(f"beta {bf:g}/km -> alpha {a:.2f}, rmse {r:.3f}" for bf, a, r in pb))

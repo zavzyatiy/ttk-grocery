@@ -1,5 +1,5 @@
 strict feasible points 6153; buildings 13863
-cache: 1,055,577 building-point pairs in 7 s
+cache: 1,055,577 building-point pairs in 9 s
 
 === L: X5 (Пятёрочка) vs Магнит (Магнит); segment demand 504,607 ===
   status quo shares: X5 0.5444, Магнит 0.4556 (sum 1.000000); check m0_stores Q (in-ring stores): X5 0.5444, Магнит 0.4556

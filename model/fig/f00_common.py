@@ -73,6 +73,11 @@ to_m = Transformer.from_crs(4326, CRS_M, always_xy=True)
 to_ll = Transformer.from_crs(CRS_M, 4326, always_xy=True)
 
 
+# owner 04.12 (tables rule): the model keeps sub-formats apart, every TABLE shows them merged into the parent chain
+PARENT = {"Перекрёсток Select": "Перекрёсток", "Eurospar Express": "Eurospar", "Азбука daily": "Азбука вкуса"}
+SUBS = {p: [f for f, q in PARENT.items() if q == p] for p in set(PARENT.values())}
+
+
 def num(x, nd=0):
     """Number: thousands written solid (1000), decimal POINT (owner 30.11)."""
     s = f"{x:,.{nd}f}".replace(",", "")

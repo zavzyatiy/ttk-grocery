@@ -1,0 +1,35 @@
+  check L:X5: max gain 17.337 vs p7_br 17.337
+  check L:Магнит: max gain 15.630 vs p7_br 15.630
+  check H:ВкусВилл: max gain 9.017 vs p7_br 9.017
+  check H:Магнит: max gain 9.675 vs p7_br 9.675
+  check M:Магнолия: max gain 27.091 vs p7_br 27.091
+  check M:X5: max gain 19.566 vs p7_br 19.566
+  check M:Сладкая жизнь: max gain 18.760 vs p7_br 18.760
+  check M:Лента: max gain 21.640 vs p7_br 21.640
+                               best_d  best_g  nb_med                zone_d  zone_med    dist
+key                                                                                          
+L:X5             Красносельский район    17.3    11.9  Красносельский район      14.0   236.3
+L:Магнит          Нижегородский район    15.6    -1.4         Донской район      10.0  6452.6
+H:ВкусВилл            район Хамовники     9.0     3.8       район Хамовники       7.7   225.4
+H:Магнит                  район Арбат     9.7     5.2   район Замоскворечье       8.5  3818.3
+M:Магнолия          Пресненский район    27.1     5.6       Таганский район      11.7  9163.4
+M:X5                Пресненский район    19.6    -3.1       Таганский район      12.9  9685.6
+M:Сладкая жизнь       Таганский район    18.8    16.9       Таганский район      17.2     0.0
+M:Лента             Пресненский район    21.6     0.1    район Дорогомилово      14.0  1553.9
+  fig paper/figures/p7_gain_maps_LH.png
+  fig paper/figures/p7_gain_maps_M.png
+  table paper/tables/p7_br.tex
+  fig paper/figures/p7_eq_maps.png
+  table paper/tables/p7_eq_L.tex
+  table paper/tables/p7_eq_H.tex
+  table paper/tables/p7_eq_all.tex
+  fig paper/figures/p7_threshold.png
+  fig paper/figures/p7_eq_payoffs.png
+  fig paper/figures/p7_phantom.png
+  fig paper/figures/appendix/a7_feasible.png
+  fig paper/figures/appendix/a7_gain_hist.png
+  fig paper/figures/appendix/a7_reaction.png
+  fig paper/figures/appendix/a7_franchise.png
+  fig paper/figures/appendix/a7_capacity.png
+  fig paper/figures/appendix/a7_exit_map.png
+  fig paper/figures/appendix/a7_scheme.png

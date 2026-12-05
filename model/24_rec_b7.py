@@ -33,5 +33,12 @@ for col in ["none", "value", "low", "high"]:
 n = s.groupby("owner_group").size().sort_values(ascending=False)
 say("\nby store count: " + ", ".join(f"{o} {v} ({v/len(s)*100:.1f}%)" for o, v in n.items())
     + f"; HHI {float(((n/len(s))**2).sum()):.3f}")
+# TXT3 04.12 (teammate): per-store spread with the same k as the shares (main text 2.1 and 3.4)
+f = s.groupby("format")[["rev_none", "rev_value"]].mean().sort_values("rev_value")
+say("\nrevenue per store by format, mln rub/yr (none -> with k): " + ", ".join(
+    f"{i} {r.rev_none:.1f} -> {r.rev_value:.1f}" for i, r in f.iterrows()))
+for col in ["rev_none", "rev_value"]:
+    say(f"{col}: max/min {f[col].max()/f[col].min():.2f} ({f[col].idxmax()} {f[col].max():.1f} = "
+        f"{f[col].max()/12:.1f}/month, {f[col].idxmin()} {f[col].min():.1f} = {f[col].min()/12:.2f}/month)")
 pd.DataFrame(rows).to_csv(D + "rec_b7_conc.csv", index=False)
 log.close()

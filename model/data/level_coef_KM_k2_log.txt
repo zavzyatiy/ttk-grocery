@@ -1,0 +1,91 @@
+food turnover per capita 2024, rub/yr: Moscow 280,664 (1.000 of Moscow), MO 234,466 (0.835 of Moscow), SPb 182,484 (0.650 of Moscow), LO 190,885 (0.680 of Moscow), rest 164,933 (0.588 of Moscow)
+  population implied (mln): Moscow 13.21, MO 8.71, SPb 5.63, LO 2.05, RF 146.14; SPb alt y 244,518
+
+ВкусВилл (site, rest min): Moscow 1098 (50.5%), MO 583 (26.8%), SPb 271 (12.5%), LO 41 (1.9%), rest 180 (8.3%)  [vkusvill.ru/shops; Moscow/MO and SPb/LO split by OSM boundary]
+  k: b_perek_1.02 1.150, b_pyat_1.21 1.175, b_1 1.147; SPb alt (b 1.02) 1.114
+
+ВкусВилл (site, rest max): Moscow 1098 (46.4%), MO 583 (24.7%), SPb 271 (11.5%), LO 41 (1.7%), rest 372 (15.7%)  [vkusvill.ru/shops; Moscow/MO and SPb/LO split by OSM boundary]
+  k: b_perek_1.02 1.181, b_pyat_1.21 1.213, b_1 1.178; SPb alt (b 1.02) 1.147
+
+OSM completeness (ВкусВилл OSM / site): Moscow 0.68, MO 0.50, SPb 0.76, LO 0.93, rest 0.23-0.48 (OSM rest 87)
+
+Азбука daily (OSM raw): Moscow 56 (100.0%), MO 0 (0.0%), SPb 0 (0.0%), LO 0 (0.0%), rest 0 (0.0%)  [OSM brand count, Russia 56]
+  k: b_perek_1.02 1.000, b_pyat_1.21 1.000, b_1 1.000; SPb alt (b 1.02) 1.000
+
+Азбука daily (OSM corrected, rest completeness 0.23): Moscow 83 (100.0%), MO 0 (0.0%), SPb 0 (0.0%), LO 0 (0.0%), rest 0 (0.0%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.000, b_pyat_1.21 1.000, b_1 1.000; SPb alt (b 1.02) 1.000
+
+Азбука daily (OSM corrected, rest completeness 0.48): Moscow 83 (100.0%), MO 0 (0.0%), SPb 0 (0.0%), LO 0 (0.0%), rest 0 (0.0%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.000, b_pyat_1.21 1.000, b_1 1.000; SPb alt (b 1.02) 1.000
+
+Магнолия (OSM raw): Moscow 170 (97.7%), MO 2 (1.1%), SPb 0 (0.0%), LO 0 (0.0%), rest 2 (1.1%)  [OSM brand count, Russia 174]
+  k: b_perek_1.02 1.007, b_pyat_1.21 1.008, b_1 1.007; SPb alt (b 1.02) 1.007
+
+Магнолия (OSM corrected, rest completeness 0.23): Moscow 251 (95.2%), MO 4 (1.5%), SPb 0 (0.0%), LO 0 (0.0%), rest 9 (3.3%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.016, b_pyat_1.21 1.019, b_1 1.016; SPb alt (b 1.02) 1.016
+
+Магнолия (OSM corrected, rest completeness 0.48): Moscow 251 (96.9%), MO 4 (1.5%), SPb 0 (0.0%), LO 0 (0.0%), rest 4 (1.6%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.009, b_pyat_1.21 1.011, b_1 1.009; SPb alt (b 1.02) 1.009
+
+Лента (OSM raw): Moscow 92 (18.3%), MO 71 (14.1%), SPb 49 (9.7%), LO 21 (4.2%), rest 271 (53.8%)  [OSM brand count, Russia 504]
+  k: b_perek_1.02 1.422, b_pyat_1.21 1.509, b_1 1.413; SPb alt (b 1.02) 1.379
+
+Лента (OSM corrected, rest completeness 0.23): Moscow 136 (8.9%), MO 141 (9.3%), SPb 64 (4.2%), LO 23 (1.5%), rest 1159 (76.1%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.548, b_pyat_1.21 1.671, b_1 1.535; SPb alt (b 1.02) 1.526
+
+Лента (OSM corrected, rest completeness 0.48): Moscow 136 (14.7%), MO 141 (15.2%), SPb 64 (6.9%), LO 23 (2.5%), rest 561 (60.7%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.454, b_pyat_1.21 1.549, b_1 1.444; SPb alt (b 1.02) 1.422
+
+Перекрёсток (OSM raw): Moscow 310 (37.3%), MO 129 (15.5%), SPb 123 (14.8%), LO 14 (1.7%), rest 256 (30.8%)  [OSM brand count, Russia 832]
+  k: b_perek_1.02 1.270, b_pyat_1.21 1.320, b_1 1.265; SPb alt (b 1.02) 1.219
+
+Перекрёсток (OSM corrected, rest completeness 0.23): Moscow 457 (23.0%), MO 256 (12.9%), SPb 161 (8.1%), LO 15 (0.8%), rest 1095 (55.2%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.397, b_pyat_1.21 1.476, b_1 1.388; SPb alt (b 1.02) 1.362
+
+Перекрёсток (OSM corrected, rest completeness 0.48): Moscow 457 (32.2%), MO 256 (18.0%), SPb 161 (11.4%), LO 15 (1.1%), rest 530 (37.3%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.299, b_pyat_1.21 1.355, b_1 1.293; SPb alt (b 1.02) 1.258
+
+Азбука вкуса (OSM raw): Moscow 81 (72.3%), MO 18 (16.1%), SPb 9 (8.0%), LO 0 (0.0%), rest 4 (3.6%)  [OSM brand count, Russia 112]
+  k: b_perek_1.02 1.076, b_pyat_1.21 1.088, b_1 1.074; SPb alt (b 1.02) 1.055
+
+Азбука вкуса (OSM corrected, rest completeness 0.23): Moscow 119 (64.9%), MO 36 (19.4%), SPb 12 (6.4%), LO 0 (0.0%), rest 17 (9.3%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.104, b_pyat_1.21 1.121, b_1 1.102; SPb alt (b 1.02) 1.087
+
+Азбука вкуса (OSM corrected, rest completeness 0.48): Moscow 119 (68.2%), MO 36 (20.4%), SPb 12 (6.7%), LO 0 (0.0%), rest 8 (4.7%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.084, b_pyat_1.21 1.098, b_1 1.083; SPb alt (b 1.02) 1.067
+
+Азбука вкуса (OSM corrected, rest = reported total 176): Moscow 119 (67.8%), MO 36 (20.3%), SPb 12 (6.7%), LO 0 (0.0%), rest 9 (5.2%)  [Magnit AR2025 p.9 (all Азбука formats?)]
+  k: b_perek_1.02 1.086, b_pyat_1.21 1.101, b_1 1.085; SPb alt (b 1.02) 1.069
+
+Пятёрочка (OSM raw): Moscow 1370 (8.8%), MO 1575 (10.1%), SPb 531 (3.4%), LO 453 (2.9%), rest 11600 (74.7%)  [OSM brand count, Russia 15529]
+  k: b_perek_1.02 1.542, b_pyat_1.21 1.663, b_1 1.529; SPb alt (b 1.02) 1.524
+
+Пятёрочка (OSM corrected, rest completeness 0.23): Moscow 2019 (3.6%), MO 3123 (5.6%), SPb 695 (1.2%), LO 489 (0.9%), rest 49600 (88.7%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.634, b_pyat_1.21 1.784, b_1 1.618; SPb alt (b 1.02) 1.626
+
+Пятёрочка (OSM corrected, rest completeness 0.48): Moscow 2019 (6.7%), MO 3123 (10.3%), SPb 695 (2.3%), LO 489 (1.6%), rest 24000 (79.1%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.567, b_pyat_1.21 1.696, b_1 1.554; SPb alt (b 1.02) 1.555
+
+Пятёрочка (OSM corrected, rest = reported total 25533): Moscow 2019 (7.9%), MO 3123 (12.2%), SPb 695 (2.7%), LO 489 (1.9%), rest 19207 (75.2%)  [X5 Q4 2025 facts, eop 2025]
+  k: b_perek_1.02 1.541, b_pyat_1.21 1.663, b_1 1.529; SPb alt (b 1.02) 1.527
+
+Дикси (OSM raw): Moscow 481 (21.2%), MO 870 (38.4%), SPb 328 (14.5%), LO 137 (6.0%), rest 450 (19.9%)  [OSM brand count, Russia 2266]
+  k: b_perek_1.02 1.280, b_pyat_1.21 1.334, b_1 1.274; SPb alt (b 1.02) 1.229
+
+Дикси (OSM corrected, rest completeness 0.23): Moscow 709 (14.4%), MO 1725 (35.0%), SPb 429 (8.7%), LO 148 (3.0%), rest 1924 (39.0%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.356, b_pyat_1.21 1.427, b_1 1.348; SPb alt (b 1.02) 1.321
+
+Дикси (OSM corrected, rest completeness 0.48): Moscow 709 (18.0%), MO 1725 (43.8%), SPb 429 (10.9%), LO 148 (3.7%), rest 931 (23.6%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.287, b_pyat_1.21 1.343, b_1 1.281; SPb alt (b 1.02) 1.248
+
+Дикси (OSM corrected, rest = reported total 2668): Moscow 709 (23.5%), MO 1725 (57.3%), SPb 429 (14.3%), LO 148 (4.9%), rest 0 (0.0%)  [Magnit AR2025 p.9]
+  k: b_perek_1.02 1.194, b_pyat_1.21 1.231, b_1 1.190; SPb alt (b 1.02) 1.150
+
+Супер Лента (OSM raw): Moscow 7 (7.1%), MO 2 (2.0%), SPb 45 (45.9%), LO 26 (26.5%), rest 18 (18.4%)  [OSM brand count, Russia 98]
+  k: b_perek_1.02 1.492, b_pyat_1.21 1.603, b_1 1.481; SPb alt (b 1.02) 1.293
+
+Супер Лента (OSM corrected, rest completeness 0.23): Moscow 10 (5.8%), MO 4 (2.2%), SPb 59 (33.1%), LO 28 (15.7%), rest 77 (43.2%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.546, b_pyat_1.21 1.671, b_1 1.533; SPb alt (b 1.02) 1.387
+
+Супер Лента (OSM corrected, rest completeness 0.48): Moscow 10 (7.4%), MO 4 (2.9%), SPb 59 (42.5%), LO 28 (20.3%), rest 37 (26.9%)  [OSM / ВкусВилл completeness]
+  k: b_perek_1.02 1.502, b_pyat_1.21 1.615, b_1 1.491; SPb alt (b 1.02) 1.314

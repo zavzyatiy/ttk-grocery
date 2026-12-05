@@ -1,0 +1,16 @@
+  table paper/tables/s2_concentration.tex
+  table paper/tables/s2_reports.tex
+  ttk revenue bn/yr: reported 110.6 corrected 142.9
+  fig paper/figures/s2_shares.png
+  fig paper/figures/s2_price_index.png
+  table paper/tables/s2_price.tex
+  fig paper/figures/s2_strategic_groups.png
+  table paper/tables/appendix/a2_services.tex
+  table paper/tables/s2_forms.tex
+  table paper/tables/s2_groups.tex
+  L: nearest vs m0_buildings dist_L: median |diff| 0.0 m
+  M: nearest vs m0_buildings dist_M: median |diff| 0.0 m
+  H: nearest vs m0_buildings dist_H: median |diff| 0.0 m
+  table paper/tables/s2_local_monopoly.tex
+  fig paper/figures/s2_local_monopoly.png
+  fig paper/figures/s2_local_gap.png

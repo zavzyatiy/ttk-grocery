@@ -1,0 +1,70 @@
+key,region,year,value,unit,source
+pyat_stores,NCFD,2024,524,stores eop,X5 AR2024 (en) p.17 Number of stores and DCs (x5_ar2024_en.pdf)
+pyat_stores,SFD,2024,2834,stores eop,same
+pyat_stores,CFD,2024,7714,stores eop,same
+pyat_stores,VFD,2024,5682,stores eop,same
+pyat_stores,NWFD,2024,2303,stores eop,same
+pyat_stores,UFD,2024,2097,stores eop,same
+pyat_stores,SibFD,2024,1559,stores eop,same
+pyat_stores,FEFD,2024,263,stores eop,same (sum 22 976 = format total p.36)
+pyat_sales,CFD,2024,41.2,% net retail sales,X5 AR2024 p.36 Net retail sales by region (pie; colour-legend mapping checked on a 200 dpi crop)
+pyat_sales,VFD,2024,20.1,%,same
+pyat_sales,NWFD,2024,12.5,%,same
+pyat_sales,SFD,2024,10.1,%,same
+pyat_sales,UFD,2024,8.2,%,same
+pyat_sales,SibFD,2024,5.5,%,same
+pyat_sales,NCFD,2024,1.6,%,same
+pyat_sales,FEFD,2024,0.9,%,same (sum 100.1)
+perek_stores,NCFD,2024,10,stores eop,X5 AR2024 p.17
+perek_stores,SFD,2024,72,stores eop,same
+perek_stores,CFD,2024,554,stores eop,same
+perek_stores,VFD,2024,125,stores eop,same
+perek_stores,NWFD,2024,158,stores eop,same
+perek_stores,UFD,2024,67,stores eop,same (SibFD FEFD 0; sum 986 = p.44)
+perek_sales,CFD,2024,60.7,% net retail sales,X5 AR2024 p.44 Net retail sales by region (pie)
+perek_sales,NWFD,2024,17.8,%,same
+perek_sales,VFD,2024,9.0,%,same
+perek_sales,UFD,2024,6.4,%,same
+perek_sales,SFD,2024,5.5,%,same
+perek_sales,NCFD,2024,0.7,%,same (sum 100.1)
+turn_pc,RF,2024,381779,rub/yr per capita,Rosstat Regiony Rossii 2025 t.16.3 (R_16.docx in data/external/rosstat/Region_Pokaz_2025.rar)
+turn_pc,CFD,2024,452061,rub,same
+turn_pc,NWFD,2024,424444,rub,same
+turn_pc,SFD,2024,388487,rub,same
+turn_pc,NCFD,2024,270334,rub,same
+turn_pc,VFD,2024,339836,rub,same
+turn_pc,UFD,2024,368518,rub,same
+turn_pc,SibFD,2024,313688,rub,same
+turn_pc,FEFD,2024,394106,rub,same
+turn_pc,Moscow,2024,568145,rub,same
+food_sh,RF,2024,47.3,% food incl. drinks & tobacco,Rosstat Regiony Rossii 2025 t.16.9
+food_sh,CFD,2024,48.0,%,same
+food_sh,NWFD,2024,42.8,%,same
+food_sh,SFD,2024,47.4,%,same
+food_sh,NCFD,2024,51.5,%,same
+food_sh,VFD,2024,47.0,%,same
+food_sh,UFD,2024,46.1,%,same
+food_sh,SibFD,2024,46.9,%,same
+food_sh,FEFD,2024,51.9,%,same
+food_sh,Moscow,2024,49.4,%,same
+density,Pyaterochka,2024,338,ths rub per m2 selling/yr excl VAT,X5 AR2024 p.36: net retail sales 3 022 bn / retail space 8 942 ths m2 eop (computed)
+density,Perekrestok,2024,448,ths rub per m2,X5 AR2024 p.44: 491 bn / 1 096 ths m2 eop (computed)
+density,Magnit_u_doma,2025,324,ths rub per m2 selling/yr,Magnit AR2025 p.33 'плотность продаж' (magnit_ar2025.pdf)
+density,Dixy,2025,457,ths rub per m2,Magnit AR2025 p.35 'плотность продаж'
+density,Magnit_semeiny,2025,301,ths rub per m2,Magnit AR2025 'плотность продаж' (supermarkets)
+area,Dixy,2025,876,ths m2 selling,Magnit AR2025 p.35; 2 668 stores
+area,Azbuka,2025,104,ths m2 selling,Magnit AR2025 p.42; 176 stores (no density published)
+mg_stores_cfd,Magnit_u_doma,2025,5840,stores eop,Magnit AR2025 p.9 (by FD: CFD 5840 VFD 5522 SFD 3320 NWFD 2534 UFD 2217 SibFD 1606 NCFD 735)
+mg_stores_cfd,Dixy,2025,2110,stores eop,Magnit AR2025 p.9 (CFD 2110 NWFD 558; total 2 668)
+mg_stores_cfd,Azbuka,2025,165,stores eop,Magnit AR2025 p.9 (CFD 165 NWFD 11; total 176)
+turn_total,RF,2024,55791400,mln rub,Rosstat Regiony Rossii 2025 t.16.1 (RF given as 55 791.4 bn)
+turn_total,Moscow,2024,7506355,mln rub,same
+turn_total,MO,2024,4470506,mln rub,same
+turn_total,SPb,2024,2908026,mln rub,same (row spelled with Latin p in R_16.docx)
+turn_total,LO,2024,838755,mln rub,same
+turn_pc,MO,2024,513055,rub,Rosstat t.16.3
+turn_pc,SPb,2024,516951,rub,same
+turn_pc,LO,2024,409624,rub,same
+food_sh,MO,2024,45.7,%,Rosstat t.16.9
+food_sh,SPb,2024,35.3,%,same (SPb food share is low in Rosstat: 35.8 % already in 2015)
+food_sh,LO,2024,46.6,%,same

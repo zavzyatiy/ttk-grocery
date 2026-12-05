@@ -1,6 +1,6 @@
 model,rmse_log
-M1,1.1418336648126473
-M2 fitted,0.9093876772134193
-M2 external broad 1-0.508,0.9095813825144727
-M3 fitted (scalar per segment),0.7503142083468867
-M3 base (lambda_c from overstatement),0.7620405247839274
+M1,1.123901742200925
+M2 fitted,0.6816152450349051
+M2 external broad 1-0.508,0.7061031477908839
+M3 fitted (scalar per segment),0.6183373775591327
+M3 base (lambda_c from overstatement),0.627309870429763

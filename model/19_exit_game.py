@@ -17,9 +17,10 @@ import pandas as pd
 import os
 os.environ["PYTHONPATH"] = os.path.abspath("model")   # before the first worker starts: workers import model/p7_exitlib.py
 from joblib import Parallel, delayed
+from ckpt import ck                     # REC3: phase checkpoints when run by 25_rec3_chain.py (CKPT_DIR)
 
 OUT = "model/data/"
-MU, VAT, C0_MULT = 0.25, 1.10, 0.501322  # REC2 Eurospar k (was 0.479487)
+MU, VAT, C0_MULT = 0.25, 1.10, 0.409172  # REC3 KM k + density-priced formats (was 0.403430)
 MU_OF = {"DIAG_m12": 0.12, "DIAG_m08": 0.08}
 MODELS = ["DIAG", "C0", "DIAG_m12", "DIAG_m08"]
 SEGS = ["L", "M", "H"]
@@ -74,9 +75,9 @@ def pairs_chunk(A_data, A_ind, A_ptr, n, bidx, bnode, bsnap, rad, cnode, csnap, 
 t0 = time.time()
 rad = DCUR.max(0)
 order = np.argsort(rad)
-parts = Parallel(n_jobs=N_JOBS)(delayed(pairs_chunk)(g["data"], g["indices"], g["indptr"], N, order[k::N_JOBS * 4],
+parts = ck("pairs", lambda: Parallel(n_jobs=N_JOBS)(delayed(pairs_chunk)(g["data"], g["indices"], g["indptr"], N, order[k::N_JOBS * 4],
                                                      bn, bsd, rad, C.node.values, C.snap_m.values, SBATCH)
-                                for k in range(N_JOBS * 4))
+                                for k in range(N_JOBS * 4)))
 PR = np.concatenate([p[0] for p in parts]); PC = np.concatenate([p[1] for p in parts])
 PD = np.concatenate([p[2] for p in parts])
 o_ = np.lexsort((PR, PC)); PR, PC, PD = PR[o_], PC[o_], PD[o_]
@@ -106,9 +107,9 @@ def store_chunk(js, GD, GI, GP, n, DIST, DCUR, segcol, segidx, bn, bsd, cnode, c
 t0 = time.time()
 segidx = np.array([SEGS.index(c) for c in S.segment])
 segcol = [SEGCOL[c] for c in SEGS]
-res = sum(Parallel(n_jobs=N_JOBS)(delayed(store_chunk)(js, g["data"], g["indices"], g["indptr"], N, DIST, DCUR, segcol,
+res = ck("stores", lambda: sum(Parallel(n_jobs=N_JOBS)(delayed(store_chunk)(js, g["data"], g["indices"], g["indptr"], N, DIST, DCUR, segcol,
                                                        segidx, bn, bsd, C.node.values, C.snap_m.values)
-                                  for js in np.array_split(np.arange(len(S)), N_JOBS * 3)), [])
+                                  for js in np.array_split(np.arange(len(S)), N_JOBS * 3)), []))
 AFF, SP = {}, {}
 for j, aff, r, k, d in res:
     AFF[j] = aff; SP[j] = (r, k, d)
@@ -126,8 +127,8 @@ say("\n=== 1. exit with rivals passive vs exit followed by the best reply of a r
 PRE = []
 for mdl in ["DIAG", "DIAG_m12"]:
     t0 = time.time()
-    PRE += sum(Parallel(n_jobs=N_JOBS)(delayed(L_.preempt_chunk)(js, mdl)
-                                       for js in np.array_split(np.arange(len(S)), N_JOBS * 3)), [])
+    PRE += ck(f"pre_{mdl}", lambda: sum(Parallel(n_jobs=N_JOBS)(delayed(L_.preempt_chunk)(js, mdl)
+                                       for js in np.array_split(np.arange(len(S)), N_JOBS * 3)), []))
     P_ = pd.DataFrame([r for r in PRE if r["model"] == mdl])
     say(f"  {mdl} ({time.time()-t0:.0f} s): exit pays with rivals passive {int((P_.exit_passive > 0).sum())} / {len(P_)}; "
         f"after the rival's best reply {int((P_.exit_with_reply > 0).sum())}; median preemption value "
@@ -145,8 +146,8 @@ for c in ["L", "H"]:
     chB = [-1] + list(range(K)) + list(K + L_.OWNCOL[(c, B_[0])])
     for mdl in MODELS:
         t0 = time.time()
-        RA = sum(Parallel(n_jobs=N_JOBS)(delayed(L_.react_chunk)(ci, c, 0, 1, b, mdl) for b in np.array_split(chB, N_JOBS * 4)), [])
-        RB = sum(Parallel(n_jobs=N_JOBS)(delayed(L_.react_chunk)(ci, c, 1, 0, b, mdl) for b in np.array_split(chA, N_JOBS * 4)), [])
+        RA = ck(f"ra_{c}_{mdl}", lambda: sum(Parallel(n_jobs=N_JOBS)(delayed(L_.react_chunk)(ci, c, 0, 1, b, mdl) for b in np.array_split(chB, N_JOBS * 4)), []))
+        RB = ck(f"rb_{c}_{mdl}", lambda: sum(Parallel(n_jobs=N_JOBS)(delayed(L_.react_chunk)(ci, c, 1, 0, b, mdl) for b in np.array_split(chA, N_JOBS * 4)), []))
         bra = {int(y): (int(s), v + cm) for y, s, v, cm in RA}
         brb = {int(y): (int(s), v + cm) for y, s, v, cm in RB}
         eqs = [(bra[y][0], y) for y in chB if bra[y][0] in brb and brb[bra[y][0]][0] == y]
@@ -165,7 +166,7 @@ for c in ["L", "H"]:
 c = "M"; ci = SEGS.index(c)
 for mdl in MODELS:
     t0 = time.time()
-    out = Parallel(n_jobs=N_JOBS)(delayed(L_.dynamics)(ci, c, mdl, SEED + s) for s in range(M_STARTS))
+    out = ck(f"m_{mdl}", lambda: Parallel(n_jobs=N_JOBS)(delayed(L_.dynamics)(ci, c, mdl, SEED + s) for s in range(M_STARTS)))
     found = {}
     for prof, pays in out:
         if prof is not None:
