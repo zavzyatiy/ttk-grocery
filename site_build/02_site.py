@@ -329,10 +329,46 @@ def page(pid, title, body, extra_head=""):
 """
 
 
+# REP4 (06.12, teammate: literature in APA as in the paper): citeproc with the official APA 7 CSL
+# (site_build/apa.csl = github.com/citation-style-language/styles apa.csl), English titles in sentence case
+# (as biblatex-apa does in the paper; braced words such as {Canada} keep their case) -> _work/draft/ref_apa.bib
+CSL = "online_appendix/site_build/apa.csl"
+
+
+def sentence_case(title):
+    out, depth, first, after_colon = [], 0, True, False
+    for tok in re.findall(r"\{|\}|[^\s{}]+|\s+", title):
+        if tok == "{":
+            depth += 1
+        elif tok == "}":
+            depth -= 1
+        elif depth == 0 and not tok.isspace():
+            if not (first or after_colon):
+                tok = tok.lower()
+            else:                                         # "Markov-Perfect" -> "Markov-perfect"
+                tok = tok.split("-")[0] + "".join("-" + x.lower() for x in tok.split("-")[1:])
+            after_colon = tok.endswith(":")
+            first = False
+        elif depth > 0 and not tok.isspace():
+            after_colon, first = tok.endswith(":"), False
+        out.append(tok)
+    return "".join(out)
+
+
+bib = open(f"{WORK}/ref.bib", encoding="utf-8").read()
+bib = re.sub(r"(?m)^(\s*title\s*=\s*\{)(.*)(\},?\s*)$",
+             lambda m: m.group(1) + (m.group(2) if re.search("[А-Яа-я]", m.group(2)) else sentence_case(m.group(2)))
+             + m.group(3), bib)
+open(f"{WORK}/ref_apa.bib", "w", encoding="utf-8").write(bib)
+
+
 def pandoc(tex):
-    return pypandoc.convert_text(tex, "html5", format="latex", extra_args=[
-        "--mathjax", "--citeproc", f"--bibliography={WORK}/ref.bib", "--wrap=none", "-M", "lang=ru-RU",
-        "-M", "link-citations=true", "-M", "reference-section-title=Литература"])
+    h = pypandoc.convert_text(tex, "html5", format="latex", extra_args=[
+        "--mathjax", "--citeproc", f"--bibliography={WORK}/ref_apa.bib", f"--csl={CSL}", "--wrap=none",
+        "-M", "lang=ru-RU", "-M", "link-citations=true", "-M", "reference-section-title=Литература"])
+    # APA: "&" inside parentheses and in the list, "and" (here "и") in narrative citations: Bresnahan и Reiss (1991)
+    return re.sub(r'(<span class="citation"[^>]*>)(?!\()(.*?)(</span>)',
+                  lambda m: m.group(1) + m.group(2).replace(" &amp; ", " и ") + m.group(3), h)
 
 
 
